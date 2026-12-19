@@ -80,4 +80,4 @@ Then change two files: `story.json` (the words, sounds and music) and `clips/sce
 - `ffmpeg` not found right after installing it: open a new terminal.
 - Chrome is in an unusual place: set `CHROME_PATH` to its full path.
 - `word not found: ...`: the scene waits for a word that is no longer in the script. Change that `say('...')` in `scene.html`.
-- Keep the repo private while it holds your scripts and saved voice recordings.
+- This repo is public. Never put your ElevenLabs key or other private files in it. The key belongs only in `engine\.env`, which Git ignores.
