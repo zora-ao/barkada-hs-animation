@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/engine/node_modules/three/build/three.module.js"}}</script>
+<canvas id="c"></canvas>
+<script>
+window.addEventListener('error', (e) => { window.__err = e.message + ' ' + e.filename + ':' + e.lineno; });
+window.addEventListener('unhandledrejection', (e) => { window.__err = String((e.reason && e.reason.stack) || e.reason); });
+</script>
+<script type="module">
+// Character sheets for the barkada cast. ?mode=cast | faces | poses
+import { createBarkada, EXPRESSIONS, walk } from '/engine/lib/barkada_rig.js';
+const mode = new URLSearchParams(location.search).get('mode') || 'cast';
+const names = ['carlo', 'bea', 'mikey', 'pres', 'jun', 'maam'];
+const castPose = {
+  carlo: { expr: 'worry', turn: .3, sweat: 1 }, bea: { expr: 'deadpan', turn: -.4, handL: [-112, -90], propL: 'pad' },
+  mikey: { expr: 'smug', turn: .45, handR: [150, -110], shapeR: 'open' }, pres: { expr: 'angry', turn: -.3, handR: [60, -30], handL: [-60, -30], shapeL: 'fist', shapeR: 'fist' },
+  jun: { expr: 'sleepy', headTilt: .12, zzz: 1, time: 1 }, maam: { expr: 'smile', turn: .35, handR: [170, -190], propR: 'stick' }
+};
+const cells = mode === 'faces' ? EXPRESSIONS.map((expr, i) => [names[i % 6], { expr, time: 1, turn: [-.5, 0, .5][i % 3] }, expr])
+  : mode === 'poses' ? [
+    ['carlo', { ...walk(1.1, 1), expr: 'worry', sweat: 1 }, 'walk'], ['mikey', { handR: [230, -330], shapeR: 'open', expr: 'grin', talk: 2, tilt: -.08 }, 'wave'],
+    ['bea', { handL: [-40, -70], handR: [50, -60], propL: 'pad', expr: 'suspicious', turn: -.6 }, 'guard the pad'], ['maam', { handR: [180, -210], propR: 'stick', handL: [-96, -20], expr: 'smug', turn: .4 }, 'stick'],
+    ['jun', { seat: .45, expr: 'sleepy', headTilt: .25, zzz: 1, time: 1 }, 'seated'], ['pres', { handR: [170, -190], shapeR: 'point', expr: 'angry', vein: 1, turn: .5, talk: 2 }, 'point'],
+    ['carlo', { handL: [-150, -330], handR: [150, -330], shapeL: 'flat', shapeR: 'flat', expr: 'scream' }, 'panic'], ['bea', { back: true }, 'back view'], ['carlo', { propR: 'wonky', handR: [110, -120], expr: 'soul', gloom: 1 }, 'torn']]
+  : [...names.map((k) => [k, castPose[k], '']), ...[0, 1, 4].map((i) => [i, { expr: 'smile', turn: .2 }, ''])];
+const c = document.getElementById('c'), W = 1080, H = 1920; c.width = W; c.height = H; const x = c.getContext('2d');
+const cols = mode === 'faces' ? 4 : 3, rows = Math.ceil(cells.length / cols), w = W / cols, h = H / rows;
+cells.forEach(([id, p, label], i) => {
+  const r = createBarkada(id, { res: 1 }); r.setPose(p);
+  const cx = (i % cols) * w, cy = Math.floor(i / cols) * h;
+  x.fillStyle = (i + Math.floor(i / cols)) % 2 ? '#B98F58' : '#C9A26A'; x.fillRect(cx, cy, w, h);
+  if (mode === 'faces') { const top = 1360 - (r.cfg.leg + r.cfg.bh + r.cfg.headR * 2.5); x.save(); x.beginPath(); x.rect(cx, cy, w, h); x.clip(); x.drawImage(r.canvas, 250, top, 600, 600 * h / w, cx, cy, w, h); x.restore(); }
+  else { x.save(); x.beginPath(); x.rect(cx, cy, w, h); x.clip(); const s = h * 1.22; x.drawImage(r.canvas, cx + w / 2 - s * 1100 / 1400 / 2, cy + h - s - 34, s * 1100 / 1400, s); x.restore(); }
+  x.fillStyle = '#15131A'; x.font = 'bold 26px Arial'; x.textAlign = 'center'; x.fillText(r.name + (label ? ': ' + label : ''), cx + w / 2, cy + h - 12);
+});
+window.renderFramePNG = () => c.toDataURL('image/png').split(',')[1]; window.__ready = true;
+</script>

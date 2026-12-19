@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}</style>
+<canvas id="c"></canvas>
+<script>
+window.addEventListener('error', (e) => { window.__err = e.message + ' ' + e.filename + ':' + e.lineno; });
+window.addEventListener('unhandledrejection', (e) => { window.__err = String((e.reason && e.reason.stack) || e.reason); });
+</script>
+<script type="module">
+// Design sheets for the version 2 look. ?mode=cast | faces
+import { drawBarkada, drawHead, CAST, FACES, INK } from '/engine/lib/barkada_look.js';
+const mode = new URLSearchParams(location.search).get('mode') || 'cast', ids = Object.keys(CAST).filter((k) => mode === 'extras' ? k[0] === 'x' && +k.slice(1) < 6 : k[0] !== 'x');
+const c = document.getElementById('c'), x = c.getContext('2d'), W = c.width = 2100, H = c.height = mode === 'faces' ? 2000 : 2280;
+const g = x.createRadialGradient(W * .6, H * .3, 100, W * .5, H * .5, W * .9); g.addColorStop(0, '#F3C987'); g.addColorStop(1, '#B98150'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+const label = (s, a, b) => { x.font = '900 34px "Arial Black",Arial'; x.textAlign = 'center'; x.fillStyle = INK; x.fillText(s, a, b); };
+if (mode !== 'faces') ids.forEach((id, i) => {
+  const a = (i % 3) * 700 + 350, b = i < 3 ? 985 : 2165;
+  x.save(); x.translate(a, b); x.scale(1, .12); const s = x.createRadialGradient(0, 0, 10, 0, 0, 210); s.addColorStop(0, 'rgba(50,16,40,.6)'); s.addColorStop(1, 'rgba(50,16,40,0)'); x.fillStyle = s; x.fillRect(-220, -220, 440, 440); x.restore();
+  x.save(); x.translate(a, b); x.scale(1.06, 1.06); drawBarkada(x, id); x.restore(); label(CAST[id].name, a, b + 68);
+});
+else Object.keys(FACES).forEach((f, i) => { const a = (i % 4) * 525 + 262, b = Math.floor(i / 4) * 490 + 265; x.save(); x.translate(a, b); x.scale(1.02, 1.02); drawHead(x, ids[(i * 5 + Math.floor(i / 4)) % 6], { expr: f, turn: [-.35, .3, -.2, .4][i % 4] }); x.restore(); label(f, a, b + 212); });
+window.renderFramePNG = () => c.toDataURL('image/png').split(',')[1]; window.__ready = true;
+</script>

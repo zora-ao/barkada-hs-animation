@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Wala si Ma'am!</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "/engine/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script>
+window.addEventListener('error', (e) => { window.__err = e.message + ' @ ' + e.filename + ':' + e.lineno; });
+window.addEventListener('unhandledrejection', (e) => { window.__err = String((e.reason && e.reason.stack) || e.reason); });
+</script>
+<script type="module">
+// One scene file for the whole story, driven by GLOBAL time, so every clip joins perfectly. Shots are in SHOTS.
+import * as THREE from 'three';
+import { createLook, LIGHT, PROPS, drawHead, blink, talkShape, poseAt, walk } from '/engine/lib/barkada_look_rig.js';
+import { guitar, apron } from '/engine/lib/barkada_extras.js';
+import { makeTex } from '/engine/lib/world_kit.js';
+import { sheet } from '/engine/lib/group_world.js';
+import { createDoorway, createParty, createFishball, createHoop, createBall, createChair, createPen } from '/engine/lib/party_world.js';
+import { ROOM, seatPos } from '/engine/lib/classroom_set.js';
+import { createPublicRoom, createPublicHallway } from '/engine/lib/public_school.js';
+import { dance } from '/engine/lib/barkada_dances.js';
+import { createPost } from '/engine/lib/cine_post.js';
+
+const q = new URLSearchParams(location.search);
+const W = 1080, H = 1920, START = +(q.get('startFrame') || 0), FRAMES = +(q.get('frames') || 150);
+const tl = await (await fetch('/' + q.get('story') + '/timeline.json')).json(), FPS = tl.fps;
+const B = Object.fromEntries(tl.beats.map((b) => [b.id, b.start]));
+const say = (word, nth = 1) => { const n = (s) => s.toLowerCase().replace(/[^a-z']/g, ''); const w = tl.words.filter((x) => n(x.word) === word)[nth - 1]; if (!w) throw new Error('word not found: ' + word); return w.start; };
+const lerp = (a, b, u) => a + (b - a) * u, clamp01 = (u) => Math.max(0, Math.min(1, u)), ease = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); }, hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const pop = (t, t0, d = .22) => { const u = clamp01((t - t0) / d); return u <= 0 ? 0 : 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2; }; // fast in, small overshoot
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1A1220); scene.fog = new THREE.FogExp2(0xC79A6A, .016);
+const camera = new THREE.PerspectiveCamera(50, W / H, .08, 90); scene.add(camera);
+// ---------------------------------------------------------------- drawn textures and overlays fixed to the camera
+const tex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const INK = '#17121C', label = (x, s, a, b, size, max, col = INK) => { x.fillStyle = col; x.font = `900 ${size}px "Arial Black",Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, a, b, max); };
+const flat = (w, h, map, o = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, toneMapped: false, ...o })); scene.add(m); return m; };
+const overlay = (map, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = order; camera.add(m); return m; };
+const lines = [0, 1, 2].map((s) => tex(540, 960, (x) => { x.translate(270, 400); for (let i = 0; i < 74; i++) { const a = (i + hash(i + s * 91)) / 74 * 6.283, r = 300 + hash(i * 3 + s * 17) * 190, w = .006 + hash(i * 7 + s) * .022; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(Math.cos(a) * r, Math.sin(a) * r * 1.25); x.lineTo(Math.cos(a - w) * 1100, Math.sin(a - w) * 1100); x.lineTo(Math.cos(a + w) * 1100, Math.sin(a + w) * 1100); x.fill(); } }));
+const speed = overlay(lines[0], 99), white = overlay(null, 97);
+const vig = overlay(tex(270, 480, (x) => { const g = x.createRadialGradient(135, 210, 120, 135, 230, 330); g.addColorStop(0, 'rgba(18,6,26,0)'); g.addColorStop(1, 'rgba(18,6,26,.85)'); x.fillStyle = g; x.fillRect(0, 0, 270, 480); }), 98);
+const titleTex = (txt, size, col, y) => tex(W, H, (x) => { x.translate(W / 2, y); x.rotate(-.045); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.font = `900 ${size}px "Arial Black",Arial`; x.strokeStyle = INK; x.lineWidth = size * .24; x.strokeText(txt, 0, 10); x.fillStyle = col; x.fillText(txt, 0, 0); });
+const titles = [];
+
+const gleamTex = tex(128, 128, (x) => { x.translate(64, 64); x.fillStyle = '#FFF'; x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 11 : 58, a = i * Math.PI / 4; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.stroke(); });
+const stars = [...Array(9)].map(() => { const m = flat(.3, .3, gleamTex, { transparent: true, depthTest: false }); m.renderOrder = 50; return m; });
+const gleam = (i, t, t0, x, y, z, s = 1, d = .7) => { const u = (t - t0) / d, m = stars[i]; if (u <= 0 || u >= 1) return; m.visible = true; m.position.set(x, y, z); m.quaternion.copy(camera.quaternion); m.rotateZ(u * 1.4); m.scale.setScalar(Math.sin(u * Math.PI) * s + .001); };
+const rays = flat(6, 6, tex(1024, 1024, (x) => {
+  x.translate(512, 512); for (let i = 0; i < 16; i++) { const g = x.createRadialGradient(0, 0, 30, 0, 0, 510); g.addColorStop(0, 'rgba(255,220,120,.95)'); g.addColorStop(1, 'rgba(255,190,60,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 510, i * Math.PI / 8, i * Math.PI / 8 + .2); x.fill(); }
+  const g = x.createRadialGradient(0, 0, 10, 0, 0, 300); g.addColorStop(0, 'rgba(255,240,190,.9)'); g.addColorStop(1, 'rgba(255,220,120,0)'); x.fillStyle = g; x.fillRect(-512, -512, 1024, 1024);
+}), { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+
+const room = createPublicRoom(), hall = createPublicHallway(), doorway = createDoorway(), party = createParty(), stand = createFishball(), hoop = createHoop(), ballM = createBall(), chair = createChair(), pen3 = createPen(); scene.add(room.root, hall.root, doorway.root, party.root, stand.root, hoop, ballM, chair, pen3);
+const EXTRAS = [doorway.root, party.root, stand.root, hoop, ballM, chair, pen3];
+// the blackboard of this story covers the one built into the classroom: Ma'am's last instruction
+{ const hand = (c, s, x, y, n, col, al = 'center') => { c.font = `bold ${n}px "Comic Sans MS","Segoe Print",cursive`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(s, x, y); };
+  const m = sheet(4.2, 1.68, makeTex(1400, 560, (c, w, h) => { c.fillStyle = '#2C6A3C'; c.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { c.strokeStyle = `rgba(225,240,230,${.02 + hash(i) * .05})`; c.lineWidth = 30 + hash(i * 2) * 50; c.beginPath(); c.moveTo(hash(i * 3) * w, hash(i * 4) * h); c.quadraticCurveTo(hash(i * 5) * w, hash(i * 6) * h, hash(i * 7) * w, hash(i * 8) * h); c.stroke(); }
+    hand(c, 'KEEP', w / 2, 74, 104, '#FFF3B8'); hand(c, 'QUIET!', w / 2, 178, 104, '#FFF3B8'); c.strokeStyle = '#FFF3B8'; c.lineWidth = 7; c.beginPath(); c.moveTo(w * .36, 240); c.quadraticCurveTo(w / 2, 256, w * .64, 238); c.stroke(); hand(c, "- Ma'am Santos", w / 2 + 20, 292, 50, '#EAF3EC'); hand(c, 'Read p. 45', 50, 120, 50, '#EAF3EC', 'left'); hand(c, 'NOISY: Mikey', w - 50, 120, 50, '#FFB3A7', 'right'); })); m.position.set(0, 1.78, ROOM.FRONT + .056); m.receiveShadow = true; room.root.add(m); }
+
+// ---------------------------------------------------------------- cast
+const cast = {}, add = (k, opts = {}) => { cast[k] = createLook(k, opts); scene.add(cast[k].group); };
+for (const k of ['mikey', 'carlo', 'bea', 'pres']) add(k, { res: 1.9 }); add('spy', { res: 1.9, height: 1.6 }); add('beasalon', { res: 1.8, height: 1.44 }); add('jun', { res: 1.6 }); add('junparty', { res: 1.8, height: 1.78 });
+const seats = { jun: [0, 0], bea: [1, 0], mikey: [2, 0], pres: [3, 0], carlo: [4, 0], spy: [2, 3] };
+[[1, 1], [2, 1], [3, 1], [0, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [3, 3]].forEach((s, i) => { seats['x' + i] = s; add('x' + i, { res: i < 6 || i === 11 ? 1.5 : .8 }); });
+const students = Object.keys(seats), seedOf = (k) => students.indexOf(k) + 1;
+let redraw = true, light = '#FFF8EE'; // background classmates are drawn on twos, like hand-made animation
+const act = (k, pose, tint = light) => { const r = cast[k]; r.group.visible = true; r.tint(tint); r.mesh.rotation.z = pose.roll || 0; const sp = pose.spin ?? 1; r.mesh.scale.x = Math.abs(sp) < .07 ? .07 : sp; if (redraw || !r.drawn || k[0] !== 'x' || pose.smooth) { const tt = pose.time || 0; r.setPose(pose.seat || k[0] === 'x' ? pose : { ...pose, tilt: (pose.tilt || 0) + Math.sin(tt * 1.7) * .02 + (pose.turn || 0) * .06 }); r.drawn = true; } };
+const at = (k, x, y, z, pose, rz = 0) => { cast[k].place(x, y, z); act(k, pose); cast[k].mesh.rotation.z = rz; };
+const sit = (k) => cast[k].place(...seatPos(...seats[k])), S = { seat: ROOM.SEAT_H };
+const redPulse = overlay(null, 96);
+// everybody has a signature dance, and every step lands on the beat of the song
+const STYLE = { mikey: ['budots', 'smug'], bea: ['floss', 'deadpan'], pres: ['robot', 'neutral'], carlo: ['chicken', 'scream'], x0: ['noodle', 'happy'], x1: ['headbang', 'scream'], x2: ['disco', 'smug'], x3: ['sprinkler', 'happy'], x4: ['zombie', 'deadpan'], x5: ['tinikling', 'sparkle'], x6: ['boat', 'happy'], x7: ['disco', 'sparkle'], x8: ['twirl', 'happy'], x9: ['chicken', 'happy'], x10: ['budots', 'deadpan'], x11: ['tinikling', 'happy'] };
+const beatAt = (t) => (t < tSafe - .1 ? t - tBoom : t - tSafe + .08) * 2.2, groove = (k, t, name = STYLE[k][0]) => ({ time: t, blink: 0, smooth: 1, expr: STYLE[k][1], ...dance(name, Math.max(0, beatAt(t)), cast[k].M) });
+
+// ---------------------------------------------------------------- the class as a crowd. Ma'am is ALWAYS in the back row behind her book.
+const reading = (t) => ({ time: t, ...S, expr: 'deadpan', blink: 0, look: [0, .4], handL: [-140, -250], handR: [140, -250], propR: 'hidebook' });
+const POSE = [ // how every student froze, and how they party
+  { handL: [-120, -200], handR: [120, -60], shapeL: 'open' }, { handL: [-90, -40], handR: [150, -210], shapeR: 'open' }, { handL: [-60, -130], handR: [60, -130] }, { handL: [-150, -150], handR: [100, -30], shapeL: 'point' }, { handL: [-90, -30], handR: [96, -170] }];
+function classmate(k, mood, t, t0 = 0) {
+  const s = seedOf(k), j = hash(s * 13), w = Math.sin(t * (9 + j * 5) + s * 2), d = seats[k][0] % 2 ? -1 : 1, b = t * 7.4 + s * 1.3, base = { time: t + s, blink: blink(t, s), handL: [-70, -18], handR: [70, -18] };
+  if (mood === 'freeze') return { time: s, ...S, blink: 0, expr: ['shock', 'neutral', 'worry', 'shock', 'neutral'][s % 5], look: [-.3, 0], turn: (j - .5) * .7, ...POSE[s % 5] };
+  if (mood === 'plot') { const u = pop(t, t0 + j * .25); return { ...base, ...S, expr: u > .3 ? ['smug', 'happy', 'scheming'][s % 3] : 'neutral', turn: d * .5 * u, look: [d * .6 * u, 0] }; }
+  if (mood === 'party' || mood === 'stop') { const g = groove(k, t); return mood === 'stop' ? { ...g, spin: 1, expr: ['shock', 'worry', 'scream', 'shock'][s % 4] } : g; }
+  if (mood === 'hunt') { const u = pop(t, t0 + j * .2); return { ...base, blink: 0, expr: u > .3 ? ['angry', 'shock', 'scheming'][s % 3] : 'shock', lean: .05 * d * u, nod: .15, handL: [-120, -90 + w * 8], handR: [120, -90 - w * 8] }; }
+  if (mood === 'terror') { const u = pop(t, t0 + j * .7, .5), side = Math.sign(-ROOM.COLS[seats[k][0]] || 1); return { ...base, blink: 0, time: s, sweat: 1, gloom: u > .5 ? 1 : 0, expr: u > .4 ? ['shock', 'soul', 'worry', 'scream'][s % 4] : 'worry', turn: -side * .75 * u, look: [-side * .9 * u, 0], tilt: Math.sin(t * 50 + s) * .012, handL: [-74, -100], handR: [74, -100] }; }
+  return { ...base, ...S, expr: s % 3 ? 'neutral' : 'happy', turn: (j - .5) * .5 };
+}
+const crowd = (mood, t, t0, skip = []) => { for (const k of students) if (!skip.includes(k)) { sit(k); if (k === 'spy') act(k, mood === 'party' ? { ...reading(t), tilt: Math.sin(beatAt(t) * Math.PI) * .07, squash: .02 + .02 * Math.cos(beatAt(t) * Math.PI * 2), handL: [-140, -250 + Math.cos(beatAt(t) * Math.PI * 2) * 10], handR: [140, -250 + Math.cos(beatAt(t) * Math.PI * 2) * 10] } : reading(t)); else if (k === 'jun') act(k, { ...S, time: t, expr: 'sleepy', tilt: .2 + Math.sin(t * 1.4) * .05, zzz: 1, handL: [-70, -18], handR: [70, -18] }); else { const p = classmate(k, mood, t, t0), g = cast[k].group.position; if (!p.seat && seedOf(k) % 5 === 2) cast[k].place(g.x, .45, g.z + .2); act(k, p); } } };
+
+// ---------------------------------------------------------------- shots
+const tEnd = tl.totalDuration, tMaam = say("ma'am"), tRoll = say('walang') - .15, tBoom = say('fiesta') - .05, tCon = B.B04 - .1, tSal = say('salon') - .34, tBas = say('basketball') - .36, tFish = say('fishball'), tAbs = say('absent'), tNan = say('nandito'), tTay = say('tumayo') - .1, tGuys = say('guys', 2), tWork = say('seatwork'), tWorkEnd = tWork + .86;
+const tPig = say('pigilan'), tMiss = B.B09 - .62, tWala = say('wala', 2), tSafe = say('safe'), tEst = say('estudyante'), tKil = say('kilala'), tSaya = B.B11, tAh = say('ah'), tGood = say('good'), tWala3 = say('wala', 3), tBukas = say('bukas');
+const SOLO = 60 / 132 * 1.75, tDance = say('classroom') + .86, FLOOR = [1.5, .75, 0, -.75];
+const FRONT = [0, .6, -4.1], MID = [0, .6, -2.4], HX = 1200, WARM = '#FFF3E0', LAMPS = ['#FFE3EE', '#E2F3FF', '#FFF4D2', '#E9FFE4', '#EEE4FF'];
+const disco = (t) => { const b = t * 1.9, i = Math.floor(b), m = new THREE.Color(LAMPS[i % 5]); return '#' + m.lerp(new THREE.Color(LAMPS[(i + 1) % 5]), ease(b - i)).getHexString(); };
+const fiesta = (t, on = 1, freeze = null) => { party.root.visible = true; party.update(t, tBoom, on, freeze, camera); };
+const P = { mood: .42, spot: MID, tint: disco, wash: 1 };
+
+const SHOTS = [
+  // 0 B01 the door slams open
+  { at: 0, mood: 0, lines: .6, shake: [.02, .06], run(t) { doorway.root.visible = true; const a = t + .09; doorway.set(1.95 * (1 - Math.exp(-a * 16) * Math.cos(a * 20))); const u = ease((t + .25) / .55), j = t > tMaam - .05 ? 1 : 0, pant = Math.sin(t * 13) * .5 + .5;
+    at('carlo', lerp(-3.0, -2.72, u), 0, lerp(-3.92, -3.86, u), { time: t, blink: 0, sweat: 1, talk: talkShape(tl.words, t), squash: pant * .018, ...poseAt([[-1, { expr: 'scream', turn: .1, lean: .12, hop: .1, handL: [-190, -190], handR: [190, -200], shapeL: 'open', shapeR: 'open' }], [.22, { expr: 'scream', turn: 0, lean: .02, hop: 0, handL: [-170, -120], handR: [170, -120], shapeL: 'open', shapeR: 'open' }], [say('wala') - .06, { expr: 'sparkle', turn: 0, lean: 0, hop: 0, handL: [-60, -130], handR: [60, -130] }], [tMaam - .06, { expr: 'sparkle', turn: 0, lean: 0, hop: .07, handL: [-176, -300], handR: [176, -300], shapeL: 'open', shapeR: 'open' }]], t), hop: j ? Math.abs(Math.sin((t - tMaam) * 9)) * .06 : 0 }); } },
+  // 1 B02 two seconds of statues
+  { at: B.B02 - .12, mood: .12, freeze: 2.83, run(t) { crowd('freeze', t); } },
+  // 2 one ballpen dares to move
+  { at: tRoll, mood: .2, spot: [.9, .6, -1.9], freeze: 2.83, run(t) { for (const k of ['bea', 'x0', 'x3', 'jun']) { sit(k); act(k, k === 'bea' ? { ...S, time: 1, blink: 0, ...poseAt([[0, { expr: 'shock', turn: -.2, look: [-.8, .4], handL: [-80, -24], handR: [70, -24] }], [tRoll + .72, { expr: 'worry', turn: -.25, look: [-.8, .9], handL: [-80, -24], handR: [70, -24] }]], t) } : classmate(k, 'freeze', t)); }
+    const a = t - tRoll - .06, e = Math.max(0, a - .62), z = -1.7 - .31 * ease(Math.min(a, .62) / .62) ** 1.2 - e * .5; pen3.visible = true; pen3.scale.setScalar(1.7); const y = .742 - e * e * 4.9, land = y < .03; pen3.position.set(1.2, Math.max(.03, y), land ? -2.01 - .42 * .5 : z); pen3.rotation.set(-Math.max(0, a) * 13, 0, e > 0 ? Math.min(e, .4) * 1.6 : 0); } },
+  // 3 B03 fiesta
+  { at: B.B03 - .12, mood: .2, spot: MID, run(t) { crowd('plot', t, B.B03 - .1); } },
+  { at: tBoom, ...P, lines: .9, flash: [tBoom], shake: [tBoom, .08], run(t) { fiesta(t); crowd('party', t, 0); } },
+  // the dance break: one after the other they take the floor, then the whole barkada at once
+  ...['mikey', 'bea', 'pres', 'carlo'].map((k, i) => ({ at: tDance + i * SOLO, ...P, mood: .34, spot: [FLOOR[i], .6, -2.7], lines: .55, shake: [tDance + i * SOLO + .04, .035], run(t) { fiesta(t, .7); crowd('party', t, 0, ['mikey', 'bea', 'pres', 'carlo', 'x0', 'x1', 'x2']); ['mikey', 'bea', 'pres', 'carlo'].forEach((q, n) => { cast[q].place(FLOOR[n], 0, -2.7); const u = n === i ? Math.exp(-(t - tDance - i * SOLO) * 7) : 0; act(q, { ...groove(q, t), squash: u * .16 }); }); } })),
+  { at: tDance + 4 * SOLO, ...P, mood: .3, spot: [0, .6, -2.7], lines: .8, flash: [tDance + 4 * SOLO], shake: [tDance + 4 * SOLO, .05], run(t) { fiesta(t, .7); crowd('party', t, 0, ['mikey', 'bea', 'pres', 'carlo', 'x0', 'x1', 'x2']); [['mikey', 0, -1.64, .45], ['bea', .55, -2.6, 0], ['carlo', -.55, -2.6, 0], ['pres', 0, -3.0, 0]].forEach(([q, x, z, y]) => { cast[q].place(x, y, z); act(q, { ...groove(q, t, 'budots'), expr: { bea: 'deadpan', carlo: 'sparkle', pres: 'neutral', mikey: 'smug' }[q] }); }); } },
+  // B04 concert, salon, basketball
+  { at: tCon, ...P, mood: .7, spot: FRONT, lines: .4, shake: [say('concert'), .04], run(t) { fiesta(t); const b = beatAt(t) * Math.PI, s = Math.sin(b * 2), hk = Math.abs(Math.sin(b)); at('carlo', 0, 0, -3.95, { time: t, overlay: guitar, footL: [-30, 0, -1], footR: [30, -90 * Math.max(0, Math.sin(b)), 1], nod: hk * .4, expr: Math.sin(t * 5) > .3 ? 'scream' : 'sparkle', tilt: Math.sin(b) * .16, lean: Math.sin(b) * .08, hop: hk * .05, handL: [-60, -76 + s * 40], handR: [132, -192 + Math.sin(b) * 10] });
+      [['x1', -.78, -4.25], ['x3', .8, -4.3]].forEach(([k, x, z], i) => at(k, x, 0, z, i ? groove(k, t) : { ...groove(k, t), expr: 'scream', handR: [56, -226], propR: 'megaphone' })); } },
+  { at: tSal, ...P, spot: MID, run(t) { fiesta(t, .7); crowd('party', t, 0, ['bea', 'mikey', 'carlo', 'pres', 'jun', 'x0', 'x1', 'x2']); chair.visible = true; chair.position.set(0, 0, -2.45); const p = cast.beasalon, w = Math.sin(t * 15); p.place(0, 0, -2.7); act('beasalon', { ...S, time: t, blink: 0, expr: t > tSal + .5 ? 'proud' : 'happy', tilt: .06, handL: [-74, -20], handR: [112, -150], propR: 'mirror' });
+      at('x2', .58, 0, -2.62, { time: t, blink: blink(t, 4), expr: 'happy', turn: .5, look: [.5, .2], handL: [-70, -50], handR: [170, -262 + w * 12], propR: 'dryer' }); at('x0', -.6, 0, -2.62, { time: t, expr: 'smug', turn: -.5, look: [-.5, .2], handL: [-168, -290 + w * 22], propL: 'comb', handR: [80, -40] }); } },
+  { at: tBas, ...P, mood: .5, spot: FRONT, lines: .7, shake: [tBas + .78, .06], run(t) { fiesta(t, .8); hoop.visible = ballM.visible = true; hoop.position.set(.35, 0, -4.9); const a = t - tBas, u = clamp01(a / .78), h = Math.sin(Math.min(1, u) * 1.75) * .78, fall = Math.max(0, a - .95), y = Math.max(0, (a < .95 ? h : h - fall * fall * 5));
+      at('x5', lerp(-.95, -.12, ease(u)), y, -4.3, { time: t, blink: 0, expr: u < 1 ? 'scream' : 'sparkle', turn: .4, lean: .12 * (1 - u), handL: [-130, -60], handR: u < 1 ? [86, -420] : [140, -260], shapeR: 'open', shapeL: 'open', footL: y > .1 ? [-60, -70, 1] : undefined, footR: y > .1 ? [40, -30, 1] : undefined });
+      at('x4', .92, 0, -4.1, { time: t, expr: u > .7 ? 'shock' : 'angry', hot: 0, turn: -.5, look: [-.5, -.8], hop: Math.sin(clamp01((a - .3) / .6) * Math.PI) * .12, handL: [-120, -290], handR: [110, -300], shapeL: 'open', shapeR: 'open' });
+      const d = Math.max(0, a - .78); ballM.position.set(u < 1 ? lerp(-.62, .35, ease(u)) : .35, u < 1 ? lerp(1.3, 2.32, Math.sin(u * 1.5)) : Math.max(.13, 2.3 - d * 1.2 - d * d * 4.9 + (d > .56 ? Math.abs(Math.sin((d - .56) * 7)) * .5 : 0)), u < 1 ? -4.2 - .42 * u : -4.63); ballM.rotation.set(-a * 7, 0, 0); } },
+  // 8 B05 Mikey opens a business
+  { at: B.B05 - .1, ...P, mood: .3, spot: [0, .6, -3.4], tint: WARM, wash: 0, shake: [tFish, .03], run(t) { fiesta(t, .5); stand.root.visible = true; stand.root.position.set(0, 0, -3.35); stand.update(t);
+      at('mikey', .02, .1, -3.72, { time: t, blink: blink(t, 2), overlay: apron, talk: t > tFish - .05 ? talkShape(tl.words, t) : 0, ...poseAt([[0, { expr: 'smug', turn: .15, tilt: .05, handL: [-112, -130], handR: [104, -126] }], [say('tindahan'), { expr: 'proud', turn: 0, tilt: -.05, handL: [-176, -190], handR: [176, -190], shapeL: 'open', shapeR: 'open' }], [tFish - .1, { expr: 'happy', turn: .05, tilt: .05, handL: [-96, -120], handR: [116, -300], propR: 'fishball' }], [say('pesos') + .35, { expr: 'smug', turn: .15, tilt: .08, handL: [-150, -232], shapeL: 'open', handR: [116, -280], propR: 'fishball' }]], t) });
+      const g = Math.sin(t * 8) * 14; at('x2', -.86, 0, -3.0, { time: t, expr: 'sparkle', turn: .6, look: [.6, 0], hop: Math.abs(Math.sin(t * 6)) * .03, handL: [-70, -30], handR: [130, -190 + g], shapeR: 'open' }); at('x3', .88, 0, -3.0, { time: t, expr: 'happy', turn: -.6, look: [-.6, 0], handL: [-130, -196 - g], shapeL: 'open', handR: [70, -30] }); for (let i = 0; i < 3; i++) gleam(i, t, tFish + i * .16, [.42, .62, .3][i], [1.78, 1.6, 1.92][i], -3.4, .5); } },
+  // 9 B06 Jun is also absent
+  { at: B.B06 - .1, ...P, mood: .34, wash: .5, run(t) { fiesta(t, .7); crowd('party', t, 0, ['jun', 'x3', 'x5']); const h = t > tAbs - .12, p = seatPos(0, 0), k = h ? 'junparty' : 'jun', br = Math.sin(t * 2.1); cast[k].place(p[0], 0, p[2]); act(k, { ...S, time: t, expr: 'sleepy', zzz: 1, turn: -.1, tilt: .04 + Math.sin(beatAt(t) * Math.PI) * .2, nod: .12 + .16 * Math.abs(Math.cos(beatAt(t) * Math.PI)), squash: br * .012 + (h ? .07 * Math.exp(-(t - tAbs + .12) * 9) : 0), handL: [-74, -18], handR: [74, -18] }); gleam(0, t, tAbs - .1, 1.65, 1.75, -2.2, .7); } },
+  // 10 B07 the music dies
+  { at: B.B07 - .08, mood: .5, spot: MID, tint: '#DCE0F6', freeze: B.B07, run(t) { const f = B.B07; fiesta(t, 0, f); crowd('stop', f, 0, ['pres']); const u = pop(t, tTay, .3); if (t > tTay) at('pres', 0, 0, -2.55, { time: t, blink: 0, expr: 'scheming', squash: .2 * (1 - Math.min(1, u)), nod: .15, handL: [-104, -70], handR: [104, -70] }, 0); } },
+  { at: say('pres') - .08, mood: 1, spot: [0, .6, -2.7], tint: '#FFF6E4', lines: .5, shake: [say('pres'), .04], freeze: B.B07, run(t) { const f = B.B07; fiesta(t, 0, f); light = '#8C8CB8'; crowd('stop', f, 0, ['pres', 'mikey', 'bea', 'carlo']); light = '#FFF6E4';
+      at('pres', 0, 0, -2.75, { time: t, blink: 0, talk: t > tGuys - .04 ? talkShape(tl.words, t) : 0, ...poseAt([[0, { expr: 'scheming', turn: 0, nod: .15, handL: [-104, -70], handR: [104, -70] }], [tGuys - .08, { expr: 'sparkle', turn: 0, nod: 0, handL: [-110, -60], handR: [140, -280], shapeR: 'open' }], [say('hingi'), { expr: 'sparkle', turn: .1, tilt: .08, nod: 0, handL: [-40, -130], handR: [40, -130] }], [tWork - .06, { expr: 'happy', turn: 0, tilt: 0, nod: 0, handL: [-110, -60], handR: [128, -170], propR: 'pad' }]], t) }); for (let i = 0; i < 4; i++) gleam(i, t, tWork + i * .1, [-.45, .5, -.3, .3][i], 1.35 + (i % 2) * .16, -2.95, .5); } },
+  // 12 B08 forty students, one mission
+  { at: tWorkEnd, mood: .35, spot: MID, tint: '#FFE2DC', alarm: 1, lines: .6, shake: [tWorkEnd, .06], run(t) { crowd('hunt', t, tWorkEnd, ['pres', 'x1']); } },
+  { at: say('one') - .12, mood: .7, spot: MID, tint: '#FFE9DC', alarm: 1, shake: [say('mission'), .04], run(t) { const m = say('mission') - .05, g = (i) => pop(t, say('one') - .1 + i * .24, .25); crowd('hunt', t, 0, ['pres', 'x1', 'bea', 'mikey', 'carlo', 'x0', 'x2']);
+      [['bea', .6, -2.5], ['mikey', -.6, -2.5], ['carlo', 0, -2.75]].forEach(([k, x, z], i) => { const u = g(i); if (u > 0) at(k, x, (1 - u) * .35, z, { time: t, blink: 0, hot: 0, expr: t > m ? ['angry', 'scheming', 'angry'][i] : 'suspicious', turn: [.25, -.25, 0][i], nod: .15, handL: t > m && i === 2 ? [-60, -140] : [-104, -70], handR: t > m && i === 2 ? [60, -140] : [104, -70] }); }); } },
+  // 14 the dive
+  { at: tPig - .14, mood: .3, spot: MID, tint: '#FFEBD8', lines: .9, shake: [tMiss + .3, .09], run(t) { const a = t - tPig + .14, u = a / (tMiss - tPig + .14), d = Math.max(0, t - tMiss), w = walk(a * 3.4 + d * 8, 1, .8), g = (y) => Math.max(0, y - d * d * 9);
+      for (const k of ['x3', 'x4', 'x6', 'x8', 'x9']) { sit(k); act(k, { ...classmate(k, 'hunt', t, 0), expr: 'scream', handL: [-170, -260], handR: [170, -260], shapeL: 'open', shapeR: 'open' }); }
+      const fly = (k, x, y, z, s, e, kx) => { const q = Math.min(1, u), px = x - s * kx * q, yy = g(y + Math.sin(q * Math.PI * .8) * .22); at(k, px, yy + .1, z - q * .2, { time: t * .3, blink: 0, sweat: 1, expr: d > .28 ? 'pain' : e, hot: 0, turn: s > 0 ? -.2 : .2, handL: [-232, -350 - 14 * Math.sin(a * 6)], handR: [232, -350 - 14 * Math.sin(a * 5)], shapeL: 'open', shapeR: 'open', footL: [-30, -30 + Math.sin(a * 5) * 30, 1], footR: [30, -60 - Math.sin(a * 5) * 30, 1] }, s > 0 ? -1.22 - d * .5 : 1.22 + d * .5); };
+      fly('x0', 2.05, 1.35, -1.7, 1, 'scream', .4); fly('x2', -2.05, 1.25, -1.75, -1, 'shock', .4); fly('mikey', -1.95, .62, -2.35, -1, 'scream', .55); fly('carlo', 1.95, .72, -2.4, 1, 'crying', .55); fly('bea', 1.85, .12, -2.75, 1, 'scream', .5);
+      const px = lerp(-.1, -.02, u); at('pres', px, 0, -3.0 - u * .25 - d * .9, { time: t, blink: 0, ...w, handL: [w.handL[0], -50], handR: [128, -176], propR: 'pad', expr: d > .25 ? 'happy' : 'proud', turn: 0, tilt: Math.sin(a * 3.4) * .06 }); } },
+  // 15 B09 the empty hallway
+  { at: B.B09 - .1, world: 'hall', run(t) { const a = t - say('door') + .35; hall.update(0, -1.75 * ease(a / .4)); const u = ease((a - .1) / .5), l = say('door') + .55; if (a > -.1) at('pres', HX - 1.95 + u * .85, 0, -1.02, { time: t, blink: blink(t, 5), ...poseAt([[0, { expr: 'happy', turn: .4, lean: .1, look: [.5, 0], handL: [-100, -60], handR: [110, -150], propR: 'pad' }], [l, { expr: 'neutral', turn: .6, lean: .14, look: [.9, 0], handL: [-100, -60], handR: [110, -150], propR: 'pad' }]], t) }); } },
+  { at: tWala - .06, world: 'hall', run(t) { hall.update(Math.max(0, t - tWala + .2), -1.75); } },
+  { at: say('nakita') + .62, world: 'hall', run(t) { hall.update(0, -1.75); at('pres', HX - .42, 0, -1.2, { time: t, blink: blink(t * 1.3, 3), ...poseAt([[0, { expr: 'neutral', turn: -.3, look: [-.7, 0], handL: [-100, -40], handR: [108, -130], propR: 'pad' }], [say('nakita') + 1.0, { expr: 'worry', turn: .1, look: [0, 0], tilt: .1, handL: [-150, -190], shapeL: 'open', handR: [108, -120], propR: 'pad' }]], t) }); } },
+  // 18 safe!
+  { at: tSafe - .1, ...P, lines: 1, flash: [tSafe], shake: [tSafe, .07], run(t) { fiesta(t); crowd('party', t, 0, ['bea', 'x1', 'mikey']); at('bea', 0, 0, -2.6, { time: t, blink: 0, talk: 0, expr: 'scream', squash: t < tSafe + .2 ? .08 : 0, handL: [-206, -188], handR: [206, -188], shapeL: 'open', shapeR: 'open' }); } },
+  // 19 B10 the student nobody knows
+  { at: B.B10 - .08, ...P, run(t) { fiesta(t); crowd('party', t, 0, ['mikey', 'x1', 'x7']); } },
+  { at: tEst - .1, mood: .78, spot: [0, .6, 1.95], tint: '#FFEBD2', run(t) { fiesta(t, .25); light = '#B9B2DC'; crowd('party', t, 0, ['mikey', 'x1', 'x7', 'bea', 'pres', 'spy']); light = '#FFEBD2'; sit('spy'); const u = ease((t - tKil + .1) / .35); act('spy', { ...reading(t), expr: 'suspicious', look: [t > tKil + .45 ? .8 : t > tKil + .2 ? -.8 : 0, 0], handL: [-140, -250 + u * 70], handR: [140, -250 + u * 70] }); } },
+  // 21 B11 the book goes down
+  { at: tSaya - .14, mood: 1, spot: [0, .6, 1.95], tint: '#FFF0DA', lines: .7, shake: [tSaya + .12, .06], flash: [tSaya + .1], freeze: tSaya, run(t) { fiesta(t, 0, tSaya); light = '#7C7CA8'; crowd('stop', tSaya, 0, ['mikey', 'x1', 'x7', 'bea', 'pres', 'spy', 'x10', 'x11']); light = '#FFF0DA'; const u = ease((t - tSaya + .06) / .2); sit('spy'); act('spy', { ...S, time: t, blink: 0, talk: t > tSaya + .1 ? talkShape(tl.words, t) : 0, expr: t > tAh ? 'scheming' : 'happy', tilt: .05 * u, nod: t > tAh ? .1 : 0, handL: [-140, lerp(-180, -60, u)], handR: [140, lerp(-180, -60, u)], propR: 'hidebook' }); } },
+  { at: tAh + .36, mood: .9, spot: MID, tint: '#DDE2FF', lines: 1, shake: [tAh + .36, .05], freeze: tSaya, run(t) { fiesta(t, 0, tSaya); light = '#8484B4'; crowd('stop', tSaya, 0, ['mikey', 'bea', 'carlo', 'x1', 'pres']); light = '#DDE2FF'; const f = { time: 0, blink: 0, gloom: 1, sweat: 1 }, j = Math.sin(t * 60) * .014; at('mikey', -.56, 0, -2.6, { ...f, overlay: apron, expr: 'shock', turn: -.15, tilt: j, handL: [-96, -110], handR: [110, -170], propR: 'fishball' }); at('carlo', .56, 0, -2.6, { ...f, overlay: guitar, expr: 'crying', turn: .15, tilt: -j, handL: [-60, -76], handR: [132, -192] }); at('beasalon', 0, 0, -2.85, { ...f, expr: 'scream', tilt: j, handL: [-60, -150], handR: [60, -150], shapeL: 'open', shapeR: 'open' }); } },
+  // 23 B12 good news
+  { at: tGood - .12, mood: .85, spot: [0, .6, 1.95], tint: '#FFF0DA', freeze: tSaya, run(t) { fiesta(t, 0, tSaya); light = '#7C7CA8'; crowd('terror', t, 0, ['mikey', 'x1', 'x7', 'bea', 'pres', 'spy', 'x10', 'x11']); light = '#FFF0DA'; at('spy', 0, 0, 1.75, { time: t, blink: t < tWala3 - .4 && blink(t, 3), talk: talkShape(tl.words, t), ...poseAt([[0, { expr: 'happy', turn: .1, tilt: .06, handL: [-20, -112], handR: [20, -112] }], [say('class'), { expr: 'happy', turn: -.05, tilt: -.05, handL: [-110, -50], handR: [150, -216], shapeR: 'open' }], [tWala3 - .35, { expr: 'proud', turn: 0, tilt: 0, handL: [-100, -60], handR: [118, -170], propR: 'longlist' }], [tWala3 - .04, { expr: 'scheming', turn: 0, tilt: 0, nod: .12, handL: [-100, -60], handR: [118, -170], propR: 'longlist' }]], t) }); } },
+  { at: tBukas + .84, mood: .8, spot: [0, .6, 1.95], tint: '#E2E4FF', freeze: tSaya, run(t) { fiesta(t, 0, tSaya); const s0 = tBukas + .8; crowd('terror', t, s0, ['spy', 'mikey', 'x1', 'x7']); at('spy', 0, .3, 1.9, { time: t, blink: 0, expr: 'scheming', handL: [-100, -60], handR: [118, -170], propR: 'longlist' }, 0); } }
+];
+
+// ---------------------------------------------------------------- the camera: ONE continuous path for the whole story.
+// slow creep, then a fast fly in or out, again and again; cuts only between places, hidden by a whip pan.
+// [time at the middle of the move, position, look at, fov, seconds the move takes (0 = cut), creep (zoom per second, - = out), slide x/s]
+const A = (i) => SHOTS[i].at, DOOR = [-2.75, 1.2, -3.9];
+const CAM = [
+  [0, [-.5, 1.1, -3.22], DOOR, 52, 0, .12],
+  [say('wala') - .02, [-1.42, 1.28, -3.46], [-2.75, 1.26, -3.86], 46, .4, .1],
+  [tMaam, [-.75, 1.15, -3.28], [-2.75, 1.3, -3.88], 52, .4, .06],
+  [A(1), [.55, 1.5, -5.0], [0, .95, -.6], 56, .55, .03, -.3],
+  [A(2) + .02, [1.02, 1.02, -3.0], [1.16, .86, -1.8], 46, .55, .12],
+  [A(3), [-.1, 1.3, -4.6], [0, 1.05, -1.4], 48, .5, .14],
+  [A(4) + .02, [0, 1.5, -5.05], [0, 1.2, -1.0], 60, .4, .03, .25],
+  [say('classroom'), [.5, 1.2, -4.6], [0, 1.15, -1.0], 54, .6, .04, -.3],
+  [A(5), [1.36, 1.0, -5.0], [1.5, .98, -2.7], 49, .3, .07, .1],
+  [A(6), [.9, 1.08, -5.0], [.75, 1.0, -2.7], 47, .26, .09, -.1],
+  [A(7), [-.12, .95, -5.0], [0, .98, -2.7], 46, .26, .08, .1],
+  [A(8), [-.5, 1.08, -5.0], [-.75, 1.0, -2.7], 49, .26, .08, -.1],
+  [A(9), [0, 1.25, -5.1], [0, 1.1, -2.7], 58, .32, .06],
+  [A(10), [-.35, .85, -2.0], [0, 1.16, -4.1], 54, .6, .07, .25],
+  [A(11), [.12, 1.2, -5.05], [0, 1.08, -2.5], 54, .5, .06, -.1],
+  [A(12), [-.5, 1.0, -1.6], [.16, 1.5, -4.5], 56, .5, .05, .25],
+  [A(13), [.35, 1.5, -.7], [0, 1.2, -3.5], 52, .55, .05, -.2],
+  [say('tindahan'), [-.25, 1.35, -1.15], [0, 1.28, -3.5], 50, .55, .05, .12],
+  [tFish - .02, [.1, 1.5, -2.05], [.06, 1.46, -3.7], 46, .4, .09],
+  [A(14), [1.0, 1.45, -4.7], [1.5, 1.1, -1.6], 54, .65, .05, .2],
+  [tAbs - .1, [1.72, 1.3, -3.85], [1.84, 1.24, -1.84], 46, .5, .06],
+  [tNan, [1.82, 1.34, -3.35], [1.88, 1.3, -1.84], 43, .4, .08],
+  [A(15), [.4, 1.45, -5.0], [0, 1.05, -1.6], 54, .6, .06, -.2],
+  [A(16), [0, .78, -4.35], [0, 1.02, -2.7], 50, .4, .06],
+  [tGuys, [.04, 1.12, -4.45], [0, 1.12, -2.75], 48, .4, .06],
+  [tWork, [0, 1.12, -4.12], [0, 1.1, -2.75], 46, .35, .1],
+  [A(17) + .02, [0, 1.35, -5.05], [0, 1.05, -1.2], 58, .35, .1],
+  [say('students'), [0, 1.25, -4.2], [0, 1.1, -1.2], 54, .5, .09],
+  [A(18), [0, 1.0, -5.0], [0, 1.1, -2.5], 52, .45, .06],
+  [say('mission'), [0, 1.2, -4.55], [0, 1.2, -2.6], 48, .4, .09],
+  [A(19), [.25, 1.0, -5.08], [0, 1.08, -2.6], 60, .4, .03, -.12],
+  [tMiss + .22, [.02, 1.05, -5.08], [0, .95, -2.9], 56, .4, .03],
+  [A(20), [HX + .5, 1.35, 1.7], [HX - .75, 1.15, -1.1], 48, 0, .05],
+  [say('door') + .5, [HX + .05, 1.3, .55], [HX - .78, 1.15, -1.1], 46, .5, .06],
+  [A(21), [HX + .1, 1.35, -1.9], [HX + .02, 1.1, -9], 56, .5, -.02],
+  [A(22), [HX + .1, 1.25, .95], [HX - .4, 1.14, -1.2], 46, .5, .08],
+  [A(23), [0, 1.2, -4.95], [0, 1.1, -2.6], 52, 0, .1],
+  [A(24), [.4, 1.6, -5.05], [0, 1.15, -.6], 56, .55, .05, -.3],
+  [tEst + .3, [0, 1.4, -2.2], [0, 1.1, 1.9], 50, 1.5, .07],
+  [tKil - .25, [0, 1.36, .1], [0, 1.2, 1.9], 46, .7, .09],
+  [A(26) + .1, [0, 1.22, .42], [0, 1.2, 1.9], 43, .35, .1],
+  [A(27), [0, 1.15, -5.05], [0, 1.1, -2.7], 54, .34, .1],
+  [A(28), [-.15, 1.5, -.75], [0, 1.22, 1.8], 48, .5, .05, .08],
+  [tWala3 - .1, [-.1, 1.36, -.12], [-.1, 1.32, 1.8], 44, .5, .09],
+  [tBukas + .9, [0, 1.66, -4.8], [0, 1.1, .9], 53, .55, .1]
+].map(([t, p, l, fov, dur, creep = .05, slide = 0]) => ({ t, p, l, fov: fov >= 44 ? Math.min(62, fov * 1.13) : fov * 1.05, dur, creep, slide, a: t - dur / 2, b: t + dur / 2 }));
+CAM.forEach((k, i) => { if (i && k.a < CAM[i - 1].b - .001) { const m = Math.max(CAM[i - 1].t + .08, Math.min(k.t - .08, (k.a + CAM[i - 1].b) / 2)); CAM[i - 1].b = k.a = m; } }); // close neighbours: shorten both moves
+const WHIPS = [[A(20), -1], [A(23), 1], [tEnd + .02, .45]]; const whip = (t) => WHIPS.reduce((y, [c, d]) => { const q = t - c; return q > -.22 && q < 0 ? y + d * 1.7 * ((q + .22) / .22) ** 2.4 : q >= 0 && q < .26 ? y - d * 1.7 * (1 - q / .26) ** 2.4 : y; }, 0);
+window.CAM_MOVES = CAM.slice(1).map((k, i) => ({ t: k.t, dur: +(k.b - k.a).toFixed(2), flip: Math.sign(k.l[2] - k.p[2]) !== Math.sign(CAM[i].l[2] - CAM[i].p[2]) }));
+const holdCam = (k, t) => { // where the camera sits at time t if it only creeps
+  const d = t - k.b, p = [k.p[0] + k.slide * d, k.p[1] + Math.sin(t * 1.3) * .012, k.p[2]], dx = k.l[0] - p[0], dy = k.l[1] - p[1], dz = k.l[2] - p[2];
+  return { p, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), lf: Math.log(k.fov) - k.creep * d };
+};
+const flyEase = (u) => { const q = u < .5 ? 8 * u ** 4 : 1 - 8 * (1 - u) ** 4; return q * .55 + ease(u) * .45; }; // slow start, very fast middle, soft landing
+function camAt(t) { const c = camPath(t), y = whip(t); if (y) { c.yaw += y; c.fly = 1; } return c; }
+function camPath(t) {
+  let i = 0; while (i < CAM.length - 1 && t >= CAM[i + 1].a) i++;
+  const k = CAM[i], h = holdCam(k, t); if (t >= k.b || !i) return h;
+  const g = holdCam(CAM[i - 1], t), u = flyEase(clamp01((t - k.a) / (k.b - k.a))); let dy = h.yaw - g.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) > 2.2) dy = Math.abs(dy) * (i % 2 ? 1 : -1) + (Math.sign(dy) !== (i % 2 ? 1 : -1) ? (i % 2 ? 1 : -1) * 2 * (Math.PI - Math.abs(dy)) : 0);
+  return { p: g.p.map((v, n) => lerp(v, h.p[n], u)), yaw: g.yaw + dy * u, pitch: lerp(g.pitch, h.pitch, u), lf: lerp(g.lf, h.lf, u), fly: 1 };
+}
+
+const post = createPost(renderer, scene, camera, W, H); for (const k in cast) cast[k].mesh.userData.flat = true; post.patch();
+const out2d = document.createElement('canvas'); out2d.width = W; out2d.height = H; const o2 = out2d.getContext('2d');
+camera.rotation.order = 'YXZ';
+function aim(t, s, ts = t) { // ts: shake uses the frame's own time, so motion blur never doubles the picture
+  const c = camAt(t); let sx = 0, sy = 0; if (s.shake) { const a = ts - s.shake[0]; if (a > 0 && a < .5) { const d = s.shake[1] * (1 - a / .5) ** 2; sx = Math.sin(a * 92) * d; sy = Math.cos(a * 77) * d; } }
+  camera.position.set(c.p[0] + sx, c.p[1] + sy, c.p[0] > 100 ? c.p[2] : Math.max(-5.1, c.p[2])); camera.rotation.set(c.pitch, c.yaw, 0); camera.fov = Math.exp(c.lf); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  for (const k in cast) if (cast[k].group.visible) cast[k].faceCamera(camera);
+  const h = 2 * Math.tan(camera.fov * Math.PI / 360) * .2; for (const m of [speed, vig, white, redPulse]) { m.position.z = -.2; m.scale.set(h * W / H * 1.02, h * 1.02, 1); } for (const m of titles) { const { y, k } = m.userData; m.scale.set(h * W / H * k, h * k, 1); m.position.set(0, h * y * (1 - k), -.2); }
+}
+function update(f) {
+  const t = (START + f) / FPS; let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].at) i++;
+  const s = SHOTS[i];
+  redraw = f === 0 || (START + f) % 2 === 0 || Math.floor(s.at * FPS) >= START + f - 1; for (const k in cast) { if (redraw) cast[k].drawn = false; cast[k].group.visible = false; }
+  for (const m of [...stars, rays, ...EXTRAS]) m.visible = false; doorway.off();
+  room.root.visible = !s.world; hall.root.visible = s.world === 'hall';
+  if (!s.world) { room.update(s.freeze == null ? t : s.freeze); room.setMood(s.mood || 0, s.spot || [0, .6, 0]); } light = typeof s.tint === 'function' ? s.tint(t) : s.tint || '#FFF8EE'; const dk = s.mood || 0;
+  const [fc, fd] = s.world ? [0xE0B88A, .022] : dk > .5 ? [0x2A1C3A, .02] : [0xB98A62, .02]; scene.fog.color.set(fc); scene.fog.density = fd;
+  // characters are lit by the same light as the room: window sun from the left in class shots, spotlight or parol glow in the dark
+  const facing = camAt(t).yaw, toClass = Math.cos(facing) < 0; LIGHT.uSide.value.set(s.world ? 1 : toClass ? -1 : 1, .7); LIGHT.uRim.value.set(s.wash === 1 ? s.tint(t + 1.2) : dk > .7 ? '#FFE2A8' : '#FFC983'); LIGHT.uRimK.value = .55; LIGHT.uShade.value.set(dk > .5 ? '#A9A2D6' : '#C9BDDC'); LIGHT.uShadeK.value = .6;
+  aim(t, s); s.run(t); aim(t, s);
+  let fl = 0; for (const a of s.flash || []) { const d = t - a; if (d >= 0 && d < .32) fl = Math.max(fl, .75 * (1 - d / .32) ** 2); }
+  const al = s.alarm ? .12 + .13 * (.5 + .5 * Math.sin((t - tWorkEnd) * 9)) : s.wash ? .085 * s.wash : 0; redPulse.visible = al > 0; redPulse.material.opacity = al; redPulse.material.color.set(s.alarm ? '#E4141C' : ['#FF4FA0', '#38A8FF', '#FFC23A', '#8A5AFF'][Math.floor(t * 2.35) % 4]);
+  vig.material.opacity = .62 + .38 * (s.mood || 0); white.visible = fl > .01; white.material.opacity = fl; white.material.color.set(0xE4E9FF);
+  const la = t - s.at; speed.material.opacity = (s.lines || 0) * (la < .9 ? 1 : Math.max(0, 1 - (la - .9) / .3)) * .85; speed.visible = speed.material.opacity > .01; speed.material.map = lines[Math.floor(t * 12) % 3];
+  // motion blur: average several camera positions inside this one frame (only while the camera is fast)
+  const c0 = camAt(t), c1 = camAt(t + .5 / FPS), v = Math.abs(c1.yaw - c0.yaw) * 1.6 + Math.hypot(...c1.p.map((q, n) => q - c0.p[n])) * .5 + Math.abs(c1.lf - c0.lf), n = c0.fly ? Math.max(1, Math.min(24, Math.ceil(v * 120))) : 1;
+  renderer.shadowMap.autoUpdate = true;
+  for (let j = 0; j < n; j++) { if (n > 1) aim(t + (j / n - .25) * .5 / FPS, s, t); if (!j || n < 9 || j % 3 === 0) post.ao(); renderer.render(scene, camera); renderer.shadowMap.autoUpdate = false; o2.globalAlpha = 1 / (j + 1); o2.drawImage(canvas, 0, 0); }
+  o2.globalAlpha = 1; post.grade(o2, canvas, s.world ? .12 : (s.mood || 0) * .8);
+}
+window.TOTAL_FRAMES = FRAMES; window.SHOT_TIMES = SHOTS.map((s) => s.at); window.SHOT_CAMS = CAM.map((k) => k.b);
+window.renderFrame = (f) => { update(f); return out2d.toDataURL('image/jpeg', .94).split(',')[1]; };
+window.renderFramePNG = (f) => { update(f); return out2d.toDataURL('image/png').split(',')[1]; };
+window.__ready = true;
+</script>
+</body>
+</html>

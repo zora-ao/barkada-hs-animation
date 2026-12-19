@@ -1,0 +1,87 @@
+{
+  "project": "my-story",
+  "page": "Barkada HS",
+  "series": "Barkada HS",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "edge",
+    "name": "fil-PH-BlessicaNeural",
+    "rate": "+6%",
+    "gapSec": 0.2
+  },
+  "music": {
+    "mood": "bright",
+    "volume": 0.07
+  },
+  "captions": {
+    "font": "Arial Black",
+    "size": 92,
+    "outline": 9,
+    "y": 0.76
+  },
+  "hook": "Okay class, may surprise quiz tayo!",
+  "cast": [
+    {
+      "name": "Ma'am Santos"
+    },
+    {
+      "name": "Mikey"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B01",
+      "name": "Hook",
+      "narration": "Okay class, may surprise quiz tayo!",
+      "visual": "Ma'am smiles, then turns evil"
+    },
+    {
+      "beat_id": "B02",
+      "name": "Panic",
+      "narration": "Biglang tahimik ang buong classroom.",
+      "visual": "The whole class is shocked, Jun sleeps"
+    },
+    {
+      "beat_id": "B03",
+      "name": "Mikey",
+      "narration": "Ma'am, puwede po bang bukas na lang?",
+      "visual": "Mikey tries his luck"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip01",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B01",
+        "B02",
+        "B03"
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "type": "sting",
+      "word": "quiz",
+      "nth": 1,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "beat": "B02",
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "bukas",
+      "nth": 1,
+      "gain": 0.3
+    }
+  ]
+}

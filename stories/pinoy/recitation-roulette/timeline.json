@@ -1,0 +1,1278 @@
+{
+  "voice": "elevenlabs:XfrpynvzEP8gcG1UgOVl",
+  "totalDuration": 64.79,
+  "fps": 30,
+  "totalFrames": 1944,
+  "beats": [
+    {
+      "id": "B00",
+      "start": 0.2,
+      "end": 2.05,
+      "dur": 1.85
+    },
+    {
+      "id": "B01",
+      "start": 2.17,
+      "end": 6.81,
+      "dur": 4.64
+    },
+    {
+      "id": "B02",
+      "start": 6.95,
+      "end": 12.31,
+      "dur": 5.36
+    },
+    {
+      "id": "B03",
+      "start": 12.45,
+      "end": 19.81,
+      "dur": 7.36
+    },
+    {
+      "id": "B04",
+      "start": 19.95,
+      "end": 22.19,
+      "dur": 2.24
+    },
+    {
+      "id": "B05",
+      "start": 22.33,
+      "end": 30.01,
+      "dur": 7.68
+    },
+    {
+      "id": "B06",
+      "start": 30.15,
+      "end": 37.83,
+      "dur": 7.68
+    },
+    {
+      "id": "B07",
+      "start": 37.97,
+      "end": 42.05,
+      "dur": 4.08
+    },
+    {
+      "id": "B08",
+      "start": 42.19,
+      "end": 47.87,
+      "dur": 5.68
+    },
+    {
+      "id": "B09",
+      "start": 48.01,
+      "end": 55.21,
+      "dur": 7.2
+    },
+    {
+      "id": "B10",
+      "start": 55.35,
+      "end": 57.67,
+      "dur": 2.32
+    },
+    {
+      "id": "B11",
+      "start": 57.81,
+      "end": 61.89,
+      "dur": 4.08
+    }
+  ],
+  "words": [
+    {
+      "word": "Sino...",
+      "start": 0.35,
+      "end": 0.68,
+      "beat": "B00"
+    },
+    {
+      "word": "ang",
+      "start": 0.76,
+      "end": 1,
+      "beat": "B00"
+    },
+    {
+      "word": "next?",
+      "start": 1.176,
+      "end": 3.16,
+      "beat": "B00"
+    },
+    {
+      "word": "Mas",
+      "start": 2.17,
+      "end": 2.25,
+      "beat": "B01"
+    },
+    {
+      "word": "scary",
+      "start": 2.317,
+      "end": 2.65,
+      "beat": "B01"
+    },
+    {
+      "word": "pa",
+      "start": 2.677,
+      "end": 2.73,
+      "beat": "B01"
+    },
+    {
+      "word": "sa",
+      "start": 2.783,
+      "end": 2.89,
+      "beat": "B01"
+    },
+    {
+      "word": "horror",
+      "start": 2.936,
+      "end": 3.21,
+      "beat": "B01"
+    },
+    {
+      "word": "movie",
+      "start": 3.277,
+      "end": 3.61,
+      "beat": "B01"
+    },
+    {
+      "word": "si",
+      "start": 3.637,
+      "end": 3.69,
+      "beat": "B01"
+    },
+    {
+      "word": "Ma'am,",
+      "start": 3.79,
+      "end": 4.17,
+      "beat": "B01"
+    },
+    {
+      "word": "kapag",
+      "start": 4.39,
+      "end": 5.13,
+      "beat": "B01"
+    },
+    {
+      "word": "hawak",
+      "start": 5.17,
+      "end": 5.45,
+      "beat": "B01"
+    },
+    {
+      "word": "niya",
+      "start": 5.477,
+      "end": 5.61,
+      "beat": "B01"
+    },
+    {
+      "word": "ang",
+      "start": 5.63,
+      "end": 5.69,
+      "beat": "B01"
+    },
+    {
+      "word": "index",
+      "start": 5.757,
+      "end": 6.09,
+      "beat": "B01"
+    },
+    {
+      "word": "cards.",
+      "start": 6.183,
+      "end": 6.81,
+      "beat": "B01"
+    },
+    {
+      "word": "Nandoon",
+      "start": 6.96,
+      "end": 7.27,
+      "beat": "B02"
+    },
+    {
+      "word": "ang",
+      "start": 7.31,
+      "end": 7.43,
+      "beat": "B02"
+    },
+    {
+      "word": "name",
+      "start": 7.478,
+      "end": 7.67,
+      "beat": "B02"
+    },
+    {
+      "word": "mo.",
+      "start": 7.723,
+      "end": 7.91,
+      "beat": "B02"
+    },
+    {
+      "word": "Forty",
+      "start": 8.185,
+      "end": 8.47,
+      "beat": "B02"
+    },
+    {
+      "word": "cards.",
+      "start": 8.563,
+      "end": 9.27,
+      "beat": "B02"
+    },
+    {
+      "word": "One",
+      "start": 9.513,
+      "end": 9.67,
+      "beat": "B02"
+    },
+    {
+      "word": "question.",
+      "start": 9.741,
+      "end": 10.39,
+      "beat": "B02"
+    },
+    {
+      "word": "Zero",
+      "start": 10.893,
+      "end": 11.35,
+      "beat": "B02"
+    },
+    {
+      "word": "mercy.",
+      "start": 11.497,
+      "end": 12.31,
+      "beat": "B02"
+    },
+    {
+      "word": "Kaya",
+      "start": 12.461,
+      "end": 12.61,
+      "beat": "B03"
+    },
+    {
+      "word": "ang",
+      "start": 12.63,
+      "end": 12.69,
+      "beat": "B03"
+    },
+    {
+      "word": "buong",
+      "start": 12.743,
+      "end": 12.93,
+      "beat": "B03"
+    },
+    {
+      "word": "class,",
+      "start": 12.983,
+      "end": 13.33,
+      "beat": "B03"
+    },
+    {
+      "word": "naka-survival",
+      "start": 13.37,
+      "end": 14.13,
+      "beat": "B03"
+    },
+    {
+      "word": "mode.",
+      "start": 14.194,
+      "end": 14.61,
+      "beat": "B03"
+    },
+    {
+      "word": "Si",
+      "start": 14.779,
+      "end": 15.01,
+      "beat": "B03"
+    },
+    {
+      "word": "Bea,",
+      "start": 15.09,
+      "end": 15.49,
+      "beat": "B03"
+    },
+    {
+      "word": "nahulog",
+      "start": 15.57,
+      "end": 16.05,
+      "beat": "B03"
+    },
+    {
+      "word": "daw",
+      "start": 16.09,
+      "end": 16.21,
+      "beat": "B03"
+    },
+    {
+      "word": "ang",
+      "start": 16.25,
+      "end": 16.37,
+      "beat": "B03"
+    },
+    {
+      "word": "ballpen.",
+      "start": 16.434,
+      "end": 17.01,
+      "beat": "B03"
+    },
+    {
+      "word": "Si",
+      "start": 17.326,
+      "end": 17.49,
+      "beat": "B03"
+    },
+    {
+      "word": "Pres,",
+      "start": 17.586,
+      "end": 18.05,
+      "beat": "B03"
+    },
+    {
+      "word": "biglang",
+      "start": 18.272,
+      "end": 18.61,
+      "beat": "B03"
+    },
+    {
+      "word": "nagbasa",
+      "start": 18.65,
+      "end": 19.01,
+      "beat": "B03"
+    },
+    {
+      "word": "ng",
+      "start": 19.063,
+      "end": 19.17,
+      "beat": "B03"
+    },
+    {
+      "word": "notes.",
+      "start": 19.25,
+      "end": 19.81,
+      "beat": "B03"
+    },
+    {
+      "word": "Eh",
+      "start": 19.976,
+      "end": 20.11,
+      "beat": "B04"
+    },
+    {
+      "word": "si",
+      "start": 20.137,
+      "end": 20.19,
+      "beat": "B04"
+    },
+    {
+      "word": "Carlo?",
+      "start": 20.257,
+      "end": 20.67,
+      "beat": "B04"
+    },
+    {
+      "word": "Si",
+      "start": 20.723,
+      "end": 20.83,
+      "beat": "B04"
+    },
+    {
+      "word": "Carlo,",
+      "start": 20.883,
+      "end": 21.23,
+      "beat": "B04"
+    },
+    {
+      "word": "naging",
+      "start": 21.27,
+      "end": 21.55,
+      "beat": "B04"
+    },
+    {
+      "word": "chair.",
+      "start": 21.63,
+      "end": 22.19,
+      "beat": "B04"
+    },
+    {
+      "word": "Then",
+      "start": 22.458,
+      "end": 22.57,
+      "beat": "B05"
+    },
+    {
+      "word": "biglang",
+      "start": 22.61,
+      "end": 22.89,
+      "beat": "B05"
+    },
+    {
+      "word": "nag-stop",
+      "start": 22.95,
+      "end": 23.45,
+      "beat": "B05"
+    },
+    {
+      "word": "si",
+      "start": 23.477,
+      "end": 23.53,
+      "beat": "B05"
+    },
+    {
+      "word": "Ma'am.",
+      "start": 23.61,
+      "end": 23.93,
+      "beat": "B05"
+    },
+    {
+      "word": "Kumuha",
+      "start": 24.49,
+      "end": 25.21,
+      "beat": "B05"
+    },
+    {
+      "word": "siya",
+      "start": 25.237,
+      "end": 25.291,
+      "beat": "B05"
+    },
+    {
+      "word": "ng",
+      "start": 25.37,
+      "end": 25.53,
+      "beat": "B05"
+    },
+    {
+      "word": "one",
+      "start": 25.59,
+      "end": 25.77,
+      "beat": "B05"
+    },
+    {
+      "word": "card.",
+      "start": 25.866,
+      "end": 26.33,
+      "beat": "B05"
+    },
+    {
+      "word": "Tinitigan",
+      "start": 27.368,
+      "end": 27.85,
+      "beat": "B05"
+    },
+    {
+      "word": "niya.",
+      "start": 27.877,
+      "end": 28.97,
+      "beat": "B05"
+    },
+    {
+      "word": "Car...",
+      "start": 29.306,
+      "end": 30.01,
+      "beat": "B05"
+    },
+    {
+      "word": "Nag-flashback",
+      "start": 30.154,
+      "end": 30.95,
+      "beat": "B06"
+    },
+    {
+      "word": "ang",
+      "start": 31.01,
+      "end": 31.19,
+      "beat": "B06"
+    },
+    {
+      "word": "buong",
+      "start": 31.243,
+      "end": 31.59,
+      "beat": "B06"
+    },
+    {
+      "word": "life",
+      "start": 31.67,
+      "end": 31.99,
+      "beat": "B06"
+    },
+    {
+      "word": "ni",
+      "start": 32.043,
+      "end": 32.15,
+      "beat": "B06"
+    },
+    {
+      "word": "Carlo.",
+      "start": 32.23,
+      "end": 32.71,
+      "beat": "B06"
+    },
+    {
+      "word": "Carmela!",
+      "start": 33.913,
+      "end": 34.87,
+      "beat": "B06"
+    },
+    {
+      "word": "Si",
+      "start": 35.83,
+      "end": 35.99,
+      "beat": "B06"
+    },
+    {
+      "word": "Carlo,",
+      "start": 36.097,
+      "end": 36.71,
+      "beat": "B06"
+    },
+    {
+      "word": "born",
+      "start": 36.822,
+      "end": 37.27,
+      "beat": "B06"
+    },
+    {
+      "word": "again.",
+      "start": 37.35,
+      "end": 37.83,
+      "beat": "B06"
+    },
+    {
+      "word": "Kaso,",
+      "start": 37.97,
+      "end": 38.45,
+      "beat": "B07"
+    },
+    {
+      "word": "absent",
+      "start": 38.519,
+      "end": 38.93,
+      "beat": "B07"
+    },
+    {
+      "word": "si",
+      "start": 38.957,
+      "end": 39.01,
+      "beat": "B07"
+    },
+    {
+      "word": "Carmela.",
+      "start": 39.058,
+      "end": 39.89,
+      "beat": "B07"
+    },
+    {
+      "word": "So",
+      "start": 39.97,
+      "end": 40.13,
+      "beat": "B07"
+    },
+    {
+      "word": "kumuha",
+      "start": 40.17,
+      "end": 40.53,
+      "beat": "B07"
+    },
+    {
+      "word": "ulit",
+      "start": 40.583,
+      "end": 40.77,
+      "beat": "B07"
+    },
+    {
+      "word": "si",
+      "start": 40.823,
+      "end": 40.93,
+      "beat": "B07"
+    },
+    {
+      "word": "Ma'am",
+      "start": 40.97,
+      "end": 41.09,
+      "beat": "B07"
+    },
+    {
+      "word": "ng",
+      "start": 41.143,
+      "end": 41.25,
+      "beat": "B07"
+    },
+    {
+      "word": "new",
+      "start": 41.31,
+      "end": 41.49,
+      "beat": "B07"
+    },
+    {
+      "word": "card.",
+      "start": 41.57,
+      "end": 42.05,
+      "beat": "B07"
+    },
+    {
+      "word": "Si",
+      "start": 42.19,
+      "end": 42.27,
+      "beat": "B08"
+    },
+    {
+      "word": "Mikey,",
+      "start": 42.35,
+      "end": 42.83,
+      "beat": "B08"
+    },
+    {
+      "word": "super",
+      "start": 42.937,
+      "end": 43.47,
+      "beat": "B08"
+    },
+    {
+      "word": "chill",
+      "start": 43.51,
+      "end": 43.71,
+      "beat": "B08"
+    },
+    {
+      "word": "lang.",
+      "start": 43.774,
+      "end": 44.11,
+      "beat": "B08"
+    },
+    {
+      "word": "Kasi",
+      "start": 44.31,
+      "end": 44.99,
+      "beat": "B08"
+    },
+    {
+      "word": "ninakaw",
+      "start": 45.261,
+      "end": 45.55,
+      "beat": "B08"
+    },
+    {
+      "word": "niya",
+      "start": 45.603,
+      "end": 45.75,
+      "beat": "B08"
+    },
+    {
+      "word": "ang",
+      "start": 45.76,
+      "end": 45.79,
+      "beat": "B08"
+    },
+    {
+      "word": "card",
+      "start": 45.854,
+      "end": 46.11,
+      "beat": "B08"
+    },
+    {
+      "word": "niya,",
+      "start": 46.163,
+      "end": 46.43,
+      "beat": "B08"
+    },
+    {
+      "word": "first",
+      "start": 46.55,
+      "end": 47.15,
+      "beat": "B08"
+    },
+    {
+      "word": "day",
+      "start": 47.19,
+      "end": 47.31,
+      "beat": "B08"
+    },
+    {
+      "word": "pa",
+      "start": 47.363,
+      "end": 47.47,
+      "beat": "B08"
+    },
+    {
+      "word": "lang.",
+      "start": 47.518,
+      "end": 47.87,
+      "beat": "B08"
+    },
+    {
+      "word": "Pero",
+      "start": 48.01,
+      "end": 48.25,
+      "beat": "B09"
+    },
+    {
+      "word": "binaba",
+      "start": 48.29,
+      "end": 48.57,
+      "beat": "B09"
+    },
+    {
+      "word": "ni",
+      "start": 48.623,
+      "end": 48.73,
+      "beat": "B09"
+    },
+    {
+      "word": "Ma'am",
+      "start": 48.77,
+      "end": 48.89,
+      "beat": "B09"
+    },
+    {
+      "word": "ang",
+      "start": 48.93,
+      "end": 49.05,
+      "beat": "B09"
+    },
+    {
+      "word": "cards.",
+      "start": 49.143,
+      "end": 49.69,
+      "beat": "B09"
+    },
+    {
+      "word": "Then,",
+      "start": 49.818,
+      "end": 50.49,
+      "beat": "B09"
+    },
+    {
+      "word": "nag-smile",
+      "start": 50.621,
+      "end": 50.97,
+      "beat": "B09"
+    },
+    {
+      "word": "siya.",
+      "start": 51.023,
+      "end": 51.45,
+      "beat": "B09"
+    },
+    {
+      "word": "Okay",
+      "start": 52.057,
+      "end": 52.41,
+      "beat": "B09"
+    },
+    {
+      "word": "class,",
+      "start": 52.477,
+      "end": 52.89,
+      "beat": "B09"
+    },
+    {
+      "word": "sino",
+      "start": 53.034,
+      "end": 53.61,
+      "beat": "B09"
+    },
+    {
+      "word": "ang",
+      "start": 53.65,
+      "end": 53.77,
+      "beat": "B09"
+    },
+    {
+      "word": "wala",
+      "start": 53.83,
+      "end": 54.01,
+      "beat": "B09"
+    },
+    {
+      "word": "pang",
+      "start": 54.058,
+      "end": 54.25,
+      "beat": "B09"
+    },
+    {
+      "word": "recitation?",
+      "start": 54.31,
+      "end": 55.21,
+      "beat": "B09"
+    },
+    {
+      "word": "Lahat",
+      "start": 55.409,
+      "end": 55.59,
+      "beat": "B10"
+    },
+    {
+      "word": "ng",
+      "start": 55.643,
+      "end": 55.75,
+      "beat": "B10"
+    },
+    {
+      "word": "classmates,",
+      "start": 55.808,
+      "end": 56.47,
+      "beat": "B10"
+    },
+    {
+      "word": "nakaturo",
+      "start": 56.51,
+      "end": 56.87,
+      "beat": "B10"
+    },
+    {
+      "word": "kay",
+      "start": 56.91,
+      "end": 57.03,
+      "beat": "B10"
+    },
+    {
+      "word": "Mikey.",
+      "start": 57.11,
+      "end": 57.67,
+      "beat": "B10"
+    },
+    {
+      "word": "Dahan-dahan",
+      "start": 57.816,
+      "end": 58.29,
+      "beat": "B11"
+    },
+    {
+      "word": "siyang",
+      "start": 58.317,
+      "end": 58.45,
+      "beat": "B11"
+    },
+    {
+      "word": "tumayo.",
+      "start": 58.51,
+      "end": 59.09,
+      "beat": "B11"
+    },
+    {
+      "word": "Ma'am,",
+      "start": 60.273,
+      "end": 60.73,
+      "beat": "B11"
+    },
+    {
+      "word": "may",
+      "start": 60.863,
+      "end": 60.93,
+      "beat": "B11"
+    },
+    {
+      "word": "I",
+      "start": 60.97,
+      "end": 61.01,
+      "beat": "B11"
+    },
+    {
+      "word": "go",
+      "start": 61.09,
+      "end": 61.25,
+      "beat": "B11"
+    },
+    {
+      "word": "out",
+      "start": 61.31,
+      "end": 61.49,
+      "beat": "B11"
+    },
+    {
+      "word": "po?",
+      "start": 61.597,
+      "end": 61.89,
+      "beat": "B11"
+    }
+  ],
+  "captions": [
+    {
+      "t0": 2.17,
+      "t1": 2.677,
+      "text": "Mas scary"
+    },
+    {
+      "t0": 2.677,
+      "t1": 2.936,
+      "text": "pa sa"
+    },
+    {
+      "t0": 2.936,
+      "t1": 3.637,
+      "text": "horror movie"
+    },
+    {
+      "t0": 3.637,
+      "t1": 4.39,
+      "text": "si Ma'am"
+    },
+    {
+      "t0": 4.39,
+      "t1": 5.477,
+      "text": "kapag hawak"
+    },
+    {
+      "t0": 5.477,
+      "t1": 5.757,
+      "text": "niya ang"
+    },
+    {
+      "t0": 5.757,
+      "t1": 6.96,
+      "text": "index cards."
+    },
+    {
+      "t0": 6.96,
+      "t1": 7.478,
+      "text": "Nandoon ang"
+    },
+    {
+      "t0": 7.478,
+      "t1": 7.91,
+      "text": "name mo."
+    },
+    {
+      "t0": 8.185,
+      "t1": 9.27,
+      "text": "Forty cards."
+    },
+    {
+      "t0": 9.513,
+      "t1": 10.39,
+      "text": "One question."
+    },
+    {
+      "t0": 10.893,
+      "t1": 12.461,
+      "text": "Zero mercy."
+    },
+    {
+      "t0": 12.461,
+      "t1": 12.743,
+      "text": "Kaya ang"
+    },
+    {
+      "t0": 12.743,
+      "t1": 13.37,
+      "text": "buong class"
+    },
+    {
+      "t0": 13.37,
+      "t1": 14.194,
+      "text": "naka-survival"
+    },
+    {
+      "t0": 14.194,
+      "t1": 14.779,
+      "text": "mode."
+    },
+    {
+      "t0": 14.779,
+      "t1": 15.57,
+      "text": "Si Bea"
+    },
+    {
+      "t0": 15.57,
+      "t1": 16.25,
+      "text": "nahulog daw"
+    },
+    {
+      "t0": 16.25,
+      "t1": 17.01,
+      "text": "ang ballpen."
+    },
+    {
+      "t0": 17.326,
+      "t1": 18.272,
+      "text": "Si Pres"
+    },
+    {
+      "t0": 18.272,
+      "t1": 18.65,
+      "text": "biglang"
+    },
+    {
+      "t0": 18.65,
+      "t1": 19.25,
+      "text": "nagbasa ng"
+    },
+    {
+      "t0": 19.25,
+      "t1": 19.976,
+      "text": "notes."
+    },
+    {
+      "t0": 19.976,
+      "t1": 20.257,
+      "text": "Eh si"
+    },
+    {
+      "t0": 20.257,
+      "t1": 20.723,
+      "text": "Carlo?"
+    },
+    {
+      "t0": 20.723,
+      "t1": 21.27,
+      "text": "Si Carlo"
+    },
+    {
+      "t0": 21.27,
+      "t1": 22.19,
+      "text": "naging chair."
+    },
+    {
+      "t0": 22.458,
+      "t1": 22.95,
+      "text": "Then biglang"
+    },
+    {
+      "t0": 22.95,
+      "t1": 23.61,
+      "text": "nag-stop si"
+    },
+    {
+      "t0": 23.61,
+      "t1": 23.93,
+      "text": "Ma'am."
+    },
+    {
+      "t0": 24.49,
+      "t1": 25.37,
+      "text": "Kumuha siya"
+    },
+    {
+      "t0": 25.37,
+      "t1": 25.866,
+      "text": "ng one"
+    },
+    {
+      "t0": 25.866,
+      "t1": 26.33,
+      "text": "card."
+    },
+    {
+      "t0": 27.368,
+      "t1": 27.877,
+      "text": "Tinitigan"
+    },
+    {
+      "t0": 27.877,
+      "t1": 28.97,
+      "text": "niya."
+    },
+    {
+      "t0": 29.306,
+      "t1": 30.154,
+      "text": "Car..."
+    },
+    {
+      "t0": 30.154,
+      "t1": 31.01,
+      "text": "Nag-flashback"
+    },
+    {
+      "t0": 31.01,
+      "t1": 31.67,
+      "text": "ang buong"
+    },
+    {
+      "t0": 31.67,
+      "t1": 32.23,
+      "text": "life ni"
+    },
+    {
+      "t0": 32.23,
+      "t1": 32.71,
+      "text": "Carlo."
+    },
+    {
+      "t0": 33.913,
+      "t1": 34.87,
+      "text": "Carmela!"
+    },
+    {
+      "t0": 35.83,
+      "t1": 36.822,
+      "text": "Si Carlo"
+    },
+    {
+      "t0": 36.822,
+      "t1": 37.97,
+      "text": "born again."
+    },
+    {
+      "t0": 37.97,
+      "t1": 38.519,
+      "text": "Kaso"
+    },
+    {
+      "t0": 38.519,
+      "t1": 39.058,
+      "text": "absent si"
+    },
+    {
+      "t0": 39.058,
+      "t1": 39.97,
+      "text": "Carmela."
+    },
+    {
+      "t0": 39.97,
+      "t1": 40.583,
+      "text": "So kumuha"
+    },
+    {
+      "t0": 40.583,
+      "t1": 40.97,
+      "text": "ulit si"
+    },
+    {
+      "t0": 40.97,
+      "t1": 41.31,
+      "text": "Ma'am ng"
+    },
+    {
+      "t0": 41.31,
+      "t1": 42.19,
+      "text": "new card."
+    },
+    {
+      "t0": 42.19,
+      "t1": 42.937,
+      "text": "Si Mikey"
+    },
+    {
+      "t0": 42.937,
+      "t1": 43.774,
+      "text": "super chill"
+    },
+    {
+      "t0": 43.774,
+      "t1": 44.31,
+      "text": "lang."
+    },
+    {
+      "t0": 44.31,
+      "t1": 45.603,
+      "text": "Kasi ninakaw"
+    },
+    {
+      "t0": 45.603,
+      "t1": 45.854,
+      "text": "niya ang"
+    },
+    {
+      "t0": 45.854,
+      "t1": 46.55,
+      "text": "card niya"
+    },
+    {
+      "t0": 46.55,
+      "t1": 47.363,
+      "text": "first day"
+    },
+    {
+      "t0": 47.363,
+      "t1": 48.01,
+      "text": "pa lang."
+    },
+    {
+      "t0": 48.01,
+      "t1": 48.623,
+      "text": "Pero binaba"
+    },
+    {
+      "t0": 48.623,
+      "t1": 48.93,
+      "text": "ni Ma'am"
+    },
+    {
+      "t0": 48.93,
+      "t1": 49.818,
+      "text": "ang cards."
+    },
+    {
+      "t0": 49.818,
+      "t1": 50.621,
+      "text": "Then"
+    },
+    {
+      "t0": 50.621,
+      "t1": 51.023,
+      "text": "nag-smile"
+    },
+    {
+      "t0": 51.023,
+      "t1": 51.45,
+      "text": "siya."
+    },
+    {
+      "t0": 52.057,
+      "t1": 53.034,
+      "text": "Okay class"
+    },
+    {
+      "t0": 53.034,
+      "t1": 53.83,
+      "text": "sino ang"
+    },
+    {
+      "t0": 53.83,
+      "t1": 54.31,
+      "text": "wala pang"
+    },
+    {
+      "t0": 54.31,
+      "t1": 55.409,
+      "text": "recitation?"
+    },
+    {
+      "t0": 55.409,
+      "t1": 55.808,
+      "text": "Lahat ng"
+    },
+    {
+      "t0": 55.808,
+      "t1": 56.51,
+      "text": "classmates"
+    },
+    {
+      "t0": 56.51,
+      "t1": 57.11,
+      "text": "nakaturo kay"
+    },
+    {
+      "t0": 57.11,
+      "t1": 57.816,
+      "text": "Mikey."
+    },
+    {
+      "t0": 57.816,
+      "t1": 58.317,
+      "text": "Dahan-dahan"
+    },
+    {
+      "t0": 58.317,
+      "t1": 59.09,
+      "text": "siyang tumayo."
+    },
+    {
+      "t0": 60.273,
+      "t1": 60.863,
+      "text": "Ma'am"
+    },
+    {
+      "t0": 60.863,
+      "t1": 61.09,
+      "text": "may I"
+    },
+    {
+      "t0": 61.09,
+      "t1": 61.597,
+      "text": "go out"
+    },
+    {
+      "t0": 61.597,
+      "t1": 61.89,
+      "text": "po?"
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "project": "wala-si-maam",
+  "page": "Barkada HS",
+  "series": "Barkada HS",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "name": "Luigi - Conversational & Expressive",
+    "voiceId": "XfrpynvzEP8gcG1UgOVl",
+    "model": "eleven_v3",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.05
+    },
+    "gapSec": 0.14,
+    "tailSec": 1.5,
+    "pronounce": {
+      "Bea": "Beya",
+      "Ma'am": "Mam"
+    }
+  },
+  "music": {
+    "mood": "party",
+    "volume": 0.27,
+    "sections": [
+      {
+        "at": 0,
+        "mood": "none"
+      },
+      {
+        "at": 7.13,
+        "mood": "party"
+      },
+      {
+        "at": 26.27,
+        "mood": "none"
+      },
+      {
+        "at": 30.621,
+        "mood": "tense",
+        "gain": 1.5
+      },
+      {
+        "at": 38.353,
+        "mood": "none"
+      },
+      {
+        "at": 42.381,
+        "mood": "party"
+      },
+      {
+        "at": 44.199,
+        "mood": "party",
+        "gain": 0.45
+      },
+      {
+        "at": 47.63,
+        "mood": "none"
+      },
+      {
+        "at": 49.33,
+        "mood": "tense",
+        "gain": 1.2,
+        "fade": 0.4
+      }
+    ]
+  },
+  "captions": {
+    "font": "Arial Black",
+    "size": 92,
+    "outline": 9,
+    "y": 0.76
+  },
+  "hook": "Guys, wala si Ma'am!",
+  "language": "fil-en",
+  "cast": [
+    {
+      "name": "Bea"
+    },
+    {
+      "name": "Mikey"
+    },
+    {
+      "name": "Carlo"
+    },
+    {
+      "name": "Jun"
+    },
+    {
+      "name": "Pres"
+    },
+    {
+      "name": "Ma'am Santos"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip01",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B01",
+        "B02",
+        "B03"
+      ]
+    },
+    {
+      "id": "clip02",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B04",
+        "B05",
+        "B06"
+      ]
+    },
+    {
+      "id": "clip03",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B07",
+        "B08"
+      ]
+    },
+    {
+      "id": "clip04",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B09",
+        "B10"
+      ]
+    },
+    {
+      "id": "clip05",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B11",
+        "B12"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B01",
+      "name": "Hook",
+      "narration": "Guys, wala si Ma'am!",
+      "say": "[shouting] Guys, WALA SI MAM!!",
+      "visual": "Carlo bursts through the door, out of breath. Fast zoom.",
+      "gapAfter": 0.35,
+      "gainDb": -5.5
+    },
+    {
+      "beat_id": "B02",
+      "name": "Silence",
+      "narration": "Two seconds. Walang gumalaw.",
+      "say": "[whispering] Two seconds. Walang gumalaw.",
+      "visual": "The class is frozen. One ballpen rolls off a desk.",
+      "gapAfter": 0.55,
+      "gainDb": 9
+    },
+    {
+      "beat_id": "B03",
+      "name": "Explosion",
+      "narration": "Tapos, naging fiesta ang classroom.",
+      "say": "[excited] Tapos, naging FIESTA ang classroom!",
+      "visual": "Papers fly, disco lights.",
+      "gapAfter": 3.95
+    },
+    {
+      "beat_id": "B04",
+      "name": "The party",
+      "narration": "May concert. May salon. May basketball.",
+      "say": "[excited] May concert! May salon! May basketball!",
+      "visual": "Three quick scenes.",
+      "gapAfter": 0.25
+    },
+    {
+      "beat_id": "B05",
+      "name": "Mikey",
+      "narration": "Si Mikey, may tindahan na agad. Fishball, five pesos!",
+      "say": "Si Mikey, may tindahan na agad. [shouting] Fishball, five pesos!",
+      "visual": "Ma'am's table is a fishball stand.",
+      "gapAfter": 0.3
+    },
+    {
+      "beat_id": "B06",
+      "name": "Jun",
+      "narration": "Si Jun? Absent din. Pero nandito.",
+      "say": "Si Jun? Absent din. [deadpan] Pero nandito.",
+      "visual": "Jun sleeps with confetti on his head.",
+      "gapAfter": 0.35,
+      "gainDb": 7
+    },
+    {
+      "beat_id": "B07",
+      "name": "Pres",
+      "narration": "Pero biglang tumayo si Pres. Guys, hingi tayo ng seatwork!",
+      "say": "[serious] Pero biglang tumayo si Pres. [cheerful] Guys, hingi tayo ng seatwork!",
+      "visual": "Music stops. Villain spotlight.",
+      "gapAfter": 0.4
+    },
+    {
+      "beat_id": "B08",
+      "name": "The chase",
+      "narration": "Forty students. One mission. Pigilan si Pres!",
+      "say": "[intense] Forty students. One mission. [shouting] Pigilan si Pres!",
+      "visual": "Slow motion dive, they all miss.",
+      "gapAfter": 0.9,
+      "gainDb": -1.5
+    },
+    {
+      "beat_id": "B09",
+      "name": "The door",
+      "narration": "Pagbukas ng door, wala siyang nakita. Safe!",
+      "say": "Pagbukas ng door, wala siyang nakita. [shouting] Safe!",
+      "visual": "Empty hallway, everyone cheers.",
+      "gapAfter": 0.45,
+      "gainDb": -1.5
+    },
+    {
+      "beat_id": "B10",
+      "name": "Twist",
+      "narration": "Pero may isang estudyante sa likod na hindi nila kilala.",
+      "say": "[whispering] Pero may isang estudyante sa likod, na hindi nila kilala.",
+      "visual": "Slow push to the last row.",
+      "gapAfter": 0.6,
+      "gainDb": 8
+    },
+    {
+      "beat_id": "B11",
+      "name": "Reveal",
+      "narration": "Ang saya niyo, ah.",
+      "say": "[calm, sinister] Ang saya niyo, ah.",
+      "visual": "The book goes down. It is Ma'am in a school uniform.",
+      "gapAfter": 0.6,
+      "gainDb": 3.5
+    },
+    {
+      "beat_id": "B12",
+      "name": "Ending",
+      "narration": "Good news, class. Wala ako bukas.",
+      "say": "[sweetly] Good news, class. [sinister] Wala ako bukas.",
+      "visual": "Forty terrified faces look at the back row.",
+      "gapAfter": 0.2,
+      "gainDb": 2
+    }
+  ],
+  "sfx": [
+    {
+      "type": "thud",
+      "at": 0,
+      "gain": 0.8
+    },
+    {
+      "type": "click",
+      "at": 0.06,
+      "gain": 0.5
+    },
+    {
+      "type": "thud",
+      "at": 0.2,
+      "gain": 0.35
+    },
+    {
+      "type": "sparkle",
+      "word": "wala",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "ma'am",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "at": 2.846,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "at": 3.346,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "at": 3.846,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "at": 3.99,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 4.09,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 4.19,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 4.29,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 4.39,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 4.49,
+      "gain": 0.3
+    },
+    {
+      "type": "click",
+      "at": 4.9,
+      "gain": 0.7
+    },
+    {
+      "type": "tick",
+      "at": 5.0,
+      "gain": 0.6
+    },
+    {
+      "type": "tick",
+      "at": 5.08,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "at": 6.18,
+      "gain": 0.22
+    },
+    {
+      "type": "pop",
+      "at": 6.32,
+      "gain": 0.22
+    },
+    {
+      "type": "pop",
+      "at": 6.46,
+      "gain": 0.22
+    },
+    {
+      "type": "pop",
+      "at": 6.6,
+      "gain": 0.22
+    },
+    {
+      "type": "thud",
+      "at": 7.13,
+      "gain": 0.9
+    },
+    {
+      "type": "cheer",
+      "at": 7.13,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "at": 7.18,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "at": 7.18,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 7.27,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 7.36,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 7.45,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 7.54,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 7.63,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 7.72,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 8.94,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "at": 9.12,
+      "gain": 0.14
+    },
+    {
+      "type": "pop",
+      "at": 9.735,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "at": 10.531,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "at": 10.611,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "at": 10.838,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "at": 11.065,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "at": 11.326,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "at": 11.426,
+      "gain": 0.16
+    },
+    {
+      "type": "cheer",
+      "at": 12.102,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "at": 12.102,
+      "gain": 0.5
+    },
+    {
+      "type": "cheer",
+      "word": "concert",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.25
+    },
+    {
+      "type": "sparkle",
+      "word": "salon",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "at": 15.717,
+      "gain": 0.6
+    },
+    {
+      "type": "cheer",
+      "at": 15.737,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "at": 16.237,
+      "gain": 0.2
+    },
+    {
+      "type": "pop",
+      "word": "tindahan",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "word": "tindahan",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.3
+    },
+    {
+      "type": "sparkle",
+      "word": "fishball",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.35
+    },
+    {
+      "type": "chime",
+      "word": "pesos",
+      "nth": 1,
+      "offset": 0.3,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "absent",
+      "nth": 1,
+      "offset": -0.12,
+      "gain": 0.5
+    },
+    {
+      "type": "boing",
+      "word": "absent",
+      "nth": 1,
+      "offset": -0.08,
+      "gain": 0.25
+    },
+    {
+      "type": "boing",
+      "word": "nandito",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.18
+    },
+    {
+      "type": "scratch",
+      "at": 26.23,
+      "gain": 0.75
+    },
+    {
+      "type": "pop",
+      "word": "tumayo",
+      "nth": 1,
+      "offset": -0.1,
+      "gain": 0.4
+    },
+    {
+      "type": "sting",
+      "word": "pres",
+      "nth": 1,
+      "offset": -0.05,
+      "gain": 0.22
+    },
+    {
+      "type": "thud",
+      "word": "pres",
+      "nth": 1,
+      "offset": -0.08,
+      "gain": 0.6
+    },
+    {
+      "type": "sparkle",
+      "word": "guys",
+      "nth": 2,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "chime",
+      "word": "seatwork",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "sting",
+      "at": 30.621,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "at": 30.621,
+      "gain": 0.7
+    },
+    {
+      "type": "thud",
+      "word": "one",
+      "nth": 1,
+      "offset": -0.1,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "word": "one",
+      "nth": 1,
+      "offset": 0.13999999999999999,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "word": "one",
+      "nth": 1,
+      "offset": 0.38,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "word": "mission",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.7
+    },
+    {
+      "type": "sting",
+      "word": "mission",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.18
+    },
+    {
+      "type": "thud",
+      "word": "pigilan",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "thud",
+      "at": 38.233,
+      "gain": 0.75
+    },
+    {
+      "type": "thud",
+      "at": 38.323,
+      "gain": 0.67
+    },
+    {
+      "type": "thud",
+      "at": 38.413,
+      "gain": 0.59
+    },
+    {
+      "type": "thud",
+      "at": 38.503,
+      "gain": 0.51
+    },
+    {
+      "type": "thud",
+      "at": 38.593,
+      "gain": 0.43
+    },
+    {
+      "type": "boing",
+      "at": 38.353,
+      "gain": 0.3
+    },
+    {
+      "type": "click",
+      "word": "door",
+      "nth": 1,
+      "offset": -0.3,
+      "gain": 0.5
+    },
+    {
+      "type": "crickets",
+      "word": "wala",
+      "nth": 2,
+      "offset": 0.03,
+      "gain": 0.3
+    },
+    {
+      "type": "footsteps",
+      "word": "nakita",
+      "nth": 1,
+      "offset": 0.3,
+      "gain": 0.2
+    },
+    {
+      "type": "thud",
+      "word": "safe",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.7
+    },
+    {
+      "type": "cheer",
+      "word": "safe",
+      "nth": 1,
+      "offset": 0.02,
+      "gain": 0.55
+    },
+    {
+      "type": "sparkle",
+      "word": "safe",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "sting",
+      "word": "estudyante",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.16
+    },
+    {
+      "type": "tick",
+      "word": "kilala",
+      "nth": 1,
+      "offset": 0.2,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "word": "kilala",
+      "nth": 1,
+      "offset": 0.45,
+      "gain": 0.4
+    },
+    {
+      "type": "scratch",
+      "at": 47.61,
+      "gain": 0.55
+    },
+    {
+      "type": "sting",
+      "at": 47.88,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "at": 47.88,
+      "gain": 0.9
+    },
+    {
+      "type": "sting",
+      "word": "ah",
+      "nth": 1,
+      "offset": 0.36,
+      "gain": 0.25
+    },
+    {
+      "type": "thud",
+      "word": "ah",
+      "nth": 1,
+      "offset": 0.36,
+      "gain": 0.7
+    },
+    {
+      "type": "chime",
+      "word": "good",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "sting",
+      "word": "wala",
+      "nth": 3,
+      "offset": 0,
+      "gain": 0.2
+    },
+    {
+      "type": "thud",
+      "word": "bukas",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "sting",
+      "word": "bukas",
+      "nth": 1,
+      "offset": 0.88,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "word": "bukas",
+      "nth": 1,
+      "offset": 0.88,
+      "gain": 0.8
+    }
+  ],
+  "title": "Wala si Ma'am!"
+}

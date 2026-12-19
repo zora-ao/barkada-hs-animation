@@ -1,0 +1,802 @@
+{
+  "voice": "elevenlabs:XfrpynvzEP8gcG1UgOVl",
+  "totalDuration": 55.243,
+  "fps": 30,
+  "totalFrames": 1657,
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.2,
+      "end": 2.28,
+      "dur": 2.08
+    },
+    {
+      "id": "B02",
+      "start": 2.63,
+      "end": 5.51,
+      "dur": 2.88
+    },
+    {
+      "id": "B03",
+      "start": 6.06,
+      "end": 8.86,
+      "dur": 2.8
+    },
+    {
+      "id": "B04",
+      "start": 12.81,
+      "end": 16.33,
+      "dur": 3.52
+    },
+    {
+      "id": "B05",
+      "start": 16.58,
+      "end": 20.9,
+      "dur": 4.32
+    },
+    {
+      "id": "B06",
+      "start": 21.2,
+      "end": 26,
+      "dur": 4.8
+    },
+    {
+      "id": "B07",
+      "start": 26.35,
+      "end": 30.713,
+      "dur": 4.363
+    },
+    {
+      "id": "B08",
+      "start": 31.113,
+      "end": 37.673,
+      "dur": 6.56
+    },
+    {
+      "id": "B09",
+      "start": 38.573,
+      "end": 42.653,
+      "dur": 4.08
+    },
+    {
+      "id": "B10",
+      "start": 43.103,
+      "end": 47.183,
+      "dur": 4.08
+    },
+    {
+      "id": "B11",
+      "start": 47.783,
+      "end": 48.903,
+      "dur": 1.12
+    },
+    {
+      "id": "B12",
+      "start": 49.503,
+      "end": 53.743,
+      "dur": 4.24
+    }
+  ],
+  "words": [
+    {
+      "word": "Guys,",
+      "start": 0.603,
+      "end": 0.92,
+      "beat": "B01"
+    },
+    {
+      "word": "wala",
+      "start": 1.041,
+      "end": 1.4,
+      "beat": "B01"
+    },
+    {
+      "word": "si",
+      "start": 1.48,
+      "end": 1.64,
+      "beat": "B01"
+    },
+    {
+      "word": "Ma'am!",
+      "start": 1.72,
+      "end": 2.28,
+      "beat": "B01"
+    },
+    {
+      "word": "Two",
+      "start": 2.846,
+      "end": 2.87,
+      "beat": "B02"
+    },
+    {
+      "word": "seconds.",
+      "start": 2.99,
+      "end": 3.91,
+      "beat": "B02"
+    },
+    {
+      "word": "Walang",
+      "start": 4.05,
+      "end": 4.63,
+      "beat": "B02"
+    },
+    {
+      "word": "gumalaw.",
+      "start": 4.67,
+      "end": 5.51,
+      "beat": "B02"
+    },
+    {
+      "word": "Tapos,",
+      "start": 6.132,
+      "end": 6.62,
+      "beat": "B03"
+    },
+    {
+      "word": "naging",
+      "start": 6.7,
+      "end": 7.1,
+      "beat": "B03"
+    },
+    {
+      "word": "fiesta",
+      "start": 7.18,
+      "end": 7.82,
+      "beat": "B03"
+    },
+    {
+      "word": "ang",
+      "start": 7.86,
+      "end": 7.98,
+      "beat": "B03"
+    },
+    {
+      "word": "classroom.",
+      "start": 8.06,
+      "end": 8.86,
+      "beat": "B03"
+    },
+    {
+      "word": "May",
+      "start": 12.878,
+      "end": 12.89,
+      "beat": "B04"
+    },
+    {
+      "word": "concert.",
+      "start": 12.98,
+      "end": 13.69,
+      "beat": "B04"
+    },
+    {
+      "word": "May",
+      "start": 13.79,
+      "end": 14.09,
+      "beat": "B04"
+    },
+    {
+      "word": "salon.",
+      "start": 14.183,
+      "end": 14.81,
+      "beat": "B04"
+    },
+    {
+      "word": "May",
+      "start": 14.91,
+      "end": 15.21,
+      "beat": "B04"
+    },
+    {
+      "word": "basketball.",
+      "start": 15.297,
+      "end": 16.33,
+      "beat": "B04"
+    },
+    {
+      "word": "Si",
+      "start": 16.58,
+      "end": 16.74,
+      "beat": "B05"
+    },
+    {
+      "word": "Mikey,",
+      "start": 16.793,
+      "end": 17.26,
+      "beat": "B05"
+    },
+    {
+      "word": "may",
+      "start": 17.29,
+      "end": 17.38,
+      "beat": "B05"
+    },
+    {
+      "word": "tindahan",
+      "start": 17.42,
+      "end": 17.78,
+      "beat": "B05"
+    },
+    {
+      "word": "na",
+      "start": 17.807,
+      "end": 17.86,
+      "beat": "B05"
+    },
+    {
+      "word": "agad.",
+      "start": 17.94,
+      "end": 18.42,
+      "beat": "B05"
+    },
+    {
+      "word": "Fishball,",
+      "start": 19.157,
+      "end": 19.781,
+      "beat": "B05"
+    },
+    {
+      "word": "five",
+      "start": 19.936,
+      "end": 20.021,
+      "beat": "B05"
+    },
+    {
+      "word": "pesos!",
+      "start": 20.128,
+      "end": 20.901,
+      "beat": "B05"
+    },
+    {
+      "word": "Si",
+      "start": 21.2,
+      "end": 21.28,
+      "beat": "B06"
+    },
+    {
+      "word": "Jun?",
+      "start": 21.36,
+      "end": 21.68,
+      "beat": "B06"
+    },
+    {
+      "word": "Absent",
+      "start": 22.02,
+      "end": 23.28,
+      "beat": "B06"
+    },
+    {
+      "word": "din.",
+      "start": 23.34,
+      "end": 23.68,
+      "beat": "B06"
+    },
+    {
+      "word": "Pero",
+      "start": 25.12,
+      "end": 25.2,
+      "beat": "B06"
+    },
+    {
+      "word": "nandito.",
+      "start": 25.24,
+      "end": 26,
+      "beat": "B06"
+    },
+    {
+      "word": "Pero",
+      "start": 26.478,
+      "end": 26.51,
+      "beat": "B07"
+    },
+    {
+      "word": "biglang",
+      "start": 26.55,
+      "end": 26.75,
+      "beat": "B07"
+    },
+    {
+      "word": "tumayo",
+      "start": 26.81,
+      "end": 27.15,
+      "beat": "B07"
+    },
+    {
+      "word": "si",
+      "start": 27.203,
+      "end": 27.31,
+      "beat": "B07"
+    },
+    {
+      "word": "Pres.",
+      "start": 27.39,
+      "end": 27.79,
+      "beat": "B07"
+    },
+    {
+      "word": "Guys,",
+      "start": 28.668,
+      "end": 28.833,
+      "beat": "B07"
+    },
+    {
+      "word": "hingi",
+      "start": 29.178,
+      "end": 29.313,
+      "beat": "B07"
+    },
+    {
+      "word": "tayo",
+      "start": 29.353,
+      "end": 29.553,
+      "beat": "B07"
+    },
+    {
+      "word": "ng",
+      "start": 29.606,
+      "end": 29.713,
+      "beat": "B07"
+    },
+    {
+      "word": "seatwork!",
+      "start": 29.761,
+      "end": 30.593,
+      "beat": "B07"
+    },
+    {
+      "word": "Forty",
+      "start": 31.482,
+      "end": 31.593,
+      "beat": "B08"
+    },
+    {
+      "word": "students.",
+      "start": 31.682,
+      "end": 32.473,
+      "beat": "B08"
+    },
+    {
+      "word": "One",
+      "start": 33.467,
+      "end": 33.833,
+      "beat": "B08"
+    },
+    {
+      "word": "mission.",
+      "start": 34.364,
+      "end": 35.433,
+      "beat": "B08"
+    },
+    {
+      "word": "Pigilan",
+      "start": 36.033,
+      "end": 36.313,
+      "beat": "B08"
+    },
+    {
+      "word": "si",
+      "start": 36.366,
+      "end": 36.473,
+      "beat": "B08"
+    },
+    {
+      "word": "Pres!",
+      "start": 36.601,
+      "end": 37.673,
+      "beat": "B08"
+    },
+    {
+      "word": "Pagbukas",
+      "start": 38.752,
+      "end": 38.973,
+      "beat": "B09"
+    },
+    {
+      "word": "ng",
+      "start": 39.053,
+      "end": 39.213,
+      "beat": "B09"
+    },
+    {
+      "word": "door,",
+      "start": 39.277,
+      "end": 40.093,
+      "beat": "B09"
+    },
+    {
+      "word": "wala",
+      "start": 40.251,
+      "end": 40.333,
+      "beat": "B09"
+    },
+    {
+      "word": "siyang",
+      "start": 40.36,
+      "end": 40.493,
+      "beat": "B09"
+    },
+    {
+      "word": "nakita.",
+      "start": 40.553,
+      "end": 41.933,
+      "beat": "B09"
+    },
+    {
+      "word": "Safe!",
+      "start": 42.461,
+      "end": 42.653,
+      "beat": "B09"
+    },
+    {
+      "word": "Pero",
+      "start": 43.311,
+      "end": 43.343,
+      "beat": "B10"
+    },
+    {
+      "word": "may",
+      "start": 43.383,
+      "end": 43.503,
+      "beat": "B10"
+    },
+    {
+      "word": "isang",
+      "start": 43.556,
+      "end": 43.823,
+      "beat": "B10"
+    },
+    {
+      "word": "estudyante",
+      "start": 43.863,
+      "end": 44.463,
+      "beat": "B10"
+    },
+    {
+      "word": "sa",
+      "start": 44.516,
+      "end": 44.623,
+      "beat": "B10"
+    },
+    {
+      "word": "likod",
+      "start": 44.663,
+      "end": 45.103,
+      "beat": "B10"
+    },
+    {
+      "word": "na",
+      "start": 45.37,
+      "end": 45.903,
+      "beat": "B10"
+    },
+    {
+      "word": "hindi",
+      "start": 45.97,
+      "end": 46.303,
+      "beat": "B10"
+    },
+    {
+      "word": "nila",
+      "start": 46.363,
+      "end": 46.623,
+      "beat": "B10"
+    },
+    {
+      "word": "kilala.",
+      "start": 46.663,
+      "end": 47.183,
+      "beat": "B10"
+    },
+    {
+      "word": "Ang",
+      "start": 47.926,
+      "end": 47.943,
+      "beat": "B11"
+    },
+    {
+      "word": "saya",
+      "start": 48.023,
+      "end": 48.343,
+      "beat": "B11"
+    },
+    {
+      "word": "niyo,",
+      "start": 48.37,
+      "end": 48.583,
+      "beat": "B11"
+    },
+    {
+      "word": "ah.",
+      "start": 48.663,
+      "end": 48.903,
+      "beat": "B11"
+    },
+    {
+      "word": "Good",
+      "start": 49.775,
+      "end": 49.823,
+      "beat": "B12"
+    },
+    {
+      "word": "news,",
+      "start": 49.903,
+      "end": 50.303,
+      "beat": "B12"
+    },
+    {
+      "word": "class.",
+      "start": 50.436,
+      "end": 51.183,
+      "beat": "B12"
+    },
+    {
+      "word": "Wala",
+      "start": 52.133,
+      "end": 52.383,
+      "beat": "B12"
+    },
+    {
+      "word": "ako",
+      "start": 52.443,
+      "end": 52.623,
+      "beat": "B12"
+    },
+    {
+      "word": "bukas.",
+      "start": 52.73,
+      "end": 53.743,
+      "beat": "B12"
+    }
+  ],
+  "captions": [
+    {
+      "t0": 0.603,
+      "t1": 1.041,
+      "text": "Guys"
+    },
+    {
+      "t0": 1.041,
+      "t1": 1.72,
+      "text": "wala si"
+    },
+    {
+      "t0": 1.72,
+      "t1": 2.28,
+      "text": "Ma'am!"
+    },
+    {
+      "t0": 2.846,
+      "t1": 4.05,
+      "text": "Two seconds."
+    },
+    {
+      "t0": 4.05,
+      "t1": 4.67,
+      "text": "Walang"
+    },
+    {
+      "t0": 4.67,
+      "t1": 5.51,
+      "text": "gumalaw."
+    },
+    {
+      "t0": 6.132,
+      "t1": 6.7,
+      "text": "Tapos"
+    },
+    {
+      "t0": 6.7,
+      "t1": 7.86,
+      "text": "naging fiesta"
+    },
+    {
+      "t0": 7.86,
+      "t1": 8.86,
+      "text": "ang classroom."
+    },
+    {
+      "t0": 12.878,
+      "t1": 13.79,
+      "text": "May concert."
+    },
+    {
+      "t0": 13.79,
+      "t1": 14.91,
+      "text": "May salon."
+    },
+    {
+      "t0": 14.91,
+      "t1": 15.297,
+      "text": "May"
+    },
+    {
+      "t0": 15.297,
+      "t1": 16.33,
+      "text": "basketball."
+    },
+    {
+      "t0": 16.58,
+      "t1": 17.29,
+      "text": "Si Mikey"
+    },
+    {
+      "t0": 17.29,
+      "t1": 17.807,
+      "text": "may tindahan"
+    },
+    {
+      "t0": 17.807,
+      "t1": 18.42,
+      "text": "na agad."
+    },
+    {
+      "t0": 19.157,
+      "t1": 19.936,
+      "text": "Fishball"
+    },
+    {
+      "t0": 19.936,
+      "t1": 20.901,
+      "text": "five pesos!"
+    },
+    {
+      "t0": 21.2,
+      "t1": 21.68,
+      "text": "Si Jun?"
+    },
+    {
+      "t0": 22.02,
+      "t1": 23.68,
+      "text": "Absent din."
+    },
+    {
+      "t0": 25.12,
+      "t1": 26,
+      "text": "Pero nandito."
+    },
+    {
+      "t0": 26.478,
+      "t1": 26.81,
+      "text": "Pero biglang"
+    },
+    {
+      "t0": 26.81,
+      "t1": 27.39,
+      "text": "tumayo si"
+    },
+    {
+      "t0": 27.39,
+      "t1": 27.79,
+      "text": "Pres."
+    },
+    {
+      "t0": 28.668,
+      "t1": 28.833,
+      "text": "Guys"
+    },
+    {
+      "t0": 29.178,
+      "t1": 29.606,
+      "text": "hingi tayo"
+    },
+    {
+      "t0": 29.606,
+      "t1": 30.593,
+      "text": "ng seatwork!"
+    },
+    {
+      "t0": 31.482,
+      "t1": 31.682,
+      "text": "Forty"
+    },
+    {
+      "t0": 31.682,
+      "t1": 32.473,
+      "text": "students."
+    },
+    {
+      "t0": 33.467,
+      "t1": 35.433,
+      "text": "One mission."
+    },
+    {
+      "t0": 36.033,
+      "t1": 36.601,
+      "text": "Pigilan si"
+    },
+    {
+      "t0": 36.601,
+      "t1": 37.673,
+      "text": "Pres!"
+    },
+    {
+      "t0": 38.752,
+      "t1": 39.277,
+      "text": "Pagbukas ng"
+    },
+    {
+      "t0": 39.277,
+      "t1": 40.251,
+      "text": "door"
+    },
+    {
+      "t0": 40.251,
+      "t1": 40.553,
+      "text": "wala siyang"
+    },
+    {
+      "t0": 40.553,
+      "t1": 41.933,
+      "text": "nakita."
+    },
+    {
+      "t0": 42.461,
+      "t1": 42.653,
+      "text": "Safe!"
+    },
+    {
+      "t0": 43.311,
+      "t1": 43.556,
+      "text": "Pero may"
+    },
+    {
+      "t0": 43.556,
+      "t1": 43.863,
+      "text": "isang"
+    },
+    {
+      "t0": 43.863,
+      "t1": 44.663,
+      "text": "estudyante sa"
+    },
+    {
+      "t0": 44.663,
+      "t1": 45.97,
+      "text": "likod na"
+    },
+    {
+      "t0": 45.97,
+      "t1": 46.663,
+      "text": "hindi nila"
+    },
+    {
+      "t0": 46.663,
+      "t1": 47.183,
+      "text": "kilala."
+    },
+    {
+      "t0": 47.926,
+      "t1": 48.37,
+      "text": "Ang saya"
+    },
+    {
+      "t0": 48.37,
+      "t1": 48.663,
+      "text": "niyo"
+    },
+    {
+      "t0": 48.663,
+      "t1": 48.903,
+      "text": "ah."
+    },
+    {
+      "t0": 49.775,
+      "t1": 50.436,
+      "text": "Good news"
+    },
+    {
+      "t0": 50.436,
+      "t1": 51.183,
+      "text": "class."
+    },
+    {
+      "t0": 52.133,
+      "t1": 52.73,
+      "text": "Wala ako"
+    },
+    {
+      "t0": 52.73,
+      "t1": 53.743,
+      "text": "bukas."
+    }
+  ]
+}

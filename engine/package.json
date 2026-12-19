@@ -1,0 +1,16 @@
+{
+  "name": "barkada-hs-animation",
+  "version": "1.0.0",
+  "description": "Engine for the Barkada HS animated stories",
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "msedge-tts": "^2.1.1",
+    "three": "^0.187.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Barkada scene</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "/engine/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script>
+window.addEventListener('error', (e) => { window.__err = e.message + ' @ ' + e.filename + ':' + e.lineno; });
+window.addEventListener('unhandledrejection', (e) => { window.__err = String((e.reason && e.reason.stack) || e.reason); });
+</script>
+<script type="module">
+// One scene file for the whole story, driven by GLOBAL time, so every clip joins perfectly. Shots are in SHOTS.
+import * as THREE from 'three';
+import { createLook, LIGHT, PROPS, drawHead, blink, talkShape, poseAt, walk } from '/engine/lib/barkada_look_rig.js';
+import { ROOM, seatPos } from '/engine/lib/classroom_set.js';
+import { createPublicRoom, createPublicHallway } from '/engine/lib/public_school.js';
+import { dance } from '/engine/lib/barkada_dances.js';
+import { createPost } from '/engine/lib/cine_post.js';
+
+const q = new URLSearchParams(location.search);
+const W = 1080, H = 1920, START = +(q.get('startFrame') || 0), FRAMES = +(q.get('frames') || 150);
+const tl = await (await fetch('/' + q.get('story') + '/timeline.json')).json(), FPS = tl.fps;
+const B = Object.fromEntries(tl.beats.map((b) => [b.id, b.start]));
+const say = (word, nth = 1) => { const n = (s) => s.toLowerCase().replace(/[^a-z']/g, ''); const w = tl.words.filter((x) => n(x.word) === word)[nth - 1]; if (!w) throw new Error('word not found: ' + word); return w.start; };
+const lerp = (a, b, u) => a + (b - a) * u, clamp01 = (u) => Math.max(0, Math.min(1, u)), ease = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); }, hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const pop = (t, t0, d = .22) => { const u = clamp01((t - t0) / d); return u <= 0 ? 0 : 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2; }; // fast in, small overshoot
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1A1220); scene.fog = new THREE.FogExp2(0xC79A6A, .016);
+const camera = new THREE.PerspectiveCamera(50, W / H, .08, 90); scene.add(camera);
+// ---------------------------------------------------------------- drawn textures and overlays fixed to the camera
+const tex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const INK = '#17121C', label = (x, s, a, b, size, max, col = INK) => { x.fillStyle = col; x.font = `900 ${size}px "Arial Black",Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, a, b, max); };
+const flat = (w, h, map, o = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, toneMapped: false, ...o })); scene.add(m); return m; };
+const overlay = (map, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = order; camera.add(m); return m; };
+const lines = [0, 1, 2].map((s) => tex(540, 960, (x) => { x.translate(270, 400); for (let i = 0; i < 74; i++) { const a = (i + hash(i + s * 91)) / 74 * 6.283, r = 300 + hash(i * 3 + s * 17) * 190, w = .006 + hash(i * 7 + s) * .022; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(Math.cos(a) * r, Math.sin(a) * r * 1.25); x.lineTo(Math.cos(a - w) * 1100, Math.sin(a - w) * 1100); x.lineTo(Math.cos(a + w) * 1100, Math.sin(a + w) * 1100); x.fill(); } }));
+const speed = overlay(lines[0], 99), white = overlay(null, 97);
+const vig = overlay(tex(270, 480, (x) => { const g = x.createRadialGradient(135, 210, 120, 135, 230, 330); g.addColorStop(0, 'rgba(18,6,26,0)'); g.addColorStop(1, 'rgba(18,6,26,.85)'); x.fillStyle = g; x.fillRect(0, 0, 270, 480); }), 98);
+const titleTex = (txt, size, col, y) => tex(W, H, (x) => { x.translate(W / 2, y); x.rotate(-.045); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.font = `900 ${size}px "Arial Black",Arial`; x.strokeStyle = INK; x.lineWidth = size * .24; x.strokeText(txt, 0, 10); x.fillStyle = col; x.fillText(txt, 0, 0); });
+const titles = [];
+
+const gleamTex = tex(128, 128, (x) => { x.translate(64, 64); x.fillStyle = '#FFF'; x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 11 : 58, a = i * Math.PI / 4; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.stroke(); });
+const stars = [...Array(9)].map(() => { const m = flat(.3, .3, gleamTex, { transparent: true, depthTest: false }); m.renderOrder = 50; return m; });
+const gleam = (i, t, t0, x, y, z, s = 1, d = .7) => { const u = (t - t0) / d, m = stars[i]; if (u <= 0 || u >= 1) return; m.visible = true; m.position.set(x, y, z); m.quaternion.copy(camera.quaternion); m.rotateZ(u * 1.4); m.scale.setScalar(Math.sin(u * Math.PI) * s + .001); };
+const rays = flat(6, 6, tex(1024, 1024, (x) => {
+  x.translate(512, 512); for (let i = 0; i < 16; i++) { const g = x.createRadialGradient(0, 0, 30, 0, 0, 510); g.addColorStop(0, 'rgba(255,220,120,.95)'); g.addColorStop(1, 'rgba(255,190,60,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 510, i * Math.PI / 8, i * Math.PI / 8 + .2); x.fill(); }
+  const g = x.createRadialGradient(0, 0, 10, 0, 0, 300); g.addColorStop(0, 'rgba(255,240,190,.9)'); g.addColorStop(1, 'rgba(255,220,120,0)'); x.fillStyle = g; x.fillRect(-512, -512, 1024, 1024);
+}), { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+
+// ---------------------------------------------------------------- places (see engine/lib: public_school, christmas_world, party_world, group_world, school_world)
+const room = createPublicRoom(), hall = createPublicHallway(); scene.add(room.root, hall.root);
+const EXTRAS = []; // every prop you add to the room goes in here: it is hidden before each shot, and the shot switches it on
+
+// ---------------------------------------------------------------- cast
+const cast = {}, add = (k, opts = {}) => { cast[k] = createLook(k, opts); scene.add(cast[k].group); };
+for (const k of ['mikey', 'carlo', 'bea', 'pres', 'maam', 'jun']) add(k, { res: 1.9 });
+const seats = { jun: [0, 0], bea: [1, 0], mikey: [2, 0], pres: [3, 0], carlo: [4, 0] }; // [column, row]
+[[1, 1], [2, 1], [3, 1], [0, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [3, 3]].forEach((s, i) => { seats['x' + i] = s; add('x' + i, { res: i < 6 ? 1.5 : .9 }); });
+const students = Object.keys(seats), seedOf = (k) => students.indexOf(k) + 1, S = { seat: ROOM.SEAT_H };
+let redraw = true, light = '#FFF8EE'; // background classmates are drawn on twos, like hand-made animation
+const act = (k, pose, tint = light) => { const r = cast[k]; r.group.visible = true; r.tint(tint); r.mesh.rotation.z = pose.roll || 0; const sp = pose.spin ?? 1; r.mesh.scale.x = Math.abs(sp) < .07 ? .07 : sp; if (redraw || !r.drawn || k[0] !== 'x' || pose.smooth) { const tt = pose.time || 0; r.setPose(pose.seat || k[0] === 'x' ? pose : { ...pose, tilt: (pose.tilt || 0) + Math.sin(tt * 1.7) * .02 + (pose.turn || 0) * .06 }); r.drawn = true; } };
+const at = (k, x, y, z, pose) => { cast[k].place(x, y, z); act(k, pose); }; // put a standing character anywhere
+const sit = (k) => cast[k].place(...seatPos(...seats[k]));
+const redPulse = overlay(null, 96);
+const talkNow = (t) => talkShape(tl.words, t);
+
+// the class as a crowd: crowd('happy', t), crowd('shock', t, sinceWhen), leave people out with the last argument
+const asleep = (t) => ({ time: t, expr: 'sleepy', tilt: .2 + Math.sin(t * 1.4) * .05, zzz: 1, handL: [-70, -18], handR: [70, -18] });
+function classmate(k, mood, t, t0 = 0) {
+  const s = seedOf(k), base = { ...S, time: t + s, blink: blink(t, s), handL: [-70, -18], handR: [70, -18] }, u = pop(t, t0 + hash(s * 13) * .3);
+  if (mood === 'happy') return { ...base, expr: ['happy', 'sparkle', 'happy', 'neutral'][s % 4], tilt: Math.sin(t * 3 + s) * .06 };
+  if (mood === 'shock') return { ...base, blink: 0, expr: u > .4 ? ['shock', 'worry', 'crying', 'shock'][s % 4] : 'neutral', handL: [lerp(-70, -120, u), lerp(-18, -230, u)], handR: [lerp(70, 120, u), lerp(-18, -230, u)], shapeL: 'open', shapeR: 'open' };
+  if (mood === 'dance') return { time: t, blink: 0, smooth: 1, expr: 'happy', ...dance(['budots', 'floss', 'robot', 'chicken', 'noodle', 'disco'][s % 6], t * 2.2, cast[k].M) };
+  return { ...base, expr: 'neutral' };
+}
+const crowd = (mood, t, t0, skip = []) => { for (const k of students) if (!skip.includes(k)) { sit(k); act(k, k === 'jun' ? { ...asleep(t), ...S } : classmate(k, mood, t, t0)); } };
+
+// ---------------------------------------------------------------- moments: always from spoken words, never typed seconds
+const tEnd = tl.totalDuration, tQuiz = say('quiz'), tClass = B.B02 - .1, tMikey = B.B03 - .1, tBukas = say('bukas');
+
+const SHOTS = [
+  // B01 Ma'am announces it
+  { at: 0, mood: .1, run(t) { at('maam', 0, .1, -3.9, { time: t, blink: blink(t, 2), talk: talkNow(t), ...poseAt([[0, { expr: 'happy', handL: [-120, -190], handR: [120, -190], shapeL: 'open', shapeR: 'open' }], [tQuiz - .05, { expr: 'scheming', tilt: .05, handL: [-30, -170], handR: [30, -170] }]], t) }); } },
+  // B02 the class panics
+  { at: tClass, mood: .25, lines: 1, shake: [tClass + .1, .05], run(t) { crowd('shock', t, tClass + .05); } },
+  // B03 Mikey has an idea
+  { at: tMikey, mood: .1, run(t) { crowd('happy', t, 0, ['mikey', 'bea', 'pres']); at('mikey', 0, 0, -2.6, { time: t, blink: blink(t, 5), talk: talkNow(t), ...poseAt([[0, { expr: 'smug', handL: [-90, -60], handR: [70, -200] }], [tBukas, { expr: 'happy', tilt: -.08, handL: [-130, -220], handR: [130, -220], shapeL: 'open', shapeR: 'open' }]], t) }); gleam(0, t, tBukas, -.5, 1.4, -2.7, .5); } }
+];
+
+// one continuous camera: [time, position, look at, fov, flight seconds, creep, slide]
+const CAM = [
+  [0, [0, 1.4, -1.9], [0, 1.28, -3.9], 46, .1, .05],
+  [tQuiz, [0, 1.4, -2.2], [0, 1.42, -3.9], 42, .35, .08],
+  [tClass + .05, [.3, 1.6, -5.0], [0, 1.0, -.6], 56, .5, .07, -.2],
+  [tMikey + .05, [0, 1.3, -4.9], [0, 1.14, -2.6], 46, .45, .05],
+  [tBukas, [0, 1.35, -4.6], [0, 1.3, -2.6], 44, .35, .06]
+].map(([t, p, l, fov, dur, creep = .05, slide = 0]) => ({ t, p, l, fov: fov >= 44 ? Math.min(62, fov * 1.13) : fov * 1.05, dur, creep, slide, a: t - dur / 2, b: t + dur / 2 }));
+CAM.forEach((k, i) => { if (i && k.a < CAM[i - 1].b - .001) { const m = Math.max(CAM[i - 1].t + .08, Math.min(k.t - .08, (k.a + CAM[i - 1].b) / 2)); CAM[i - 1].b = k.a = m; } }); // close neighbours: shorten both moves
+/* whip pans: [time, direction] */ const WHIPS = [[tEnd + .02, .45]]; const whip = (t) => WHIPS.reduce((y, [c, d]) => { const q = t - c; return q > -.22 && q < 0 ? y + d * 1.7 * ((q + .22) / .22) ** 2.4 : q >= 0 && q < .26 ? y - d * 1.7 * (1 - q / .26) ** 2.4 : y; }, 0);
+window.CAM_MOVES = CAM.slice(1).map((k, i) => ({ t: k.t, dur: +(k.b - k.a).toFixed(2), flip: Math.sign(k.l[2] - k.p[2]) !== Math.sign(CAM[i].l[2] - CAM[i].p[2]) }));
+const holdCam = (k, t) => { // where the camera sits at time t if it only creeps
+  const d = t - k.b, p = [k.p[0] + k.slide * d, k.p[1] + Math.sin(t * 1.3) * .012, k.p[2]], dx = k.l[0] - p[0], dy = k.l[1] - p[1], dz = k.l[2] - p[2];
+  return { p, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), lf: Math.log(k.fov) - k.creep * d };
+};
+const flyEase = (u) => { const q = u < .5 ? 8 * u ** 4 : 1 - 8 * (1 - u) ** 4; return q * .55 + ease(u) * .45; }; // slow start, very fast middle, soft landing
+function camAt(t) { const c = camPath(t), y = whip(t); if (y) { c.yaw += y; c.fly = 1; } return c; }
+function camPath(t) {
+  let i = 0; while (i < CAM.length - 1 && t >= CAM[i + 1].a) i++;
+  const k = CAM[i], h = holdCam(k, t); if (t >= k.b || !i) return h;
+  const g = holdCam(CAM[i - 1], t), u = flyEase(clamp01((t - k.a) / (k.b - k.a))); let dy = h.yaw - g.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) > 2.2) dy = Math.abs(dy) * (i % 2 ? 1 : -1) + (Math.sign(dy) !== (i % 2 ? 1 : -1) ? (i % 2 ? 1 : -1) * 2 * (Math.PI - Math.abs(dy)) : 0);
+  return { p: g.p.map((v, n) => lerp(v, h.p[n], u)), yaw: g.yaw + dy * u, pitch: lerp(g.pitch, h.pitch, u), lf: lerp(g.lf, h.lf, u), fly: 1 };
+}
+
+const post = createPost(renderer, scene, camera, W, H); for (const k in cast) cast[k].mesh.userData.flat = true; post.patch();
+const out2d = document.createElement('canvas'); out2d.width = W; out2d.height = H; const o2 = out2d.getContext('2d');
+const soft = document.createElement('canvas'); soft.width = W; soft.height = H; const s2 = soft.getContext('2d'), cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+camera.rotation.order = 'YXZ';
+function aim(t, s, ts = t) { // ts: shake uses the frame's own time, so motion blur never doubles the picture
+  const c = camAt(t); let sx = 0, sy = 0; if (s.shake) { const a = ts - s.shake[0]; if (a > 0 && a < .5) { const d = s.shake[1] * (1 - a / .5) ** 2; sx = Math.sin(a * 92) * d; sy = Math.cos(a * 77) * d; } }
+  camera.position.set(c.p[0] + sx, c.p[1] + sy, c.p[0] > 100 ? c.p[2] : Math.max(-5.1, c.p[2])); camera.rotation.set(c.pitch, c.yaw, 0); camera.fov = Math.exp(c.lf); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  for (const k in cast) if (cast[k].group.visible) cast[k].faceCamera(camera);
+  const h = 2 * Math.tan(camera.fov * Math.PI / 360) * .2; for (const m of [speed, vig, white, redPulse]) { m.position.z = -.2; m.scale.set(h * W / H * 1.02, h * 1.02, 1); }
+}
+function update(f) {
+  const t = (START + f) / FPS; let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].at) i++;
+  const s = SHOTS[i];
+  redraw = f === 0 || (START + f) % 2 === 0 || Math.floor(s.at * FPS) >= START + f - 1; for (const k in cast) { if (redraw) cast[k].drawn = false; cast[k].group.visible = false; }
+  for (const m of [...stars, rays, ...EXTRAS]) m.visible = false;
+  room.root.visible = !s.world; hall.root.visible = s.world === 'hall';
+  if (!s.world) { room.update(s.freeze == null ? t : s.freeze); room.setMood(s.mood || 0, s.spot || [0, .6, 0]); } light = typeof s.tint === 'function' ? s.tint(t) : s.tint || '#FFF8EE'; const dk = s.mood || 0;
+  const [fc, fd] = s.world ? [0xE0B88A, .022] : dk > .5 ? [0x2A1C3A, .02] : [0xB98A62, .02]; scene.fog.color.set(fc); scene.fog.density = fd;
+  // characters are lit by the same light as the room: window sun from the left in class shots, spotlight or parol glow in the dark
+  const facing = camAt(t).yaw, toClass = Math.cos(facing) < 0; LIGHT.uSide.value.set(s.world ? 1 : toClass ? -1 : 1, .7); LIGHT.uRim.value.set(s.wash === 1 ? s.tint(t + 1.2) : dk > .7 ? '#FFE2A8' : '#FFC983'); LIGHT.uRimK.value = .55; LIGHT.uShade.value.set(dk > .5 ? '#A9A2D6' : '#C9BDDC'); LIGHT.uShadeK.value = .6;
+  aim(t, s); s.run(t); aim(t, s);
+  let fl = 0; for (const a of s.flash || []) { const d = t - a; if (d >= 0 && d < .32) fl = Math.max(fl, .75 * (1 - d / .32) ** 2); }
+  const al = s.wash ? .075 * s.wash : 0; redPulse.visible = al > 0; redPulse.material.opacity = al; redPulse.material.color.set(['#FF4FA0', '#38A8FF', '#FFC23A', '#8A5AFF'][Math.floor(t * 2.35) % 4]);
+  vig.material.opacity = .62 + .38 * (s.mood || 0); white.visible = fl > .01; white.material.opacity = fl; white.material.color.set(0xE4E9FF);
+  const la = t - s.at; speed.material.opacity = (s.lines || 0) * (la < .9 ? 1 : Math.max(0, 1 - (la - .9) / .3)) * .85; speed.visible = speed.material.opacity > .01; speed.material.map = lines[Math.floor(t * 12) % 3];
+  // motion blur: average several camera positions inside this one frame (only while the camera is fast)
+  const c0 = camAt(t), c1 = camAt(t + .5 / FPS), v = Math.abs(c1.yaw - c0.yaw) * 1.6 + Math.hypot(...c1.p.map((q, n) => q - c0.p[n])) * .5 + Math.abs(c1.lf - c0.lf), n = c0.fly ? Math.max(1, Math.min(24, Math.ceil(v * 120))) : 1;
+  renderer.shadowMap.autoUpdate = true;
+  for (let j = 0; j < n; j++) { if (n > 1) aim(t + (j / n - .25) * .5 / FPS, s, t); if (!j || n < 9 || j % 3 === 0) post.ao();
+    if (s.dof == null) { renderer.render(scene, camera); renderer.shadowMap.autoUpdate = false; o2.globalAlpha = 1 / (j + 1); o2.drawImage(canvas, 0, 0); continue; }
+    // shallow focus: the whole picture blurred, then everything in front of the plane z = s.dof again, sharp
+    const over = [speed, vig, white, redPulse].map((m) => [m, m.visible]), bg = scene.background; over.forEach(([m]) => { m.visible = false; }); renderer.render(scene, camera); renderer.shadowMap.autoUpdate = false; s2.filter = 'blur(13px)'; s2.drawImage(canvas, -14, -25, W + 28, H + 50); s2.filter = 'none';
+    over.forEach(([m, v]) => { m.visible = v; }); scene.background = null; cutPlane.constant = s.dof; renderer.clippingPlanes = [cutPlane]; renderer.setClearColor(0, 0); renderer.render(scene, camera); renderer.clippingPlanes = []; scene.background = bg; s2.drawImage(canvas, 0, 0); o2.globalAlpha = 1 / (j + 1); o2.drawImage(soft, 0, 0); }
+  o2.globalAlpha = 1; post.grade(o2, canvas, s.world ? .12 : (s.mood || 0) * .8);
+}
+window.TOTAL_FRAMES = FRAMES; window.SHOT_TIMES = SHOTS.map((s) => s.at); window.SHOT_CAMS = CAM.map((k) => k.b);
+window.renderFrame = (f) => { update(f); return out2d.toDataURL('image/jpeg', .94).split(',')[1]; };
+window.renderFramePNG = (f) => { update(f); return out2d.toDataURL('image/png').split(',')[1]; };
+window.__ready = true;
+</script>
+</body>
+</html>

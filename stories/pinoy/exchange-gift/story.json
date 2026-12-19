@@ -1,0 +1,1070 @@
+{
+  "page": "Barkada HS",
+  "series": "Barkada HS",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "name": "Luigi - Conversational & Expressive",
+    "voiceId": "XfrpynvzEP8gcG1UgOVl",
+    "model": "eleven_v3",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.05
+    },
+    "gapSec": 0.14,
+    "tailSec": 1.4,
+    "pronounce": {
+      "Bea": "Beya",
+      "Ma'am": "Mam"
+    },
+    "maxPause": 0.14,
+    "tempo": 1.15
+  },
+  "captions": {
+    "font": "Arial Black",
+    "size": 92,
+    "outline": 9,
+    "y": 0.76
+  },
+  "language": "fil-en",
+  "project": "exchange-gift",
+  "title": "Exchange Gift",
+  "hook": "Class, exchange gift! Worth one hundred pesos!",
+  "music": {
+    "mood": "party",
+    "volume": 0.27,
+    "sections": [
+      {
+        "at": 0,
+        "mood": "warm",
+        "gain": 0.5,
+        "fade": 0.1
+      },
+      {
+        "at": 5.8,
+        "mood": "none",
+        "gain": 1,
+        "fade": 0.02
+      },
+      {
+        "at": 9.127,
+        "mood": "party",
+        "gain": 0.5,
+        "fade": 0.02
+      },
+      {
+        "at": 17.309,
+        "mood": "party",
+        "gain": 1,
+        "fade": 0.02
+      },
+      {
+        "at": 20.491,
+        "mood": "party",
+        "gain": 0.42,
+        "fade": 0.02
+      },
+      {
+        "at": 23.577,
+        "mood": "party",
+        "gain": 0.7,
+        "fade": 0.1
+      },
+      {
+        "at": 25.397,
+        "mood": "bright",
+        "gain": 0.8,
+        "fade": 0.1
+      },
+      {
+        "at": 30.256,
+        "mood": "tense",
+        "gain": 1.1,
+        "fade": 0.02
+      },
+      {
+        "at": 34.297,
+        "mood": "none",
+        "gain": 1,
+        "fade": 0.02
+      },
+      {
+        "at": 35.728,
+        "mood": "bright",
+        "gain": 0.7,
+        "fade": 0.3
+      },
+      {
+        "at": 39.838,
+        "mood": "none",
+        "gain": 1,
+        "fade": 0.02
+      },
+      {
+        "at": 41.343,
+        "mood": "bright",
+        "gain": 0.7,
+        "fade": 0.02
+      },
+      {
+        "at": 43.209,
+        "mood": "none",
+        "gain": 1,
+        "fade": 0.02
+      },
+      {
+        "at": 43.701,
+        "mood": "tense",
+        "gain": 1.1,
+        "fade": 0.02
+      },
+      {
+        "at": 50.235,
+        "mood": "party",
+        "gain": 0.45,
+        "fade": 0.02
+      },
+      {
+        "at": 54.188,
+        "mood": "warm",
+        "gain": 0.8,
+        "fade": 0.3
+      },
+      {
+        "at": 59.905,
+        "mood": "none",
+        "gain": 1,
+        "fade": 0.02
+      },
+      {
+        "at": 60.885,
+        "mood": "tense",
+        "gain": 1.1,
+        "fade": 0.4
+      }
+    ]
+  },
+  "sfx": [
+    {
+      "type": "chime",
+      "at": 0.05,
+      "gain": 0.3
+    },
+    {
+      "type": "sparkle",
+      "at": 1.393,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "at": 1.792,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "at": 3.207,
+      "gain": 0.2
+    },
+    {
+      "type": "sparkle",
+      "at": 3.891,
+      "gain": 0.15
+    },
+    {
+      "type": "boing",
+      "at": 7.38,
+      "gain": 0.12
+    },
+    {
+      "type": "cheer",
+      "at": 9.127,
+      "gain": 0.5
+    },
+    {
+      "type": "thud",
+      "at": 9.127,
+      "gain": 0.8
+    },
+    {
+      "type": "sparkle",
+      "at": 9.177,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "at": 9.177,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 9.267,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 9.357,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 9.447,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 9.537,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 9.627,
+      "gain": 0.28
+    },
+    {
+      "type": "sparkle",
+      "at": 11.84,
+      "gain": 0.3
+    },
+    {
+      "type": "chime",
+      "at": 11.94,
+      "gain": 0.2
+    },
+    {
+      "type": "tick",
+      "at": 13.549,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 13.609,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 13.669,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 13.729,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 13.789,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 13.849,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "at": 14.235,
+      "gain": 0.55
+    },
+    {
+      "type": "boing",
+      "at": 14.819,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 16.697,
+      "gain": 0.4
+    },
+    {
+      "type": "sparkle",
+      "at": 16.797,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "at": 17.367,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "at": 18.162,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "at": 18.958,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "at": 17.547,
+      "gain": 0.14
+    },
+    {
+      "type": "tick",
+      "at": 18.242,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "at": 18.469,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "at": 18.696,
+      "gain": 0.4
+    },
+    {
+      "type": "boing",
+      "at": 19.088,
+      "gain": 0.16
+    },
+    {
+      "type": "cheer",
+      "at": 19.733,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "at": 19.733,
+      "gain": 0.5
+    },
+    {
+      "type": "chime",
+      "at": 22.53,
+      "gain": 0.35
+    },
+    {
+      "type": "sparkle",
+      "at": 22.68,
+      "gain": 0.35
+    },
+    {
+      "type": "footsteps",
+      "at": 23.577,
+      "gain": 0.25
+    },
+    {
+      "type": "boing",
+      "at": 23.837,
+      "gain": 0.2
+    },
+    {
+      "type": "pop",
+      "at": 24.437,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 24.777,
+      "gain": 0.28
+    },
+    {
+      "type": "tick",
+      "at": 24.977,
+      "gain": 0.28
+    },
+    {
+      "type": "tick",
+      "at": 25.177,
+      "gain": 0.28
+    },
+    {
+      "type": "tick",
+      "at": 25.377,
+      "gain": 0.28
+    },
+    {
+      "type": "thud",
+      "at": 29.525,
+      "gain": 1.0
+    },
+    {
+      "type": "sparkle",
+      "at": 29.575,
+      "gain": 0.45
+    },
+    {
+      "type": "cheer",
+      "at": 29.625,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 30.316,
+      "gain": 0.45
+    },
+    {
+      "type": "pop",
+      "at": 31.337,
+      "gain": 0.45
+    },
+    {
+      "type": "pop",
+      "at": 32.613,
+      "gain": 0.45
+    },
+    {
+      "type": "pop",
+      "at": 33.797,
+      "gain": 0.45
+    },
+    {
+      "type": "boing",
+      "at": 30.466,
+      "gain": 0.14
+    },
+    {
+      "type": "chime",
+      "at": 30.516,
+      "gain": 0.16
+    },
+    {
+      "type": "boing",
+      "at": 31.452,
+      "gain": 0.16
+    },
+    {
+      "type": "chime",
+      "at": 31.502,
+      "gain": 0.16
+    },
+    {
+      "type": "boing",
+      "at": 32.71,
+      "gain": 0.18000000000000002
+    },
+    {
+      "type": "chime",
+      "at": 32.76,
+      "gain": 0.16
+    },
+    {
+      "type": "scratch",
+      "at": 34.267,
+      "gain": 0.6
+    },
+    {
+      "type": "crickets",
+      "at": 35.141,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "at": 37.102,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "at": 37.172,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "at": 38.298,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "at": 38.398,
+      "gain": 0.16
+    },
+    {
+      "type": "chime",
+      "at": 39.858,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "at": 39.858,
+      "gain": 0.5
+    },
+    {
+      "type": "pop",
+      "at": 40.478,
+      "gain": 0.35
+    },
+    {
+      "type": "chime",
+      "at": 40.808,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 41.593,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 41.753,
+      "gain": 0.21000000000000002
+    },
+    {
+      "type": "pop",
+      "at": 41.913,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 41.983,
+      "gain": 0.21000000000000002
+    },
+    {
+      "type": "pop",
+      "at": 42.143,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 42.303,
+      "gain": 0.21000000000000002
+    },
+    {
+      "type": "pop",
+      "at": 42.373,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 42.533,
+      "gain": 0.21000000000000002
+    },
+    {
+      "type": "pop",
+      "at": 42.693,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 42.763,
+      "gain": 0.21000000000000002
+    },
+    {
+      "type": "pop",
+      "at": 42.923,
+      "gain": 0.16
+    },
+    {
+      "type": "pop",
+      "at": 43.083,
+      "gain": 0.21000000000000002
+    },
+    {
+      "type": "pop",
+      "at": 43.153,
+      "gain": 0.16
+    },
+    {
+      "type": "scratch",
+      "at": 43.209,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": 43.801,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 43.871,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 43.941,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 44.011,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "at": 44.081,
+      "gain": 0.28
+    },
+    {
+      "type": "tick",
+      "at": 45.273,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 45.373,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 45.473,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 45.573,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 45.673,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "at": 45.773,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "at": 46.567,
+      "gain": 0.5
+    },
+    {
+      "type": "sting",
+      "at": 48.216,
+      "gain": 0.2
+    },
+    {
+      "type": "thud",
+      "at": 49.262,
+      "gain": 0.8
+    },
+    {
+      "type": "sting",
+      "at": 49.292,
+      "gain": 0.28
+    },
+    {
+      "type": "chime",
+      "at": 50.255,
+      "gain": 0.35
+    },
+    {
+      "type": "sparkle",
+      "at": 50.72,
+      "gain": 0.3
+    },
+    {
+      "type": "cheer",
+      "at": 51.212,
+      "gain": 0.2
+    },
+    {
+      "type": "sparkle",
+      "at": 53.045,
+      "gain": 0.3
+    },
+    {
+      "type": "click",
+      "at": 56.206,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 56.286,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 56.396,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 56.476,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 56.586,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 56.666,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 56.776,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 56.856,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 56.966,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 57.046,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 57.156,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 57.236,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 57.346,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 57.426,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 57.536,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 57.616,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "at": 57.726,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "at": 57.806,
+      "gain": 0.4
+    },
+    {
+      "type": "sparkle",
+      "at": 57.84,
+      "gain": 0.3
+    },
+    {
+      "type": "sparkle",
+      "at": 58.847,
+      "gain": 0.25
+    },
+    {
+      "type": "thud",
+      "at": 59.885,
+      "gain": 0.9
+    },
+    {
+      "type": "sting",
+      "at": 60.085,
+      "gain": 0.35
+    },
+    {
+      "type": "click",
+      "at": 60.905,
+      "gain": 0.5
+    },
+    {
+      "type": "tick",
+      "at": 61.075,
+      "gain": 0.3
+    },
+    {
+      "type": "click",
+      "at": 64.24,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "at": 64.42,
+      "gain": 0.45
+    },
+    {
+      "type": "chime",
+      "at": 64.5,
+      "gain": 0.35
+    },
+    {
+      "type": "chime",
+      "at": 66.748,
+      "gain": 0.55
+    },
+    {
+      "type": "click",
+      "at": 66.748,
+      "gain": 0.6
+    },
+    {
+      "type": "sparkle",
+      "at": 66.788,
+      "gain": 0.35
+    },
+    {
+      "type": "sting",
+      "at": 66.968,
+      "gain": 0.18
+    }
+  ],
+  "cast": [
+    {
+      "name": "Carlo"
+    },
+    {
+      "name": "Bea"
+    },
+    {
+      "name": "Mikey"
+    },
+    {
+      "name": "Pres"
+    },
+    {
+      "name": "Jun"
+    },
+    {
+      "name": "Ma'am Santos"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B01",
+      "name": "Hook",
+      "narration": "Class, exchange gift! Worth one hundred pesos!",
+      "say": "[cheerful, loud] Class, EXCHANGE GIFT! Worth one hundred pesos!",
+      "visual": "Ma'am in a Santa hat",
+      "gapAfter": 0.2,
+      "gainDb": -3.9
+    },
+    {
+      "beat_id": "B02",
+      "name": "Prayer",
+      "narration": "Lahat, may isang dasal lang.",
+      "say": "[whispering] Lahat, may isang dasal lang.",
+      "visual": "Whole class praying",
+      "gapAfter": 0.15,
+      "gainDb": 9.4
+    },
+    {
+      "beat_id": "B03",
+      "name": "Carlo prays",
+      "narration": "Please, huwag mug.",
+      "say": "[pleading, crying] Please... huwag mug.",
+      "visual": "Slow zoom on Carlo",
+      "gapAfter": 0.45,
+      "gainDb": 7.4
+    },
+    {
+      "beat_id": "B04",
+      "name": "Party",
+      "narration": "Christmas party na! Si Bea, nagdala ng spaghetti. Si Pres, nagdala ng program. Four pages.",
+      "say": "[excited] Christmas party na! Si Bea, nagdala ng spaghetti. Si Pres, nagdala ng program. [deadpan] Four pages.",
+      "visual": "Program unrolls to the floor",
+      "gapAfter": 0.25,
+      "gainDb": 4.4
+    },
+    {
+      "beat_id": "B05",
+      "name": "Plastic",
+      "narration": "Si Mikey? Nagdala ng plastic.",
+      "say": "Si Mikey? [deadpan] Nagdala ng plastic.",
+      "visual": "Mikey holds up an empty plastic bag",
+      "gapAfter": 3.3,
+      "gainDb": 10.9
+    },
+    {
+      "beat_id": "B06",
+      "name": "Sharon",
+      "narration": "Lahat sila, nagpa-party. Ako? Nagsha-Sharon.",
+      "say": "[calm, smug] Lahat sila, nagpa-party. Ako? [proud] Nagsha-Sharon.",
+      "visual": "Mikey packs food while the party is blurry behind him",
+      "gapAfter": 1.9,
+      "gainDb": 7.2
+    },
+    {
+      "beat_id": "B07",
+      "name": "Big box",
+      "narration": "Finally, exchange gift. Si Carlo, nakuha ang pinakamalaking box!",
+      "say": "[excited] Finally, exchange gift! Si Carlo, nakuha ang PINAKAMALAKING box!",
+      "visual": "Giant box lands",
+      "gapAfter": 0.25,
+      "gainDb": 5.0
+    },
+    {
+      "beat_id": "B08",
+      "name": "Boxes",
+      "narration": "May box sa loob. May box ulit. May box pa rin.",
+      "say": "[curious] May box sa loob. May box ulit. [annoyed] May box pa rin.",
+      "visual": "Boxes get smaller",
+      "gapAfter": 0.65,
+      "gainDb": 8.1
+    },
+    {
+      "beat_id": "B09",
+      "name": "Mug",
+      "narration": "Mug.",
+      "say": "[deadpan, flat] Mug.",
+      "visual": "Carlo's blank face",
+      "gapAfter": 0.75,
+      "gainDb": 11.0
+    },
+    {
+      "beat_id": "B10",
+      "name": "Parcel",
+      "narration": "Ang gift ni Jun kay Bea? Hindi na nag-wrap. Naka-parcel pa!",
+      "say": "Ang gift ni Jun kay Bea? Hindi na nag-wrap. [laughing] Naka-parcel pa!",
+      "visual": "Crumpled parcel bag with a tiny ribbon",
+      "gapAfter": 0.25,
+      "gainDb": 4.2
+    },
+    {
+      "beat_id": "B11",
+      "name": "COD",
+      "narration": "Bakit COD?",
+      "say": "[annoyed] Bakit C.O.D.?",
+      "visual": "Label close up, Jun asleep with his hand out",
+      "gapAfter": 0.8,
+      "gainDb": 6.1
+    },
+    {
+      "beat_id": "B12",
+      "name": "Bea opens",
+      "narration": "Binuksan ni Bea. Mug.",
+      "say": "Binuksan ni Bea. [deadpan] Mug.",
+      "visual": "Long bubble wrap, then the mug",
+      "gapAfter": 0.35,
+      "gainDb": 8.2
+    },
+    {
+      "beat_id": "B13",
+      "name": "Forty",
+      "narration": "Forty students. Forty mugs. Iisa ang design.",
+      "say": "[intense] Forty students. Forty mugs. Iisa ang design.",
+      "visual": "Everyone holds the same mug",
+      "gapAfter": 0.35,
+      "gainDb": 5.3
+    },
+    {
+      "beat_id": "B14",
+      "name": "Sender",
+      "narration": "Wait. Sender... Mikey?",
+      "say": "[suspicious] Wait. Sender... [shocked] Mikey?",
+      "visual": "Everyone turns to Mikey",
+      "gapAfter": 0.5,
+      "gainDb": 7.9
+    },
+    {
+      "beat_id": "B15",
+      "name": "Stall",
+      "narration": "Mug! Ninety-nine pesos! May free ribbon!",
+      "say": "[shouting like a street vendor] Mug! Ninety-nine pesos! May free ribbon!",
+      "visual": "Flashback: hallway stall",
+      "gapAfter": 0.35,
+      "gainDb": -3.1
+    },
+    {
+      "beat_id": "B16",
+      "name": "To Ma'am",
+      "narration": "Walang may gusto ng mug. Kaya ibinigay nila lahat kay Ma'am.",
+      "say": "Walang may gusto ng mug. [amused] Kaya, ibinigay nila lahat kay Ma'am.",
+      "visual": "Ma'am buried in mugs",
+      "gapAfter": 0.2,
+      "gainDb": 6.6
+    },
+    {
+      "beat_id": "B17",
+      "name": "Aww",
+      "narration": "Aww. Thank you, class!",
+      "say": "[sweetly] Aww. Thank you, class!",
+      "visual": "The smile turns evil",
+      "gapAfter": 1.1,
+      "gainDb": 6.6
+    },
+    {
+      "beat_id": "B18",
+      "name": "Stocks",
+      "narration": "Ma'am, ubos na po ang stocks.",
+      "say": "[whispering] Ma'am, ubos na po ang stocks.",
+      "visual": "Mikey peeks in with an empty crate",
+      "gapAfter": 0.4,
+      "gainDb": 7.1
+    },
+    {
+      "beat_id": "B19",
+      "name": "Ending",
+      "narration": "Don't worry. May bago na tayo. Same time next year?",
+      "say": "[sinister, calm] Don't worry. May bago na tayo. [smug] Same time next year?",
+      "visual": "Cabinet full of mugs, clink",
+      "gapAfter": 0.2,
+      "gainDb": 12.7
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip01",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ]
+    },
+    {
+      "id": "clip02",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B05",
+        "B06"
+      ]
+    },
+    {
+      "id": "clip03",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B07",
+        "B08",
+        "B09"
+      ]
+    },
+    {
+      "id": "clip04",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B10",
+        "B11",
+        "B12"
+      ]
+    },
+    {
+      "id": "clip05",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B13",
+        "B14",
+        "B15"
+      ]
+    },
+    {
+      "id": "clip06",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B16",
+        "B17",
+        "B18",
+        "B19"
+      ]
+    }
+  ]
+}

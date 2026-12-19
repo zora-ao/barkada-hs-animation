@@ -1,0 +1,1270 @@
+{
+  "project": "group-project",
+  "page": "Barkada HS",
+  "series": "Barkada High",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "name": "Luigi - Conversational & Expressive",
+    "voiceId": "XfrpynvzEP8gcG1UgOVl",
+    "model": "eleven_v3",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.05
+    },
+    "gapSec": 0.14,
+    "tailSec": 1.6,
+    "pronounce": {
+      "Bea": "Beya",
+      "Ma'am": "Mam"
+    }
+  },
+  "music": {
+    "mood": "tense",
+    "volume": 0.14
+  },
+  "captions": {
+    "font": "Arial Black",
+    "size": 92,
+    "outline": 9,
+    "y": 0.76
+  },
+  "hook": "Isa lang ang gumawa, pero apat ang may grade!",
+  "language": "fil-en",
+  "cast": [
+    {
+      "name": "Bea"
+    },
+    {
+      "name": "Mikey"
+    },
+    {
+      "name": "Carlo"
+    },
+    {
+      "name": "Jun"
+    },
+    {
+      "name": "Pres"
+    },
+    {
+      "name": "Ma'am Santos"
+    },
+    {
+      "name": "Lola"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip01",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B01",
+        "B02",
+        "B03"
+      ]
+    },
+    {
+      "id": "clip02",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B04",
+        "B05"
+      ]
+    },
+    {
+      "id": "clip03",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B06",
+        "B07"
+      ]
+    },
+    {
+      "id": "clip04",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B08",
+        "B09"
+      ]
+    },
+    {
+      "id": "clip05",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B10",
+        "B11",
+        "B12"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B01",
+      "name": "Hook",
+      "narration": "Isa lang ang gumawa, pero apat ang may grade!",
+      "visual": "Bea climbs a stormy mountain with Mikey, Carlo and Jun on her back. Big title.",
+      "noCaption": true,
+      "gapAfter": 0.45,
+      "say": "[frustrated] Isa lang ang gumawa pero apat ang may grade!"
+    },
+    {
+      "beat_id": "B02",
+      "name": "Order",
+      "narration": "Nagsimula lahat sa isang sentence ni Ma'am. Okay class, find your own group.",
+      "visual": "Ma'am smiles. The classroom goes red like an alarm."
+    },
+    {
+      "beat_id": "B03",
+      "name": "Panic",
+      "narration": "Biglang naging survival game ang classroom. Si Pres, may complete team na in two seconds.",
+      "visual": "Friends grab each other. Pres stands with her team like superheroes."
+    },
+    {
+      "beat_id": "B04",
+      "name": "Team",
+      "narration": "Ang natira? Si Carlo, si Jun, si Mikey, at si Bea. So basically, si Bea.",
+      "visual": "Team select screen. Jun asleep. Bea's eye twitches."
+    },
+    {
+      "beat_id": "B05",
+      "name": "Group chat",
+      "narration": "Nag-send si Bea ng plan sa group chat. Seen. Seen. Seen. Si Mikey, nag-heart. Ayun na ang ambag niya.",
+      "visual": "Giant phone with the group chat."
+    },
+    {
+      "beat_id": "B06",
+      "name": "Excuses",
+      "narration": "Monday, walang load. Tuesday, walang signal. Wednesday, birthday daw ng lola niya. Pang-five na birthday na this year.",
+      "visual": "Mikey's excuses. Lola with five cakes."
+    },
+    {
+      "beat_id": "B07",
+      "name": "Carlo",
+      "narration": "Si Carlo, tumulong naman. Nasunog ang project.",
+      "visual": "Carlo with a glue gun, then smoke."
+    },
+    {
+      "beat_id": "B08",
+      "name": "2 AM",
+      "narration": "Two AM. Si Bea, nagsusulat, nagdidikit, at umiiyak. Sabay-sabay.",
+      "visual": "Bea's bedroom at night, rain outside."
+    },
+    {
+      "beat_id": "B09",
+      "name": "The day",
+      "narration": "Presentation day. Dumating si Mikey, naka-suit. Good morning, Ma'am. Ako po ang leader.",
+      "visual": "Mikey in a suit, slow motion, sparkles. Bea's jaw drops."
+    },
+    {
+      "beat_id": "B10",
+      "name": "Question",
+      "narration": "Tanong ni Ma'am, ano ang ginawa mo? Ma'am, moral support po.",
+      "visual": "Extreme close-up of Ma'am, silence, Mikey smiles."
+    },
+    {
+      "beat_id": "B11",
+      "name": "Twist",
+      "narration": "Ang grade ni Bea, ninety. Ang grade ni Mikey, ninety-two. Confident daw kasi.",
+      "visual": "Two grade cards drop. Bea's soul leaves."
+    },
+    {
+      "beat_id": "B12",
+      "name": "Loop",
+      "narration": "Biglang nagising si Jun. Wait, may project tayo? Sabi ni Ma'am, okay class. Next project, same group.",
+      "visual": "Bea freezes, thunder, cut to the mountain = first frame."
+    }
+  ],
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 0.34,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 1.54,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 2.613,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 3.49,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 4.792,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 6.656,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 8.49,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 9.01,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 10.378,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 11.91,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 12.994,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 14.99,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 16.4,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 17.62,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 18.56,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 19.76,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 20.586,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 21.57,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 22.09,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 23.214,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 24.808,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 25.68,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 26.288,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 27.93,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 29.223,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 29.93,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 30.75,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 31.74,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 32.65,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 33.981,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 34.911,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 36.303,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 37.11,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 38.129,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 38.983,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 40.33,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 41.86,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 42.95,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 43.973,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 45.41,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 46.665,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 47.663,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 48.623,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 49.65,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 51.417,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 52.67,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 53.29,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 54.059,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 56.062,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 57.13,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 57.86,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 58.95,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 60.157,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 61.45,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 62.947,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 64.352,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 66.14,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 67.045,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 68.51,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 69.01,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 70.966,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 73.372,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 76.01,
+      "gain": 0.22
+    },
+    {
+      "type": "whoosh",
+      "at": 77.347,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 78.117,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 78.617,
+      "gain": 0.22
+    },
+    {
+      "type": "thud",
+      "at": 0.0,
+      "gain": 0.7
+    },
+    {
+      "type": "boing",
+      "word": "isa",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.2
+    },
+    {
+      "type": "thud",
+      "word": "isa",
+      "nth": 1,
+      "offset": 0.08,
+      "gain": 0.5
+    },
+    {
+      "type": "pop",
+      "word": "apat",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "apat",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "word": "grade",
+      "nth": 1,
+      "offset": 0.3,
+      "gain": 0.7
+    },
+    {
+      "type": "boing",
+      "word": "grade",
+      "nth": 1,
+      "offset": 0.36,
+      "gain": 0.45
+    },
+    {
+      "type": "whoosh",
+      "word": "grade",
+      "nth": 1,
+      "offset": 0.42,
+      "gain": 0.55
+    },
+    {
+      "type": "chime",
+      "word": "nagsimula",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "sparkle",
+      "word": "sentence",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "thud",
+      "word": "group",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "sting",
+      "word": "group",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.16
+    },
+    {
+      "type": "sting",
+      "word": "biglang",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.14
+    },
+    {
+      "type": "thud",
+      "word": "classroom",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "thud",
+      "word": "pres",
+      "nth": 1,
+      "offset": -0.3,
+      "gain": 0.5
+    },
+    {
+      "type": "pop",
+      "word": "pres",
+      "nth": 1,
+      "offset": -0.2,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "pres",
+      "nth": 1,
+      "offset": -0.11,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "pres",
+      "nth": 1,
+      "offset": -0.02,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "pres",
+      "nth": 1,
+      "offset": 0.07,
+      "gain": 0.3
+    },
+    {
+      "type": "sparkle",
+      "word": "complete",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "word": "two",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "tick",
+      "word": "seconds",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "thud",
+      "word": "ang",
+      "nth": 4,
+      "offset": 0.02,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "word": "ang",
+      "nth": 4,
+      "offset": 0.14,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "word": "ang",
+      "nth": 4,
+      "offset": 0.26,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "carlo",
+      "nth": 1,
+      "offset": -0.12,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "word": "carlo",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "jun",
+      "nth": 1,
+      "offset": -0.12,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "word": "jun",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "mikey",
+      "nth": 1,
+      "offset": -0.12,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "word": "mikey",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "word": "bea",
+      "nth": 1,
+      "offset": -0.2,
+      "gain": 0.5
+    },
+    {
+      "type": "chime",
+      "word": "bea",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "word": "bea",
+      "nth": 2,
+      "offset": 0.1,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "word": "bea",
+      "nth": 2,
+      "offset": 0.19,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "word": "bea",
+      "nth": 2,
+      "offset": 0.28,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "word": "bea",
+      "nth": 2,
+      "offset": 0.37,
+      "gain": 0.4
+    },
+    {
+      "type": "click",
+      "word": "nagsend",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "pop",
+      "word": "plan",
+      "nth": 1,
+      "offset": -0.1,
+      "gain": 0.45
+    },
+    {
+      "type": "tick",
+      "word": "seen",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "tick",
+      "word": "seen",
+      "nth": 2,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "tick",
+      "word": "seen",
+      "nth": 3,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "boing",
+      "word": "seen",
+      "nth": 3,
+      "offset": 0.3,
+      "gain": 0.25
+    },
+    {
+      "type": "pop",
+      "word": "nagheart",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "nagheart",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.35
+    },
+    {
+      "type": "sparkle",
+      "word": "ayun",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "monday",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "word": "load",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "whoosh",
+      "word": "tuesday",
+      "nth": 1,
+      "offset": -0.2,
+      "gain": 0.35
+    },
+    {
+      "type": "tick",
+      "word": "signal",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "word": "signal",
+      "nth": 1,
+      "offset": 0.18,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "word": "wednesday",
+      "nth": 1,
+      "offset": -0.2,
+      "gain": 0.35
+    },
+    {
+      "type": "sparkle",
+      "word": "birthday",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "chime",
+      "word": "lola",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "word": "pangfive",
+      "nth": 1,
+      "offset": -0.15,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "word": "pangfive",
+      "nth": 1,
+      "offset": -0.02,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "word": "pangfive",
+      "nth": 1,
+      "offset": 0.11,
+      "gain": 0.4
+    },
+    {
+      "type": "pop",
+      "word": "pangfive",
+      "nth": 1,
+      "offset": 0.24,
+      "gain": 0.4
+    },
+    {
+      "type": "boing",
+      "word": "birthday",
+      "nth": 2,
+      "offset": 0.1,
+      "gain": 0.35
+    },
+    {
+      "type": "sparkle",
+      "word": "tumulong",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "thud",
+      "word": "nasunog",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.7
+    },
+    {
+      "type": "whoosh",
+      "word": "nasunog",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.5
+    },
+    {
+      "type": "boing",
+      "word": "project",
+      "nth": 1,
+      "offset": 0.2,
+      "gain": 0.25
+    },
+    {
+      "type": "tick",
+      "word": "two",
+      "nth": 2,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "tick",
+      "word": "am",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.6
+    },
+    {
+      "type": "tick",
+      "word": "am",
+      "nth": 1,
+      "offset": 0.6,
+      "gain": 0.5
+    },
+    {
+      "type": "click",
+      "word": "nagsusulat",
+      "nth": 1,
+      "offset": 0.0,
+      "gain": 0.2
+    },
+    {
+      "type": "click",
+      "word": "nagsusulat",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.2
+    },
+    {
+      "type": "click",
+      "word": "nagsusulat",
+      "nth": 1,
+      "offset": 0.2,
+      "gain": 0.2
+    },
+    {
+      "type": "click",
+      "word": "nagsusulat",
+      "nth": 1,
+      "offset": 0.3,
+      "gain": 0.2
+    },
+    {
+      "type": "click",
+      "word": "nagsusulat",
+      "nth": 1,
+      "offset": 0.4,
+      "gain": 0.2
+    },
+    {
+      "type": "click",
+      "word": "nagsusulat",
+      "nth": 1,
+      "offset": 0.5,
+      "gain": 0.2
+    },
+    {
+      "type": "pop",
+      "word": "nagdidikit",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "word": "umiiyak",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "thud",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "pop",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0.0,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0.06,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0.12,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0.18,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0.24,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "sabaysabay",
+      "nth": 1,
+      "offset": 0.3,
+      "gain": 0.28
+    },
+    {
+      "type": "chime",
+      "word": "presentation",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "footsteps",
+      "word": "dumating",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "word": "nakasuit",
+      "nth": 1,
+      "offset": -0.05,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "nakasuit",
+      "nth": 1,
+      "offset": 0.05,
+      "gain": 0.5
+    },
+    {
+      "type": "boing",
+      "word": "nakasuit",
+      "nth": 1,
+      "offset": 0.65,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "ako",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "sparkle",
+      "word": "leader",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "sting",
+      "word": "ano",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.15
+    },
+    {
+      "type": "tick",
+      "word": "mo",
+      "nth": 1,
+      "offset": 0.35,
+      "gain": 0.5
+    },
+    {
+      "type": "tick",
+      "word": "mo",
+      "nth": 1,
+      "offset": 0.75,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "ma'am",
+      "nth": 4,
+      "offset": -0.35,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "moral",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "thud",
+      "word": "ninety",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.65
+    },
+    {
+      "type": "chime",
+      "word": "ninety",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.4
+    },
+    {
+      "type": "thud",
+      "word": "ninetytwo",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.75
+    },
+    {
+      "type": "sting",
+      "word": "ninetytwo",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.15
+    },
+    {
+      "type": "whoosh",
+      "word": "ninetytwo",
+      "nth": 1,
+      "offset": 0.75,
+      "gain": 0.3
+    },
+    {
+      "type": "chime",
+      "word": "ninetytwo",
+      "nth": 1,
+      "offset": 0.95,
+      "gain": 0.2
+    },
+    {
+      "type": "pop",
+      "word": "nagising",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.5
+    },
+    {
+      "type": "boing",
+      "word": "nagising",
+      "nth": 1,
+      "offset": 0.12,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "wait",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "project",
+      "nth": 2,
+      "offset": 0,
+      "gain": 0.35
+    },
+    {
+      "type": "chime",
+      "word": "okay",
+      "nth": 2,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "sting",
+      "word": "next",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.14
+    },
+    {
+      "type": "thud",
+      "word": "same",
+      "nth": 1,
+      "offset": 0.3,
+      "gain": 0.7
+    },
+    {
+      "type": "thud",
+      "word": "same",
+      "nth": 1,
+      "offset": 0.6,
+      "gain": 0.5
+    },
+    {
+      "type": "thud",
+      "word": "same",
+      "nth": 1,
+      "offset": 1.0,
+      "gain": 0.6
+    }
+  ]
+}

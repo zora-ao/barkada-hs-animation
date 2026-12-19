@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">
+// Profile picture for the Barkada HS page: 2048x2048, everything important inside the round crop.
+import { drawBarkada } from '/engine/lib/barkada_look.js';
+window.addEventListener('error', (e) => { window.__err = e.message; });
+const N = 2048, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'), INK = '#17121C', C = N / 2;
+const g = x.createRadialGradient(C, 820, 80, C, 900, 1250); g.addColorStop(0, '#FFE08A'); g.addColorStop(.55, '#F7A93B'); g.addColorStop(1, '#D9552B'); x.fillStyle = g; x.fillRect(0, 0, N, N);
+x.save(); x.translate(C, 900); x.fillStyle = 'rgba(255,244,200,.3)'; for (let i = 0; i < 18; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 1700, i * Math.PI / 9, i * Math.PI / 9 + .17); x.fill(); } x.restore();
+const who = (id, px, py, s, o) => { x.save(); x.translate(px, py); x.scale(s, s); x.shadowColor = 'transparent'; drawBarkada(x, id, { live: true, time: 1, ...o }); x.restore(); };
+who('carlo', 500, 2330, 1.95, { expr: 'worry', turn: .35, tilt: -.1, sweat: 1, handL: [-70, -18], handR: [70, -18] });
+who('bea', 1560, 2320, 1.95, { expr: 'deadpan', turn: -.35, tilt: .08, handL: [-70, -18], handR: [70, -18] });
+who('mikey', C, 2420, 2.45, { expr: 'smug', turn: .1, tilt: -.04, handL: [-70, -18], handR: [70, -18] });
+// ribbon with the page name
+x.lineJoin = 'round'; const rib = () => { x.beginPath(); x.moveTo(-60, 1440); x.quadraticCurveTo(C, 1600, N + 60, 1440); x.lineTo(N + 60, N + 60); x.lineTo(-60, N + 60); x.closePath(); };
+rib(); x.lineWidth = 46; x.strokeStyle = INK; x.stroke(); x.fillStyle = '#1F6B57'; x.fill(); x.save(); rib(); x.clip(); x.lineWidth = 12; x.strokeStyle = '#FFD23A'; x.setLineDash([34, 20]); for (const y of [1480, 1790]) { x.beginPath(); x.moveTo(-60, y); x.quadraticCurveTo(C, y + 160, N + 60, y); x.stroke(); } x.restore();
+x.font = '900 178px "Arial Black",Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; const t = 'BARKADA HS', wd = [...t].map((c) => x.measureText(c).width), tot = wd.reduce((a, b) => a + b), k = 1215 / tot; let px = C - 1215 / 2;
+[...t].forEach((c, i) => { const w = wd[i] * k, m = px + w / 2, u = (m - C) / 694; x.save(); x.translate(m, 1718 - 40 * u * u); x.rotate(-.11 * u); x.scale(k, 1.06); x.lineWidth = 34; x.strokeStyle = INK; x.strokeText(c, 0, 8); x.fillStyle = c === 'H' || i > 8 ? '#FFD23A' : '#FFFFFF'; x.fillText(c, 0, 0); x.restore(); px += w; });
+window.getPng = () => cv.toDataURL('image/png').split(',')[1]; window.renderFrame = window.getPng; window.TOTAL_FRAMES = 1; window.__ready = true;
+</script>

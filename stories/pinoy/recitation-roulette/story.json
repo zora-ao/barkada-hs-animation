@@ -1,0 +1,897 @@
+{
+  "project": "recitation-roulette",
+  "page": "Pinoy stories",
+  "series": "Barkada High",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "engine": "elevenlabs",
+    "name": "Luigi - Conversational & Expressive",
+    "voiceId": "XfrpynvzEP8gcG1UgOVl",
+    "model": "eleven_v3",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 1.05
+    },
+    "gapSec": 0.14,
+    "tailSec": 2.9,
+    "pronounce": {
+      "Bea": "Beya",
+      "Ma'am": "Mam"
+    }
+  },
+  "music": {
+    "mood": "tense",
+    "volume": 0.14
+  },
+  "captions": {
+    "font": "Arial Black",
+    "size": 92,
+    "outline": 9,
+    "y": 0.76
+  },
+  "hook": "Sino... ang next?",
+  "cast": [
+    {
+      "name": "Carlo"
+    },
+    {
+      "name": "Bea"
+    },
+    {
+      "name": "Mikey"
+    },
+    {
+      "name": "Pres"
+    },
+    {
+      "name": "Jun"
+    },
+    {
+      "name": "Ma'am Santos"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B00",
+      "name": "Hook",
+      "narration": "Sino... ang next?",
+      "say": "[sinister] Sino ang next?",
+      "noCaption": true,
+      "gapAfter": 0.12,
+      "visual": "Ma'am's evil smile fills the screen, big title text, a card snaps up.",
+      "maxSec": 1.85,
+      "gainDb": 3
+    },
+    {
+      "beat_id": "B01",
+      "name": "Hook",
+      "narration": "Mas scary pa sa horror movie si Ma'am, kapag hawak niya ang index cards.",
+      "visual": "Dark room, one spotlight. Ma'am Santos shuffles the cards. Lightning."
+    },
+    {
+      "beat_id": "B02",
+      "name": "The rule",
+      "narration": "Nandoon ang name mo. Forty cards. One question. Zero mercy.",
+      "visual": "Name cards fly at the camera, then orbit her."
+    },
+    {
+      "beat_id": "B03",
+      "name": "Survival",
+      "narration": "Kaya ang buong class, naka-survival mode. Si Bea, nahulog daw ang ballpen. Si Pres, biglang nagbasa ng notes.",
+      "visual": "Frozen class. Bea sinks out of frame. Pres holds her notebook upside down."
+    },
+    {
+      "beat_id": "B04",
+      "name": "The chair",
+      "narration": "Eh si Carlo? Si Carlo, naging chair.",
+      "visual": "Carlo disguised as a school chair."
+    },
+    {
+      "beat_id": "B05",
+      "name": "The card",
+      "narration": "Then biglang nag-stop si Ma'am. Kumuha siya ng one card. Tinitigan niya. Car...",
+      "visual": "Slow push on her eyes.",
+      "say": "Then biglang nag-stop si Ma'am. Kumuha siya ng one card. Tinitigan niya. Kar..."
+    },
+    {
+      "beat_id": "B06",
+      "name": "Near miss",
+      "narration": "Nag-flashback ang buong life ni Carlo. Carmela! Si Carlo, born again.",
+      "visual": "Photos of his life fly past. Golden light."
+    },
+    {
+      "beat_id": "B07",
+      "name": "Absent",
+      "narration": "Kaso, absent si Carmela. So kumuha ulit si Ma'am ng new card.",
+      "visual": "Empty chair in a spotlight. The class prays."
+    },
+    {
+      "beat_id": "B08",
+      "name": "Mikey",
+      "narration": "Si Mikey, super chill lang. Kasi ninakaw niya ang card niya, first day pa lang.",
+      "visual": "Mikey relaxes and shows his card."
+    },
+    {
+      "beat_id": "B09",
+      "name": "The twist",
+      "narration": "Pero binaba ni Ma'am ang cards. Then, nag-smile siya. Okay class, sino ang wala pang recitation?",
+      "visual": "She smiles."
+    },
+    {
+      "beat_id": "B10",
+      "name": "Betrayal",
+      "narration": "Lahat ng classmates, nakaturo kay Mikey.",
+      "visual": "The whole class points at Mikey."
+    },
+    {
+      "beat_id": "B11",
+      "name": "Button",
+      "narration": "Dahan-dahan siyang tumayo. Ma'am, may I go out po?",
+      "visual": "Mikey raises one finger. Ma'am stares."
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip01",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B00",
+        "B01",
+        "B02"
+      ]
+    },
+    {
+      "id": "clip02",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B03",
+        "B04"
+      ]
+    },
+    {
+      "id": "clip03",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B05",
+        "B06"
+      ]
+    },
+    {
+      "id": "clip04",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B07",
+        "B08"
+      ]
+    },
+    {
+      "id": "clip05",
+      "scene": "clips/scene.html",
+      "beats": [
+        "B09",
+        "B10",
+        "B11"
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 1.016,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 2.456,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 3.136,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 3.477,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 4.05,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 5.11,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 5.597,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 6.69,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 7.945,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 9.353,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 10.653,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 11.337,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 12.19,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 14.81,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 16.474,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 17.306,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 19.09,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 19.69,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 20.623,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 21.47,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 22.07,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 25.43,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 26.788,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 29.146,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 29.874,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 31.083,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 33.653,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 35.837,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 36.662,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 37.71,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 38.359,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 38.878,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 39.498,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 40.373,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 41.93,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 45.001,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 45.694,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 47.03,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 47.75,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 50.461,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 51.777,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 54.15,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 55.07,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 56.9,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 57.7,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 59.993,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 61.25,
+      "gain": 0.24
+    },
+    {
+      "type": "whoosh",
+      "at": 62.1,
+      "gain": 0.42
+    },
+    {
+      "type": "whoosh",
+      "at": 63.2,
+      "gain": 0.24
+    },
+    {
+      "type": "sting",
+      "word": "sino",
+      "nth": 1,
+      "offset": -0.1,
+      "gain": 0.2
+    },
+    {
+      "type": "thud",
+      "word": "next",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "pop",
+      "word": "next",
+      "nth": 1,
+      "offset": 0.06,
+      "gain": 0.4
+    },
+    {
+      "type": "thud",
+      "word": "horror",
+      "nth": 1,
+      "offset": -0.3,
+      "gain": 0.6
+    },
+    {
+      "type": "thud",
+      "word": "horror",
+      "nth": 1,
+      "offset": -0.12,
+      "gain": 0.35
+    },
+    {
+      "type": "sting",
+      "word": "out",
+      "nth": 1,
+      "offset": 2.2,
+      "gain": 0.16
+    },
+    {
+      "type": "sparkle",
+      "word": "carmela",
+      "nth": 2,
+      "offset": 0.3,
+      "gain": 0.35
+    },
+    {
+      "type": "chime",
+      "word": "carmela",
+      "nth": 2,
+      "offset": 0.45,
+      "gain": 0.25
+    },
+    {
+      "type": "sting",
+      "word": "scary",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.15
+    },
+    {
+      "type": "thud",
+      "word": "movie",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.0,
+      "gain": 0.25
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.12,
+      "gain": 0.25
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.24,
+      "gain": 0.25
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.36,
+      "gain": 0.25
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.48,
+      "gain": 0.25
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.6,
+      "gain": 0.25
+    },
+    {
+      "type": "click",
+      "word": "hawak",
+      "nth": 1,
+      "offset": 0.72,
+      "gain": 0.25
+    },
+    {
+      "type": "pop",
+      "word": "name",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.25
+    },
+    {
+      "type": "tick",
+      "word": "question",
+      "nth": 1,
+      "offset": 0
+    },
+    {
+      "type": "thud",
+      "word": "zero",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.55
+    },
+    {
+      "type": "sting",
+      "word": "mercy",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.15
+    },
+    {
+      "type": "thud",
+      "word": "mercy",
+      "nth": 1,
+      "offset": 0
+    },
+    {
+      "type": "pop",
+      "word": "class",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "click",
+      "word": "ballpen",
+      "nth": 1,
+      "offset": -0.1,
+      "gain": 0.5
+    },
+    {
+      "type": "boing",
+      "word": "ballpen",
+      "nth": 1,
+      "offset": 0.4,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "biglang",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "word": "nagbasa",
+      "nth": 1,
+      "offset": 0
+    },
+    {
+      "type": "pop",
+      "word": "notes",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.35
+    },
+    {
+      "type": "thud",
+      "word": "carlo",
+      "nth": 2,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "boing",
+      "word": "chair",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "tick",
+      "word": "chair",
+      "nth": 1,
+      "offset": 0.35
+    },
+    {
+      "type": "thud",
+      "word": "nagstop",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "kumuha",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "word": "tinitigan",
+      "nth": 1,
+      "offset": 0.2
+    },
+    {
+      "type": "tick",
+      "word": "tinitigan",
+      "nth": 1,
+      "offset": 0.8
+    },
+    {
+      "type": "sting",
+      "word": "car",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.14
+    },
+    {
+      "type": "thud",
+      "word": "nagflashback",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.6
+    },
+    {
+      "type": "pop",
+      "word": "buong",
+      "nth": 2,
+      "offset": 0.0,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "buong",
+      "nth": 2,
+      "offset": 0.42,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "buong",
+      "nth": 2,
+      "offset": 0.84,
+      "gain": 0.35
+    },
+    {
+      "type": "pop",
+      "word": "buong",
+      "nth": 2,
+      "offset": 1.26,
+      "gain": 0.35
+    },
+    {
+      "type": "chime",
+      "word": "carmela",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.4
+    },
+    {
+      "type": "chime",
+      "word": "born",
+      "nth": 1,
+      "offset": -0.1,
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "word": "born",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "word": "absent",
+      "nth": 1,
+      "offset": 0
+    },
+    {
+      "type": "pop",
+      "word": "mikey",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "tick",
+      "word": "ninakaw",
+      "nth": 1,
+      "offset": 0.3
+    },
+    {
+      "type": "sparkle",
+      "word": "card",
+      "nth": 3,
+      "offset": 0.06,
+      "gain": 0.45
+    },
+    {
+      "type": "thud",
+      "word": "cards",
+      "nth": 3,
+      "offset": 0,
+      "gain": 0.45
+    },
+    {
+      "type": "sting",
+      "word": "nagsmile",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.15
+    },
+    {
+      "type": "sparkle",
+      "word": "nagsmile",
+      "nth": 1,
+      "offset": 0.25,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "recitation",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.0,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.055,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.11,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.165,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.22,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.275,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.33,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.385,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.44,
+      "gain": 0.28
+    },
+    {
+      "type": "pop",
+      "word": "classmates",
+      "nth": 1,
+      "offset": 0.495,
+      "gain": 0.28
+    },
+    {
+      "type": "thud",
+      "word": "mikey",
+      "nth": 2,
+      "offset": 0
+    },
+    {
+      "type": "tick",
+      "word": "mikey",
+      "nth": 2,
+      "offset": 0.5
+    },
+    {
+      "type": "boing",
+      "word": "dahandahan",
+      "nth": 1,
+      "offset": 0.1,
+      "gain": 0.2
+    },
+    {
+      "type": "pop",
+      "word": "may",
+      "nth": 1,
+      "offset": 0,
+      "gain": 0.3
+    },
+    {
+      "type": "thud",
+      "word": "out",
+      "nth": 1,
+      "offset": 0.95,
+      "gain": 0.5
+    },
+    {
+      "type": "tick",
+      "word": "out",
+      "nth": 1,
+      "offset": 1.85,
+      "gain": 0.5
+    }
+  ],
+  "language": "fil-en"
+}

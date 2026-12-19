@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Recitation Roulette</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "/engine/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script>
+window.addEventListener('error', (e) => { window.__err = e.message + ' @ ' + e.filename + ':' + e.lineno; });
+window.addEventListener('unhandledrejection', (e) => { window.__err = String((e.reason && e.reason.stack) || e.reason); });
+</script>
+<script type="module">
+// One scene file for the whole story, driven by GLOBAL time, so every clip joins perfectly. Shots are in SHOTS.
+import * as THREE from 'three';
+import { createLook, LIGHT, drawHead, blink, talkShape, poseAt } from '/engine/lib/barkada_look_rig.js';
+import { ROOM, seatPos } from '/engine/lib/classroom_set.js';
+import { createSchoolRoom, createSchoolExterior, createBeach } from '/engine/lib/school_world.js';
+import { createPost } from '/engine/lib/cine_post.js';
+
+const q = new URLSearchParams(location.search);
+const W = 1080, H = 1920, START = +(q.get('startFrame') || 0), FRAMES = +(q.get('frames') || 150);
+const tl = await (await fetch('/' + q.get('story') + '/timeline.json')).json(), FPS = tl.fps;
+const B = Object.fromEntries(tl.beats.map((b) => [b.id, b.start]));
+const say = (word, nth = 1) => { const n = (s) => s.toLowerCase().replace(/[^a-z']/g, ''); const w = tl.words.filter((x) => n(x.word) === word)[nth - 1]; if (!w) throw new Error('word not found: ' + word); return w.start; };
+const lerp = (a, b, u) => a + (b - a) * u, clamp01 = (u) => Math.max(0, Math.min(1, u)), ease = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); }, hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const pop = (t, t0, d = .22) => { const u = clamp01((t - t0) / d); return u <= 0 ? 0 : 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2; }; // fast in, small overshoot
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1A1220); scene.fog = new THREE.FogExp2(0xC79A6A, .016);
+const camera = new THREE.PerspectiveCamera(50, W / H, .08, 90); scene.add(camera);
+const room = createSchoolRoom(), school = createSchoolExterior(), beach = createBeach(); scene.add(room.root, school.root, beach.root);
+
+// ---------------------------------------------------------------- cast
+const cast = {}, add = (k, opts) => { cast[k] = createLook(k, opts); scene.add(cast[k].group); };
+add('maam', { res: 1.9 }); for (const k of ['mikey', 'carlo', 'bea', 'pres']) add(k, { res: 1.8 }); add('jun', { res: 1.2 }); add('carmela', { res: 1.6, contact: false });
+const seats = { jun: [0, 0], bea: [1, 0], mikey: [2, 0], pres: [3, 0], carlo: [4, 0] };
+[[1, 1], [2, 1], [3, 1], [0, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [1, 3], [3, 3]].forEach((s, i) => { seats['x' + i] = s; add('x' + i, { res: i < 5 ? .95 : .7 }); });
+const students = Object.keys(seats), seedOf = (k) => students.indexOf(k) + 1;
+let redraw = true, light = '#FFF8EE'; // background classmates are drawn on twos, like hand-made animation
+const act = (k, pose, tint = light) => { const r = cast[k]; r.group.visible = true; r.tint(tint); if (redraw || !r.drawn || k[0] !== 'x') { const tt = pose.time || 0; r.setPose(pose.seat || k[0] === 'x' ? pose : { ...pose, tilt: (pose.tilt || 0) + Math.sin(tt * 1.7) * .02 + (pose.turn || 0) * .06 }); r.drawn = true; } };
+const sit = (k) => cast[k].place(...seatPos(...seats[k])), S = { seat: ROOM.SEAT_H };
+const sideOf = (k) => { const x = ROOM.COLS[seats[k][0]]; return x > 0 ? 1 : x < 0 ? -1 : 0; }; // screen direction towards the middle seat
+
+// ---------------------------------------------------------------- drawn textures and cards
+const tex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const INK = '#17121C', label = (x, s, a, b, size, max, col = INK) => { x.fillStyle = col; x.font = `900 ${size}px "Arial Black",Arial`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, a, b, max); };
+const flat = (w, h, map, o = {}) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide, toneMapped: false, ...o })); scene.add(m); return m; };
+const cardTex = (name) => tex(420, 280, (x, w, h) => { x.fillStyle = INK; x.fillRect(0, 0, w, h); x.fillStyle = '#FFFBEF'; x.fillRect(12, 12, w - 24, h - 24); x.fillStyle = '#EA7F86'; x.fillRect(12, 66, w - 24, 5); x.fillStyle = '#A9C8EA'; for (let y = 108; y < 260; y += 36) x.fillRect(12, y, w - 24, 3); label(x, name, w / 2, 166, 74, w - 60); });
+const names = ['CARLO', 'BEA', 'JUN', 'PRES', 'CARMELA', 'YOU?'], nameTex = names.map(cardTex), blank = cardTex('');
+const cards = [...Array(40)].map(() => flat(.3, .2, blank));
+const setCard = (i, map, x, y, z, rx, ry, rz, s = 1, tint = '#FFF1D6') => { const m = cards[i]; m.visible = true; m.material.map = map; m.material.color.set(tint); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.setScalar(s); };
+// the shuffle: cards arc from one hand to the other, and drop when she stops
+const shuffle = (t, n = 9, stop = 1e9) => { const tt = Math.min(t, stop), fall = Math.max(0, t - stop); for (let i = 0; i < n; i++) { const u = (tt * 1.5 + i / n) % 1; if (fall && (i % 3 || fall > .6)) continue; setCard(i, blank, lerp(-.24, .24, u), .86 + Math.sin(u * Math.PI) * .2 - fall * fall * 2.4, -4.2, 0, u * 6.3, -(u - .5) * 1.4, .42); } };
+const shuffling = (t) => ({ handL: [-112, -128 + Math.sin(t * 9.4) * 9], handR: [112, -128 - Math.sin(t * 9.4) * 9], shapeL: 'open', shapeR: 'open' });
+
+// ---------------------------------------------------------------- overlays fixed to the camera
+const overlay = (map, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = order; camera.add(m); return m; };
+const lines = [0, 1, 2].map((s) => tex(540, 960, (x) => { x.translate(270, 400); for (let i = 0; i < 74; i++) { const a = (i + hash(i + s * 91)) / 74 * 6.283, r = 300 + hash(i * 3 + s * 17) * 190, w = .006 + hash(i * 7 + s) * .022; x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(Math.cos(a) * r, Math.sin(a) * r * 1.25); x.lineTo(Math.cos(a - w) * 1100, Math.sin(a - w) * 1100); x.lineTo(Math.cos(a + w) * 1100, Math.sin(a + w) * 1100); x.fill(); } }));
+const speed = overlay(lines[0], 99), white = overlay(null, 97);
+const vig = overlay(tex(270, 480, (x) => { const g = x.createRadialGradient(135, 210, 120, 135, 230, 330); g.addColorStop(0, 'rgba(18,6,26,0)'); g.addColorStop(1, 'rgba(18,6,26,.85)'); x.fillStyle = g; x.fillRect(0, 0, 270, 480); }), 98);
+// big title for the opening; it is part of the first frame, so it also works with the sound off
+const titleTex = (txt, size, col, y) => tex(W, H, (x) => { x.translate(W / 2, y); x.rotate(-.045); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.font = `900 ${size}px "Arial Black",Arial`; x.strokeStyle = INK; x.lineWidth = size * .24; x.strokeText(txt, 0, 10); x.fillStyle = col; x.fillText(txt, 0, 0); });
+const titles = [['SINO ANG', 140, '#FFFFFF', 250], ['NEXT?!', 215, '#FFD23A', 415]].map(([a, b, c, y]) => { const m = overlay(titleTex(a, b, c, y), 101); m.userData = { y: .5 - y / H, k: 1 }; m.visible = false; return m; });
+const title = (t) => titles.forEach((m, i) => { const d = t - (i ? tNext : say('sino')), out = ease((t - B.B01 + .12) / .16); m.visible = out < 1; m.material.opacity = 1 - out; m.userData.k = (d > 0 && d < .4 ? 1 + (i ? .2 : .07) * Math.sin(d / .4 * Math.PI) : 1) + out * .5; });
+const gleamTex = tex(128, 128, (x) => { x.translate(64, 64); x.fillStyle = '#FFF'; x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 11 : 58, a = i * Math.PI / 4; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.stroke(); });
+const stars = [...Array(9)].map(() => { const m = flat(.3, .3, gleamTex, { transparent: true, depthTest: false }); m.renderOrder = 50; return m; });
+const gleam = (i, t, t0, x, y, z, s = 1, d = .7) => { const u = (t - t0) / d, m = stars[i]; if (u <= 0 || u >= 1) return; m.visible = true; m.position.set(x, y, z); m.quaternion.copy(camera.quaternion); m.rotateZ(u * 1.4); m.scale.setScalar(Math.sin(u * Math.PI) * s + .001); };
+// heavenly rays for Carlo's rebirth
+const rays = flat(6, 6, tex(1024, 1024, (x) => {
+  x.translate(512, 512); for (let i = 0; i < 16; i++) { const g = x.createRadialGradient(0, 0, 30, 0, 0, 510); g.addColorStop(0, 'rgba(255,220,120,.95)'); g.addColorStop(1, 'rgba(255,190,60,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 510, i * Math.PI / 8, i * Math.PI / 8 + .2); x.fill(); }
+  const g = x.createRadialGradient(0, 0, 10, 0, 0, 300); g.addColorStop(0, 'rgba(255,240,190,.9)'); g.addColorStop(1, 'rgba(255,220,120,0)'); x.fillStyle = g; x.fillRect(-512, -512, 1024, 1024);
+}), { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+// Carlo's life, in four photos
+const stroke = (x, w, c, f) => { x.lineCap = x.lineJoin = 'round'; x.lineWidth = w; x.strokeStyle = c; x.beginPath(); f(); x.stroke(); };
+const photo = (cap, bg, expr, turn, draw) => flat(.5, .6, tex(500, 600, (x, w, h) => {
+  x.fillStyle = INK; x.fillRect(0, 0, w, h); x.fillStyle = '#FFFBEF'; x.fillRect(12, 12, w - 24, h - 24);
+  x.save(); x.beginPath(); x.rect(38, 38, 424, 410); x.clip(); x.fillStyle = bg; x.fillRect(38, 38, 424, 410); x.translate(250, 268); x.scale(.98, .98); drawHead(x, 'carlo', { expr, turn }); if (draw) draw(x); x.restore();
+  x.lineWidth = 8; x.strokeStyle = INK; x.strokeRect(38, 38, 424, 410); label(x, cap, w / 2, 518, 50, 420);
+}));
+const photos = [
+  photo('BABY', '#BFE0F2', 'crying', 0), photo('GRADE 1', '#F6D98A', 'sparkle', -.1),
+  photo('FIRST CRUSH', '#F7B7C2', 'happy', .25, (x) => { for (const [a, b, s] of [[-150, -130, 1], [160, -60, .8], [140, 110, .6]]) { const heart = () => { x.moveTo(0, 26); x.bezierCurveTo(-52, -10, -22, -46, 0, -18); x.bezierCurveTo(22, -46, 52, -10, 0, 26); }; x.save(); x.translate(a, b); x.scale(s, s); x.beginPath(); heart(); x.fillStyle = '#E4443A'; x.fill(); stroke(x, 8, INK, heart); x.restore(); } }),
+  photo('LAST QUIZ', '#B7A9D6', 'soul', 0, (x) => { x.rotate(-.2); x.font = '900 110px "Arial Black",Arial'; x.textAlign = 'center'; x.lineWidth = 18; x.lineJoin = 'round'; x.strokeStyle = INK; x.strokeText('2/50', 0, 130); x.fillStyle = '#E4443A'; x.fillText('2/50', 0, 130); })];
+const stamp = flat(.86, .34, tex(860, 340, (x, w, h) => { x.fillStyle = INK; x.fillRect(8, 8, w - 16, h - 16); x.fillStyle = '#FFFBEF'; x.fillRect(24, 24, w - 48, h - 48); x.strokeStyle = '#D8382F'; x.lineWidth = 18; x.strokeRect(46, 46, w - 92, h - 92); label(x, 'ABSENT', w / 2, h / 2 + 6, 150, w - 150, '#D8382F'); }), { transparent: true, depthTest: false }); stamp.renderOrder = 60;
+// Pres holds her notes upside down
+const book = flat(.44, .32, tex(660, 480, (x, w, h) => { x.fillStyle = INK; x.fillRect(0, 0, w, h); x.fillStyle = '#3D85CC'; x.fillRect(16, 16, w - 32, h - 32); x.fillStyle = 'rgba(10,20,60,.4)'; x.fillRect(16, 16, 40, h - 32); x.translate(w * .54, h / 2); x.rotate(Math.PI); x.fillStyle = INK; x.fillRect(-190, -92, 380, 184); x.fillStyle = '#FFF6DC'; x.fillRect(-178, -80, 356, 160); label(x, 'NOTES', 0, 2, 92, 310); }));
+const pen = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, .18, 10), new THREE.MeshStandardMaterial({ color: 0x2E6FB4 })); pen.castShadow = true; scene.add(pen);
+
+// the betrayal: pointing arms shoot in from every side
+const armTex = ['#F6F5FB', '#FFFFFF', '#E9EEF8'].map((c) => tex(900, 170, (x) => { const body = (w, col) => { stroke(x, w, col, () => { x.moveTo(-40, 92); x.quadraticCurveTo(330, 70, 700, 88); }); }; body(36, INK); stroke(x, 20, INK, () => { x.moveTo(716, 84); x.lineTo(868, 80); }); x.fillStyle = INK; x.beginPath(); x.ellipse(720, 96, 44, 38, 0, 0, 7); x.fill(); stroke(x, 18, INK, () => { x.moveTo(716, 66); x.lineTo(752, 40); }); x.fillStyle = INK; x.beginPath(); x.moveTo(-10, 14); x.lineTo(520, 30); x.lineTo(532, 146); x.lineTo(-10, 160); x.fill(); x.fillStyle = c; x.beginPath(); x.moveTo(-10, 28); x.lineTo(506, 43); x.lineTo(517, 133); x.lineTo(-10, 146); x.fill(); x.fillStyle = '#2F4379'; x.fillRect(482, 43, 16, 90); }));
+const ARMS = [[-1, .62, .1], [1, .7, -.06], [-1, .98, .02], [1, 1.06, .06], [-1, 1.32, -.16], [1, 1.4, -.2], [-1, 1.62, -.42], [1, 1.68, -.46], [-1, .4, .3], [1, .42, .34]]; // screen side, height, angle
+const arms = ARMS.map((a, i) => { const m = flat(.74, .14, armTex[i % 3], { transparent: true, alphaTest: .1 }); m.geometry.translate(-.37, 0, 0); return m; }); // origin at the fingertip
+const pointing = (t, t0, gap, z = -2.45) => ARMS.forEach(([d, y, a], i) => { const u = pop(t, t0 + i * .055, .2); if (u <= 0) return; const m = arms[i]; m.visible = true; m.quaternion.copy(camera.quaternion); m.position.set(-d * (gap + (i % 3) * .03 + (1 - u) * .7 + Math.sin(t * 8 + i * 2) * .006), y, z - i * .004); m.rotateZ(a * -d); m.scale.set(-d, 1, 1); });
+
+// Carlo's disguise: a school armchair made of real commitment
+const chairSuit = (x, { H: h }, { object, brush }) => {
+  const wood = (d) => object(x, d, '#C4894A', { w: 8, span: [-130, 130], in: () => { for (let i = 0; i < 26; i++) brush(x, [[-150, -h - 60 + i * 24], [0, -h - 54 + i * 24 + (i % 3) * 4], [220, -h - 60 + i * 24]], 3.4, 'rgba(96,48,18,.5)'); } });
+  for (const s of [-1, 1]) wood(`M${s * 118 - 12},${-h + 6} h24 v${h + 246} h-24Z`);
+  wood(`M-124,${-h + 18} h248 v42 h-248Z`); wood(`M-124,${-h + 82} h248 v42 h-248Z`); wood('M-140,-64 h280 v40 h-280Z'); wood('M-124,120 h248 v24 h-248Z'); wood(`M58,${-h + 138} h140 q14,0 14,14 v12 q0,14 -14,14 h-140Z`);
+};
+
+// ---------------------------------------------------------------- the class as a crowd
+function classmate(k, mood, t, t0) {
+  const s = seedOf(k), j = hash(s * 13), wob = Math.sin(t * (7 + j * 4) + s * 2), late = t0 + j * .3, d = sideOf(k);
+  const base = { time: t + s, ...S, blink: blink(t, s), handL: [-70, -18], handR: [70, -18] };
+  if (mood === 'freeze') return { ...base, blink: 0, expr: ['shock', 'worry', 'soul', 'worry'][s % 4], sweat: s % 2, look: [Math.sin(t * 2.2 + s) > 0 ? .6 : -.6, 0], tilt: Math.sin(t * 31 + s) * .012 };
+  if (mood === 'pray') return { ...base, expr: ['pain', 'crying', 'proud'][s % 3], nod: .3, tilt: Math.sin(t * 5 + s) * .05, handL: [-15, -118 + wob * 4], handR: [15, -118 + wob * 4] };
+  if (mood === 'point') { const u = pop(t, late); if (u <= 0) return { ...base, expr: 'deadpan' }; const p = [d * lerp(70, 205, u), lerp(-18, -150, u)]; return { ...base, expr: ['scheming', 'angry', 'happy', 'deadpan'][s % 4], turn: d * .7 * u, lean: d * .08 * u, ...(d > 0 ? { handR: p, shapeR: 'point' } : d < 0 ? { handL: p, shapeL: 'point' } : {}) }; }
+  if (mood === 'look') { const u = ease((t - late) / .5); return { ...base, expr: u > .5 ? (s % 2 ? 'shock' : 'worry') : 'neutral', turn: d * .75 * u, look: [d * .6 * u, 0] }; }
+  return { ...base, expr: s % 3 ? 'neutral' : 'proud', turn: (j - .5) * .5 };
+}
+const asleep = (t) => ({ ...S, time: t, expr: 'sleepy', tilt: .2 + Math.sin(t * 1.4) * .05, zzz: 1, handL: [-70, -18], handR: [70, -18] });
+const crowd = (mood, t, t0, skip = []) => { for (const k of students) if (!skip.includes(k)) { sit(k); act(k, k === 'jun' && mood !== 'point' ? asleep(t) : classmate(k, mood, t, t0)); } };
+const teach = (t, pose) => { cast.maam.place(0, 0, -4.3); act('maam', { time: t, blink: blink(t, 3), ...pose }); };
+
+// ---------------------------------------------------------------- shots. cam / look / fov are [from, to]
+const tHor = say('scary'), tForty = say('forty'), tZero = say('zero'), tBea = say('bea'), tPres = say('pres'), tCar = say('car'), tLife = say('nagflashback'), tMela = say('carmela'), tReborn = say('carlo', 4), tStole = say('ninakaw'), tWho = say('okay'), tOneM = say('mikey', 2), tAsk = say("ma'am", 5), tOut = say('out');
+const tNext = say('next'), tStorm = say('horror') - .32, tIn = say('si'), tEnd = tl.totalDuration, tGrin = tOut + 1.95;
+const MA = [0, .6, -4.3], MID = [0, .6, -2.1], SPOT = '#FFF3E0';
+const grin = (t) => teach(t, { blink: 0, expr: 'scheming', hot: .8, nod: .12, tilt: .05, handL: [-60, -120], handR: [60, -120] }); // first and last picture of the video: it loops
+const SHOTS = [
+  // B01 hook: a horror movie
+  // the evil smile and the title, then one second of horror movie: the camera dives through a lit window of the night school
+  { at: 0, mood: 1, spot: MA, tint: '#FFE4D2', shake: [tNext, .03], run(t) { grin(t); title(t); const u = pop(t, tNext - .04, .2); if (u > 0 && t < B.B01 + .1) setCard(0, nameTex[5], .05, lerp(.9, 1.13, u), -3.75, 0, -.15, .12, .6); } },
+  { at: tStorm, world: 'school', night: 1, flash: [tStorm, tIn - .06], run(t) { school.update(t - tStorm + .42); } },
+  { at: tIn, mood: .86, spot: MA, tint: SPOT, flash: [tIn], shake: [tIn, .03], run(t) {
+    shuffle(t); teach(t, { ...shuffling(t), ...poseAt([[0, { expr: 'proud', turn: -.25, nod: .3 }], [tHor - .02, { expr: 'scheming', turn: 0, nod: 0 }], [say('movie'), { expr: 'suspicious', turn: -.3, look: [-.6, 0] }], [say('index'), { expr: 'suspicious', turn: .3, look: [.6, 0] }], [say('cards') - .05, { expr: 'scheming', turn: 0, look: [0, 0], tilt: .08 }]], t) }); } },
+  // B02 name cards fly at us, then orbit her
+  { at: B.B02 - .1, mood: 1, spot: MA, tint: SPOT, run(t) {
+    teach(t, { expr: 'scheming', handL: [-150, -190], handR: [150, -190], shapeL: 'open', shapeR: 'open' });
+    nameTex.forEach((m, i) => { const u = (t - B.B02 + .1 - i * .27) / .8; if (u > 0 && u < 1) { const e = u * u, sx = i % 2 ? 1 : -1; setCard(i, m, sx * lerp(.05, .2 + (i % 3) * .05, e), lerp(1.0, 1.16 + (i % 3 - 1) * .13, e), lerp(-4.1, -2.5, e), 0, 0, sx * lerp(1.4, .12, Math.sqrt(u)), 1); } }); } },
+  { at: tForty - .08, mood: 1, spot: MA, tint: SPOT, run(t) {
+    const g = ease((t - tForty) / .5); for (let i = 0; i < 40; i++) { const a = i / 40 * 12.566 + t * 1.5, r = (.75 + (i % 2) * .2) * g; setCard(i, i % 5 ? blank : nameTex[(i / 5) % 6], Math.cos(a) * r, .95 + (i / 40 - .35) * 1.35 * g, -4.3 + Math.sin(a) * r * .75, 0, -a + 1.57, .12, .72); }
+    teach(t, { expr: t > say('question') ? 'suspicious' : 'proud', handL: [-120, lerp(-40, -250, g)], handR: [120, lerp(-40, -250, g)], shapeL: 'open', shapeR: 'open', hop: .05 * g + Math.sin(t * 3) * .02 }); } },
+  { at: tZero - .08, mood: 1, spot: MA, tint: '#FFE4D2', flash: [tZero, say('mercy')], shake: [say('mercy'), .05], run(t) { teach(t, { blink: 0, expr: 'scheming', hot: 1, nod: .2, handL: [-60, -120], handR: [60, -120], propR: 'deck', tilt: Math.sin(t * 30) * .01 }); } },
+  // B03 survival techniques
+  { at: B.B03 - .1, run(t) { crowd('freeze', t, 0); } },
+  { at: tBea - .12, run(t) {
+    crowd('freeze', t, 0, ['bea']); const d = say('nahulog'), e = say('ballpen') + .28, a = Math.max(0, t - d), sink = ease((t - e) / .75), p = seatPos(1, 0); cast.bea.place(p[0], -1.25 * sink, p[2]);
+    act('bea', { ...S, time: t, ...poseAt([[0, { expr: 'deadpan', turn: 0, look: [0, 0], handL: [-70, -20], handR: [120, -150] }], [d, { expr: 'neutral', turn: .2, look: [.3, 0], handL: [-70, -20], handR: [150, -150], shapeR: 'open' }], [d + .3, { expr: 'proud', turn: -.3, look: [-.4, -.3], handL: [-70, -20], handR: [150, -140], shapeR: 'open' }], [e, { expr: 'deadpan', turn: 0, look: [0, 0], handL: [-70, -20], handR: [70, -20] }]], t), ...(a ? {} : { propR: 'pen' }) });
+    if (a && a < .6) { pen.visible = true; pen.position.set(.67, .78 - a * a * 4.2, -2.0); pen.rotation.set(a * 9, 0, a * 7); } } },
+  { at: tPres - .12, run(t) {
+    crowd('freeze', t, 0, ['pres', 'bea']); sit('pres'); const v = say('nagbasa'), p = seatPos(...seats.pres); act('pres', { ...S, time: t, handL: [-100, -100], handR: [100, -100], ...poseAt([[0, { expr: 'neutral', nod: .4, look: [0, .6], turn: 0 }], [say('biglang'), { expr: 'suspicious', nod: .4, look: [0, .6], turn: 0 }], [v, { expr: 'suspicious', nod: 0, look: [-.8, -.2], turn: -.3 }], [say('notes'), { expr: 'shock', nod: .1, look: [.7, .1], turn: .25 }]], t), sweat: t > v ? 1 : 0 });
+    book.visible = true; book.position.set(p[0], .7 + Math.sin(t * 3) * .004, p[2] - .06); book.quaternion.copy(camera.quaternion); } },
+  // B04 Carlo becomes a chair
+  { at: B.B04 - .1, run(t) { crowd('look', t, B.B04, ['carlo', 'bea', 'pres', 'x4', 'x9']); for (const k of ['pres', 'x4', 'x9']) { sit(k); act(k, { ...classmate(k, 'freeze', t, 0), expr: t > say('carlo') ? 'shock' : 'neutral', turn: .75, look: [.7, .2] }); } } },
+  { at: say('carlo', 2) - .1, shake: [say('carlo', 2), .04], run(t) {
+    for (const k of ['x1', 'x6', 'x8', 'x3', 'x4']) { sit(k); act(k, classmate(k, 'idle', t, 0)); } const c = say('chair') + .2; cast.carlo.place(0, 0, -2.2);
+    act('carlo', { blink: blink(t, 1), overlay: chairSuit, handL: [-112, -60], handR: [150, -116], ...poseAt([[0, { expr: 'deadpan', look: [0, 0], turn: 0 }], [c, { expr: 'worry', look: [-.8, 0], turn: -.15 }], [c + .45, { expr: 'worry', look: [.8, 0], turn: .15 }]], t), sweat: t > c ? 1 : 0, time: t > c ? t : 0 }); } },
+  // B05 the card
+  { at: B.B05 - .1, mood: .9, spot: MA, tint: SPOT, run(t) {
+    const st = say('nagstop'), p = say('kumuha'); shuffle(t, 9, st); teach(t, t < st ? { expr: 'proud', ...shuffling(t) } : poseAt([[0, { expr: 'deadpan', handL: [-80, -118], propL: 'deck', handR: [80, -110], turn: 0 }], [p, { expr: 'proud', handL: [-80, -118], propL: 'deck', handR: [96, -205], propR: 'card', turn: .15 }], [p + .55, { expr: 'neutral', handL: [-80, -118], propL: 'deck', handR: [132, -216], propR: 'card', turn: .4 }]], t)); } },
+  { at: say('tinitigan') - .42, mood: 1, spot: MA, tint: SPOT, shake: [tCar, .025], run(t) { teach(t, { blink: 0, expr: t > say('tinitigan') ? 'suspicious' : 'neutral', turn: .4, lean: .1, look: [.6, .1], tilt: .06, nod: .1, talk: t > tCar - .03 ? talkShape(tl.words, t) : 0, handL: [-80, -118], propL: 'deck', handR: [150, -226], propR: 'card' }); } },
+  // B06 his life flashes
+  { at: tLife - .12, mood: 1, spot: MID, tint: '#EFE9FF', lines: 1, flash: [tLife - .1], shake: [tLife, .05], run(t) {
+    cast.carlo.place(0, 0, -2.2); act('carlo', { time: t, expr: t > say('life') ? 'soul' : 'scream', overlay: chairSuit, sweat: 1, handL: [-112, -60], handR: [150, -116], look: [Math.sin(t * 9) * .7, 0], tilt: Math.sin(t * 26) * .025 });
+    photos.forEach((m, i) => { const u = (t - say('buong', 2) + .06 - i * .42) / 1.1; if (u <= 0 || u >= 1) return; const d = i % 2 ? -1 : 1, g = pop(u, 0, .2), out = ease((u - .72) / .28); m.visible = true; m.position.set(d * (.04 + .17 * g + out * .7), lerp(1.45, 1.8, g) + u * .04, -2.4 - i * .02 - u * .15); m.quaternion.copy(camera.quaternion); m.rotateZ(d * (lerp(1.2, .1, g) + out * .5)); m.scale.setScalar(.15 + .6 * g); }); } },
+  { at: tMela - .1, run(t) { teach(t, { expr: 'proud', blink: 0, talk: talkShape(tl.words, t), turn: -.1, tilt: -.06, handL: [-80, -118], propL: 'deck', handR: [146, -206], propR: 'card' }); } },
+  { at: tReborn - .1, mood: 1, spot: MID, tint: '#FFF6DE', flash: [tReborn - .08], run(t) {
+    const r = say('born'), u = ease((t - tReborn) / .7); rays.visible = true; rays.position.set(0, 1.25, -1.5); rays.rotation.set(0, Math.PI, t * .5); rays.scale.setScalar(.4 + .6 * u); cast.carlo.place(0, .16 * u + Math.sin(t * 3) * .02, -2.2);
+    act('carlo', { time: t, ...poseAt([[0, { expr: 'proud', handL: [-60, -110], handR: [60, -110], nod: .2 }], [r - .25, { expr: 'sparkle', handL: [-190, -290], handR: [190, -290], shapeL: 'open', shapeR: 'open', nod: -.2 }]], t, .35) }); for (let i = 0; i < 8; i++) gleam(i, t, tReborn + .15 + i * .16, (hash(i) - .5) * 1.25, .7 + hash(i * 3) * 1.05, -2.4, .6, .75); } },
+  // B07 absent
+  { at: B.B07 - .1, mood: .85, spot: [0, .3, -1.7], tint: '#C2BADD', shake: [say('absent'), .045], run(t) {
+    crowd('look', t, B.B07 - .1, ['mikey', 'carlo', 'x1', 'x7']); const u = clamp01((t - say('absent') + .1) / .13); if (u > 0) { stamp.visible = true; stamp.position.set(0, 1.12, -2.0); stamp.quaternion.copy(camera.quaternion); stamp.rotateZ(.13); stamp.scale.setScalar(lerp(2.4, 1, u * u)); stamp.material.opacity = u; } } },
+  // where Carmela really is
+  { at: say('carmela', 2) - .02, world: 'beach', tint: '#FFF1DE', run(t) { beach.update(t); const c = cast.carmela, sw = Math.sin(t * 1.7) * .03; beach.ham.rotation.x = sw; c.place(400.4, .5, .34 + sw); c.mesh.rotation.z = 1.16 + sw * .4; act('carmela', { time: t, expr: 'proud', nod: -.1, turn: -.15, tilt: -.12, handL: [-60, -120], handR: [168, -330], footL: [150, 0], footR: [190, -20] }); } },
+  { at: say('ulit') - .05, mood: .55, spot: [0, .6, -1.8], tint: '#FFF1E0', run(t) { crowd('pray', t, 0, ['mikey']); sit('mikey'); act('mikey', { ...S, time: t, expr: 'smug', turn: .2, handL: [-70, -18], handR: [150, -250], lean: -.05 }); } },
+  // B08 Mikey
+  { at: B.B08 - .1, run(t) { crowd('pray', t, 0, ['mikey']); sit('mikey'); act('mikey', { ...S, time: t, blink: blink(t, 5), expr: t > say('chill') ? 'smug' : 'proud', turn: -.2, lean: .07 + Math.sin(t * 2) * .015, tilt: .1, handL: [-156, -262], handR: [158, -262] }); } },
+  { at: tStole - .1, run(t) {
+    crowd('pray', t, 0, ['mikey']); sit('mikey'); const c = say('card', 3) - .06, hl = { handL: [-80, -60] }; act('mikey', { ...S, time: t, ...poseAt([[0, { expr: 'suspicious', turn: -.45, look: [-.7, 0], ...hl, handR: [60, -70] }], [say('ninakaw') + .3, { expr: 'suspicious', turn: .45, look: [.7, 0], ...hl, handR: [60, -70] }], [c, { expr: 'smug', turn: .12, look: [0, 0], ...hl, handR: [104, -62], propR: 'mikeycard' }], [say('first'), { expr: 'happy', turn: -.1, look: [0, 0], tilt: .08, ...hl, handR: [112, -84], propR: 'mikeycard' }], [say('lang', 2), { expr: 'smug', turn: .25, look: [.2, 0], tilt: 0, ...hl, handR: [100, -56], propR: 'mikeycard' }]], t) }); gleam(0, t, c + .12, -.36, .92, -2.3, .7); } },
+  // B09 the twist
+  { at: B.B09 - .1, mood: .5, spot: MA, tint: '#FFF5E6', run(t) { const s = say('nagsmile'); teach(t, { blink: 0, ...poseAt([[0, { expr: 'neutral', turn: .1, handL: [-80, -118], propL: 'deck', handR: [90, -110] }], [say('binaba'), { expr: 'deadpan', turn: 0, handL: [-120, -24], propL: 'deck', handR: [120, -30] }], [s, { expr: 'scheming', turn: -.12, lean: -.06, tilt: .1, handL: [-18, -110], handR: [18, -110] }]], t, .4) }); gleam(0, t, s + .25, .2, 1.5, -4.0, 1.1); } },
+  { at: tWho - .12, mood: .45, spot: MA, tint: SPOT, run(t) { teach(t, { talk: talkShape(tl.words, t), ...poseAt([[0, { expr: 'proud', turn: -.2, tilt: -.06, handL: [-18, -110], handR: [18, -110] }], [say('sino', 2), { expr: 'suspicious', turn: .2, tilt: .06, handL: [-110, -30], handR: [236, -226], shapeR: 'point' }], [say('recitation'), { expr: 'scheming', turn: 0, tilt: 0, handL: [-110, -30], handR: [238, -238], shapeR: 'point' }]], t) }); } },
+  // B10 betrayal
+  { at: B.B10 - .12, lines: .8, shake: [say('nakaturo'), .05], run(t) { crowd('point', t, B.B10 - .02, ['mikey']); sit('mikey'); const a = say('nakaturo'), up = { handL: [-156, -262], handR: [158, -262] }, dn = { handL: [-80, -20], handR: [80, -20] }; pointing(t, say('classmates'), .3); act('mikey', { ...S, time: t, ...poseAt([[0, { expr: 'proud', turn: 0, ...up }], [a, { expr: 'deadpan', turn: 0, look: [0, 0], ...up }], [a + .4, { expr: 'deadpan', turn: -.4, look: [-.8, 0], ...dn }], [a + .75, { expr: 'worry', turn: .4, look: [.8, 0], ...dn }]], t) }); } },
+  { at: tOneM - .1, lines: 1, shake: [tOneM, .05], run(t) { crowd('point', t, 0, ['mikey']); pointing(t, 0, .3 - .04 * ease((t - tOneM) / 1.2)); sit('mikey'); act('mikey', { ...S, time: t, squash: -.07 * Math.sin(clamp01((t - tOneM) / .3) * Math.PI), sweat: 1, expr: t > say('mikey', 2) + .5 ? 'soul' : 'shock', handL: [-60, -140], handR: [60, -140], shapeL: 'open', shapeR: 'open' }); } },
+  // B11 button
+  { at: B.B11 - .1, run(t) { crowd('point', t, 0, ['mikey']); pointing(t, 0, .31, -2.5); const u = ease((t - say('dahandahan')) / 1.2); cast.mikey.place(0, lerp(-.42, .022, u), -2.3); act('mikey', { time: t, expr: u > .9 ? 'worry' : 'soul', sweat: 1, tilt: Math.sin(t * 22) * .02, handL: [-100, -20], handR: [100, -20] }); } },
+  { at: tAsk - .12, run(t) { crowd('point', t, 0, ['mikey', 'pres', 'x2', 'x8']); cast.mikey.place(0, .022, -2.3); act('mikey', { time: t, talk: talkShape(tl.words, t), sweat: 1, ...poseAt([[0, { expr: 'worry', turn: 0, handL: [-100, -20], handR: [246, -226], shapeR: 'point' }], [say('may'), { expr: 'happy', turn: -.1, tilt: .08, handL: [-60, -90], handR: [248, -238], shapeR: 'point' }]], t) }); } },
+  { at: tOut + .95, mood: .6, spot: MA, tint: '#FFF5E6', run(t) { teach(t, { blink: t > tOut + 1.85 && t < tOut + 1.97, expr: 'deadpan', handL: [-110, -30], handR: [110, -30] }); } },
+  // her smile comes back, the light drops, and the video starts again
+  { at: tGrin, mood: 1, spot: MA, tint: '#FFE4D2', run(t) { t < tGrin + .3 ? teach(t, { blink: 0, expr: 'suspicious', nod: .06, handL: [-60, -120], handR: [60, -120] }) : grin(t); } }
+];
+
+// ---------------------------------------------------------------- the camera: ONE continuous path for the whole story.
+// Like the reference videos: a slow creep, then a fast fly in or out, again and again. Facing the class and facing Ma'am is the same
+// room, so most scene changes are whip pans: the shot swaps in the middle of the move, hidden by motion blur.
+// [time at the middle of the move, position, look at, fov, seconds the move takes (0 = cut), creep (zoom per second, - = out), slide x/s]
+const A = (i) => SHOTS[i].at;
+const HOOK = [[0, 1.34, -2.6], [0, 1.42, -4.3], 42]; // the last frame lands on the first one
+const CAM = [
+  [0, ...HOOK, 0, .06],
+  [tNext, [0, 1.34, -2.95], [0, 1.4, -4.3], 42, .4, .05],
+  [tStorm, [200.4, 1.75, 20.6], [200.1, 4.4, 0], 58, 0, .06],
+  [tStorm + .68, [200 + 3.2, 2.2, 2.0], [200 + 3.2, 2.2, -.4], 48, .72, .5],
+  [tIn, [.9, 1.45, -.6], [-.02, 1.15, -4.3], 48, 0, .1, -.3],
+  [say("ma'am") + .42, [0, 1.34, -2.75], [0, 1.36, -4.3], 42, .55, .07],
+  [say('hawak') + .1, [-.85, 1.45, -1.2], [0, .98, -4.3], 52, .8, -.03, .12],
+  [say('index'), [.1, 1.04, -2.7], [0, 1.0, -4.3], 41, .65, .08],
+  [A(3), [0, 1.2, -2.1], [0, 1.18, -4.3], 52, .6, .05],
+  [A(4), [-1.25, 1.7, -1.5], [0, 1.05, -4.3], 54, .8, .05, .5],
+  [say('one'), [.35, 1.05, -2.25], [0, 1.12, -4.3], 50, .7, .05, -.2],
+  [A(5), [0, 1.26, -2.5], [0, 1.24, -4.3], 46, .6, .06],
+  [say('mercy'), [0, 1.36, -3.05], [0, 1.37, -4.3], 38, .55, .1],
+  [A(6), [.25, 1.6, -5.0], [0, .95, -.6], 56, .85, .05, -.3],
+  [A(7), [1.02, 1.12, -3.65], [.95, 1.05, -1.84], 44, .65, .07],
+  [say('ballpen') + .2, [1.1, 1.3, -4.25], [.93, 1.2, -1.84], 47, .7, -.04],
+  [A(8), [-.9, 1.12, -3.9], [-.95, 1.0, -1.84], 46, .7, .06],
+  [say('notes'), [-.95, 1.06, -3.35], [-.95, .98, -1.84], 41, .6, .1],
+  [A(9), [-1.25, 1.35, -3.6], [-1.9, .8, -1.7], 50, .65, .08],
+  [A(10), [0, 1.0, -4.75], [0, .85, -2.1], 50, .55, .05],
+  [say('chair'), [0, 1.16, -3.95], [0, 1.13, -2.2], 42, .6, .08],
+  [A(11), [-.3, 1.05, -1.8], [0, 1.08, -4.3], 50, .75, .05],
+  [say('one', 2), [.2, 1.14, -2.5], [.1, 1.14, -4.3], 46, .7, .06],
+  [A(12), [.06, 1.26, -2.55], [.07, 1.24, -4.3], 42, .6, .09],
+  [tCar, [.06, 1.34, -2.95], [.04, 1.35, -4.3], 38, .45, .07],
+  [A(13), [0, 1.2, -4.0], [0, 1.14, -2.2], 45, .6, .07],
+  [say('buong', 2), [0, 1.32, -5.0], [0, 1.3, -2.1], 54, .6, .07],
+  [A(14), [.05, 1.22, -2.4], [.04, 1.2, -4.3], 46, .65, .08],
+  [A(15), [0, 1.15, -4.2], [0, 1.12, -2.2], 43, .65, .05],
+  [say('born'), [0, .72, -5.0], [0, 1.12, -2.1], 56, .75, -.03],
+  [A(16), [.55, 1.5, -4.8], [0, .75, -1.6], 52, .6, .04],
+  [say('absent'), [0, 1.08, -3.9], [0, .9, -1.6], 45, .5, .06],
+  [A(17), [400.5, 1.7, 8.2], [400.0, 1.75, 0], 50, 0, .1, -.1],
+  [A(17) + .62, [400.0, 1.35, 4.5], [399.98, 1.2, .2], 46, .6, .07],
+  [A(18), [.2, 1.55, -5.05], [0, .95, -.8], 57, 0, .04, -.22],
+  [A(19), [.12, 1.12, -3.7], [0, 1.02, -1.84], 45, .75, .07],
+  [A(20), [-.25, 1.14, -4.4], [0, 1.0, -1.84], 49, .6, .05],
+  [say('card', 3), [-.16, 1.02, -3.75], [-.12, .93, -1.84], 41, .6, .08],
+  [say('day'), [0, 1.15, -4.5], [-.05, 1.0, -1.84], 48, .75, .07],
+  [A(21), [-.35, 1.0, -1.75], [0, 1.05, -4.3], 51, .75, .05],
+  [say('nagsmile'), [0, 1.35, -2.85], [0, 1.35, -4.3], 41, .7, .06],
+  [A(22), [.2, 1.15, -1.75], [.12, 1.12, -4.3], 50, .75, .05],
+  [say('recitation'), [.05, 1.3, -2.6], [.07, 1.28, -4.3], 43, .65, .07],
+  [A(23), [0, 1.5, -5.05], [0, 1.0, -1.4], 56, .8, .05],
+  [A(24) + .05, [0, 1.15, -4.2], [0, 1.08, -1.84], 45, .6, .09],
+  [A(25) + .15, [.15, 1.14, -5.0], [0, 1.16, -2.2], 38, .6, -.02],
+  [A(26), [-.2, 1.2, -4.85], [-.12, 1.12, -2.2], 48, .6, .04],
+  [tOut + .1, [0, 1.3, -4.15], [-.02, 1.28, -2.2], 43, .55, .08],
+  [A(27), [0, 1.24, -2.1], [0, 1.2, -4.3], 46, .65, .1],
+  [tGrin + .1, ...HOOK, .6, .012]
+].map(([t, p, l, fov, dur, creep = .05, slide = 0]) => ({ t, p, l, fov: fov >= 44 ? Math.min(62, fov * 1.13) : fov * 1.05, dur, creep, slide, a: t - dur / 2, b: t + dur / 2 }));
+CAM.forEach((k, i) => { if (i && k.a < CAM[i - 1].b - .001) { const m = Math.max(CAM[i - 1].t + .08, Math.min(k.t - .08, (k.a + CAM[i - 1].b) / 2)); CAM[i - 1].b = k.a = m; } }); // close neighbours: shorten both moves
+const WHIPS = [[A(17), 1], [A(18), -1]]; const whip = (t) => WHIPS.reduce((y, [c, d]) => { const q = t - c; return q > -.22 && q < 0 ? y + d * 1.7 * ((q + .22) / .22) ** 2.4 : q >= 0 && q < .26 ? y - d * 1.7 * (1 - q / .26) ** 2.4 : y; }, 0);
+window.CAM_MOVES = CAM.slice(1).map((k, i) => ({ t: k.t, dur: +(k.b - k.a).toFixed(2), flip: Math.sign(k.l[2] - k.p[2]) !== Math.sign(CAM[i].l[2] - CAM[i].p[2]) }));
+const holdCam = (k, t) => { // where the camera sits at time t if it only creeps
+  const d = t - k.b, p = [k.p[0] + k.slide * d, k.p[1] + Math.sin(t * 1.3) * .012, k.p[2]], dx = k.l[0] - p[0], dy = k.l[1] - p[1], dz = k.l[2] - p[2];
+  return { p, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), lf: Math.log(k.fov) - k.creep * d };
+};
+const flyEase = (u) => { const q = u < .5 ? 8 * u ** 4 : 1 - 8 * (1 - u) ** 4; return q * .55 + ease(u) * .45; }; // slow start, very fast middle, soft landing
+function camAt(t) { const c = camPath(t), y = whip(t); if (y) { c.yaw += y; c.fly = 1; } return c; }
+function camPath(t) {
+  let i = 0; while (i < CAM.length - 1 && t >= CAM[i + 1].a) i++;
+  const k = CAM[i], h = holdCam(k, t); if (t >= k.b || !i) return h;
+  const g = holdCam(CAM[i - 1], t), u = flyEase(clamp01((t - k.a) / (k.b - k.a))); let dy = h.yaw - g.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) > 2.2) dy = Math.abs(dy) * (i % 2 ? 1 : -1) + (Math.sign(dy) !== (i % 2 ? 1 : -1) ? (i % 2 ? 1 : -1) * 2 * (Math.PI - Math.abs(dy)) : 0);
+  return { p: g.p.map((v, n) => lerp(v, h.p[n], u)), yaw: g.yaw + dy * u, pitch: lerp(g.pitch, h.pitch, u), lf: lerp(g.lf, h.lf, u), fly: 1 };
+}
+
+const post = createPost(renderer, scene, camera, W, H); for (const k in cast) cast[k].mesh.userData.flat = true; post.patch();
+const out2d = document.createElement('canvas'); out2d.width = W; out2d.height = H; const o2 = out2d.getContext('2d');
+camera.rotation.order = 'YXZ';
+function aim(t, s, ts = t) { // ts: shake uses the frame's own time, so motion blur never doubles the picture
+  const c = camAt(t); let sx = 0, sy = 0; if (s.shake) { const a = ts - s.shake[0]; if (a > 0 && a < .5) { const d = s.shake[1] * (1 - a / .5) ** 2; sx = Math.sin(a * 92) * d; sy = Math.cos(a * 77) * d; } }
+  camera.position.set(c.p[0] + sx, c.p[1] + sy, c.p[0] > 100 ? c.p[2] : Math.max(-5.1, c.p[2])); camera.rotation.set(c.pitch, c.yaw, 0); camera.fov = Math.exp(c.lf); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  for (const k in cast) if (cast[k].group.visible) cast[k].faceCamera(camera);
+  const h = 2 * Math.tan(camera.fov * Math.PI / 360) * .2; for (const m of [speed, vig, white]) { m.position.z = -.2; m.scale.set(h * W / H * 1.02, h * 1.02, 1); } for (const m of titles) { const { y, k } = m.userData; m.scale.set(h * W / H * k, h * k, 1); m.position.set(0, h * y * (1 - k), -.2); }
+}
+function update(f) {
+  const t = (START + f) / FPS; let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].at) i++;
+  const s = SHOTS[i];
+  redraw = f === 0 || (START + f) % 2 === 0 || Math.floor(s.at * FPS) >= START + f - 1; for (const k in cast) { if (redraw) cast[k].drawn = false; cast[k].group.visible = false; }
+  for (const m of [...cards, ...stars, ...photos, ...arms, ...titles, rays, stamp, pen, book]) m.visible = false;
+  room.root.visible = !s.world; school.root.visible = s.world === 'school'; beach.root.visible = s.world === 'beach';
+  if (!s.world) { room.update(t); room.setMood(s.mood || 0, s.spot || [0, .6, 0]); } light = s.tint || '#FFF8EE'; const dk = s.mood || 0;
+  scene.fog.color.set(s.world === 'school' ? 0x3A4474 : s.world ? 0xF0B27C : dk > .5 ? 0x2A1C3A : 0xB98A62); scene.fog.density = s.world === 'school' ? .02 : s.world ? .012 : .02;
+  // characters are lit by the same light as the room: window sun from the left in class shots, spotlight or parol glow in the dark
+  const facing = camAt(t).yaw, toClass = Math.cos(facing) < 0; LIGHT.uSide.value.set(s.world ? 1 : toClass ? -1 : 1, .7); LIGHT.uRim.value.set(dk > .7 ? '#FFE2A8' : '#FFC983'); LIGHT.uRimK.value = .55; LIGHT.uShade.value.set(dk > .5 ? '#A9A2D6' : '#C9BDDC'); LIGHT.uShadeK.value = .6;
+  aim(t, s); s.run(t); aim(t, s);
+  let fl = 0; for (const a of s.flash || []) { const d = t - a; if (d >= 0 && d < .32) fl = Math.max(fl, .75 * (1 - d / .32) ** 2); }
+  vig.material.opacity = .62 + .38 * (s.mood || 0); white.visible = fl > .01; white.material.opacity = fl; white.material.color.set(0xE4E9FF);
+  const la = t - s.at; speed.material.opacity = (s.lines || 0) * (la < .9 ? 1 : Math.max(0, 1 - (la - .9) / .3)) * .85; speed.visible = speed.material.opacity > .01; speed.material.map = lines[Math.floor(t * 12) % 3];
+  // motion blur: average several camera positions inside this one frame (only while the camera is fast)
+  const c0 = camAt(t), c1 = camAt(t + .5 / FPS), v = Math.abs(c1.yaw - c0.yaw) * 1.6 + Math.hypot(...c1.p.map((q, n) => q - c0.p[n])) * .5 + Math.abs(c1.lf - c0.lf), n = c0.fly ? Math.max(1, Math.min(24, Math.ceil(v * 120))) : 1;
+  renderer.shadowMap.autoUpdate = true;
+  for (let j = 0; j < n; j++) { if (n > 1) aim(t + (j / n - .25) * .5 / FPS, s, t); if (!j || n < 9 || j % 3 === 0) post.ao(); renderer.render(scene, camera); renderer.shadowMap.autoUpdate = false; o2.globalAlpha = 1 / (j + 1); o2.drawImage(canvas, 0, 0); }
+  o2.globalAlpha = 1; post.grade(o2, canvas, s.night || (s.mood || 0) * .8);
+}
+window.TOTAL_FRAMES = FRAMES; window.SHOT_TIMES = SHOTS.map((s) => s.at); window.SHOT_CAMS = CAM.map((k) => k.b);
+window.renderFrame = (f) => { update(f); return out2d.toDataURL('image/jpeg', .94).split(',')[1]; };
+window.renderFramePNG = (f) => { update(f); return out2d.toDataURL('image/png').split(',')[1]; };
+window.__ready = true;
+</script>
+</body>
+</html>

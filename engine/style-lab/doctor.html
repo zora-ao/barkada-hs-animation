@@ -1,0 +1,4 @@
+<!DOCTYPE html><canvas id="c"></canvas><script>
+const g = document.getElementById('c').getContext('webgl2'), e = g && g.getExtension('WEBGL_debug_renderer_info');
+window.GL = g ? String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'ready') : ''; window.__err = g ? '' : 'no WebGL2'; window.__ready = !!g;
+</script>

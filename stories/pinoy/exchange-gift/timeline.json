@@ -1,0 +1,1276 @@
+{
+  "voice": "elevenlabs:XfrpynvzEP8gcG1UgOVl",
+  "totalDuration": 68.505,
+  "fps": 30,
+  "totalFrames": 2055,
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0.2,
+      "end": 3.741,
+      "dur": 3.541
+    },
+    {
+      "id": "B02",
+      "start": 3.941,
+      "end": 5.75,
+      "dur": 1.809
+    },
+    {
+      "id": "B03",
+      "start": 5.9,
+      "end": 8.657,
+      "dur": 2.757
+    },
+    {
+      "id": "B04",
+      "start": 9.107,
+      "end": 15.245,
+      "dur": 6.138
+    },
+    {
+      "id": "B05",
+      "start": 15.495,
+      "end": 17.242,
+      "dur": 1.747
+    },
+    {
+      "id": "B06",
+      "start": 20.542,
+      "end": 23.597,
+      "dur": 3.054
+    },
+    {
+      "id": "B07",
+      "start": 25.497,
+      "end": 30.045,
+      "dur": 4.548
+    },
+    {
+      "id": "B08",
+      "start": 30.295,
+      "end": 33.767,
+      "dur": 3.472
+    },
+    {
+      "id": "B09",
+      "start": 34.417,
+      "end": 35.078,
+      "dur": 0.661
+    },
+    {
+      "id": "B10",
+      "start": 35.828,
+      "end": 39.347,
+      "dur": 3.52
+    },
+    {
+      "id": "B11",
+      "start": 39.597,
+      "end": 40.643,
+      "dur": 1.046
+    },
+    {
+      "id": "B12",
+      "start": 41.443,
+      "end": 43.451,
+      "dur": 2.008
+    },
+    {
+      "id": "B13",
+      "start": 43.801,
+      "end": 47.629,
+      "dur": 3.828
+    },
+    {
+      "id": "B14",
+      "start": 47.979,
+      "end": 49.855,
+      "dur": 1.876
+    },
+    {
+      "id": "B15",
+      "start": 50.355,
+      "end": 53.938,
+      "dur": 3.583
+    },
+    {
+      "id": "B16",
+      "start": 54.288,
+      "end": 57.64,
+      "dur": 3.352
+    },
+    {
+      "id": "B17",
+      "start": 57.84,
+      "end": 59.925,
+      "dur": 2.086
+    },
+    {
+      "id": "B18",
+      "start": 61.025,
+      "end": 62.983,
+      "dur": 1.958
+    },
+    {
+      "id": "B19",
+      "start": 63.383,
+      "end": 67.105,
+      "dur": 3.723
+    }
+  ],
+  "words": [
+    {
+      "word": "Class,",
+      "start": 0.549,
+      "end": 0.668,
+      "beat": "B01"
+    },
+    {
+      "word": "exchange",
+      "start": 0.784,
+      "end": 1.324,
+      "beat": "B01"
+    },
+    {
+      "word": "gift!",
+      "start": 1.393,
+      "end": 1.811,
+      "beat": "B01"
+    },
+    {
+      "word": "Worth",
+      "start": 1.832,
+      "end": 2.141,
+      "beat": "B01"
+    },
+    {
+      "word": "one",
+      "start": 2.211,
+      "end": 2.42,
+      "beat": "B01"
+    },
+    {
+      "word": "hundred",
+      "start": 2.463,
+      "end": 2.767,
+      "beat": "B01"
+    },
+    {
+      "word": "pesos!",
+      "start": 2.907,
+      "end": 3.741,
+      "beat": "B01"
+    },
+    {
+      "word": "Lahat,",
+      "start": 4.124,
+      "end": 4.289,
+      "beat": "B02"
+    },
+    {
+      "word": "may",
+      "start": 4.341,
+      "end": 4.498,
+      "beat": "B02"
+    },
+    {
+      "word": "isang",
+      "start": 4.544,
+      "end": 4.707,
+      "beat": "B02"
+    },
+    {
+      "word": "dasal",
+      "start": 4.759,
+      "end": 4.985,
+      "beat": "B02"
+    },
+    {
+      "word": "lang.",
+      "start": 5.054,
+      "end": 5.75,
+      "beat": "B02"
+    },
+    {
+      "word": "Please,",
+      "start": 6.535,
+      "end": 7.396,
+      "beat": "B03"
+    },
+    {
+      "word": "huwag",
+      "start": 7.42,
+      "end": 7.675,
+      "beat": "B03"
+    },
+    {
+      "word": "mug.",
+      "start": 7.849,
+      "end": 8.657,
+      "beat": "B03"
+    },
+    {
+      "word": "Christmas",
+      "start": 9.449,
+      "end": 9.524,
+      "beat": "B04"
+    },
+    {
+      "word": "party",
+      "start": 9.605,
+      "end": 10.011,
+      "beat": "B04"
+    },
+    {
+      "word": "na!",
+      "start": 10.15,
+      "end": 10.498,
+      "beat": "B04"
+    },
+    {
+      "word": "Si",
+      "start": 10.661,
+      "end": 10.943,
+      "beat": "B04"
+    },
+    {
+      "word": "Bea,",
+      "start": 11.013,
+      "end": 11.36,
+      "beat": "B04"
+    },
+    {
+      "word": "nagdala",
+      "start": 11.395,
+      "end": 11.639,
+      "beat": "B04"
+    },
+    {
+      "word": "ng",
+      "start": 11.685,
+      "end": 11.778,
+      "beat": "B04"
+    },
+    {
+      "word": "spaghetti.",
+      "start": 11.84,
+      "end": 12.473,
+      "beat": "B04"
+    },
+    {
+      "word": "Si",
+      "start": 12.545,
+      "end": 12.654,
+      "beat": "B04"
+    },
+    {
+      "word": "Pres,",
+      "start": 12.723,
+      "end": 13.071,
+      "beat": "B04"
+    },
+    {
+      "word": "nagdala",
+      "start": 13.106,
+      "end": 13.349,
+      "beat": "B04"
+    },
+    {
+      "word": "ng",
+      "start": 13.395,
+      "end": 13.488,
+      "beat": "B04"
+    },
+    {
+      "word": "program.",
+      "start": 13.549,
+      "end": 14.045,
+      "beat": "B04"
+    },
+    {
+      "word": "Four",
+      "start": 14.285,
+      "end": 14.345,
+      "beat": "B04"
+    },
+    {
+      "word": "pages.",
+      "start": 14.469,
+      "end": 15.245,
+      "beat": "B04"
+    },
+    {
+      "word": "Si",
+      "start": 15.496,
+      "end": 15.634,
+      "beat": "B05"
+    },
+    {
+      "word": "Mikey?",
+      "start": 15.68,
+      "end": 16.052,
+      "beat": "B05"
+    },
+    {
+      "word": "Nagdala",
+      "start": 16.312,
+      "end": 16.477,
+      "beat": "B05"
+    },
+    {
+      "word": "ng",
+      "start": 16.547,
+      "end": 16.686,
+      "beat": "B05"
+    },
+    {
+      "word": "plastic.",
+      "start": 16.747,
+      "end": 17.242,
+      "beat": "B05"
+    },
+    {
+      "word": "Lahat",
+      "start": 20.673,
+      "end": 20.751,
+      "beat": "B06"
+    },
+    {
+      "word": "sila,",
+      "start": 20.803,
+      "end": 21.169,
+      "beat": "B06"
+    },
+    {
+      "word": "nagpa-party.",
+      "start": 21.203,
+      "end": 22.033,
+      "beat": "B06"
+    },
+    {
+      "word": "Ako?",
+      "start": 22.033,
+      "end": 22.292,
+      "beat": "B06"
+    },
+    {
+      "word": "Nagsha-Sharon.",
+      "start": 22.58,
+      "end": 23.597,
+      "beat": "B06"
+    },
+    {
+      "word": "Finally,",
+      "start": 25.899,
+      "end": 26.053,
+      "beat": "B07"
+    },
+    {
+      "word": "exchange",
+      "start": 26.123,
+      "end": 26.679,
+      "beat": "B07"
+    },
+    {
+      "word": "gift.",
+      "start": 26.749,
+      "end": 27.166,
+      "beat": "B07"
+    },
+    {
+      "word": "Si",
+      "start": 27.23,
+      "end": 27.313,
+      "beat": "B07"
+    },
+    {
+      "word": "Carlo,",
+      "start": 27.382,
+      "end": 27.85,
+      "beat": "B07"
+    },
+    {
+      "word": "nakuha",
+      "start": 27.85,
+      "end": 28.133,
+      "beat": "B07"
+    },
+    {
+      "word": "ang",
+      "start": 28.186,
+      "end": 28.342,
+      "beat": "B07"
+    },
+    {
+      "word": "pinakamalaking",
+      "start": 28.464,
+      "end": 29.412,
+      "beat": "B07"
+    },
+    {
+      "word": "box!",
+      "start": 29.525,
+      "end": 30.045,
+      "beat": "B07"
+    },
+    {
+      "word": "May",
+      "start": 30.416,
+      "end": 30.476,
+      "beat": "B08"
+    },
+    {
+      "word": "box",
+      "start": 30.486,
+      "end": 30.642,
+      "beat": "B08"
+    },
+    {
+      "word": "sa",
+      "start": 30.666,
+      "end": 30.726,
+      "beat": "B08"
+    },
+    {
+      "word": "loob.",
+      "start": 30.758,
+      "end": 31.268,
+      "beat": "B08"
+    },
+    {
+      "word": "May",
+      "start": 31.287,
+      "end": 31.4,
+      "beat": "B08"
+    },
+    {
+      "word": "box",
+      "start": 31.452,
+      "end": 31.608,
+      "beat": "B08"
+    },
+    {
+      "word": "ulit.",
+      "start": 31.654,
+      "end": 32.095,
+      "beat": "B08"
+    },
+    {
+      "word": "May",
+      "start": 32.613,
+      "end": 32.673,
+      "beat": "B08"
+    },
+    {
+      "word": "box",
+      "start": 32.71,
+      "end": 32.971,
+      "beat": "B08"
+    },
+    {
+      "word": "pa",
+      "start": 33.017,
+      "end": 33.11,
+      "beat": "B08"
+    },
+    {
+      "word": "rin.",
+      "start": 33.215,
+      "end": 33.767,
+      "beat": "B08"
+    },
+    {
+      "word": "Mug.",
+      "start": 34.791,
+      "end": 34.973,
+      "beat": "B09"
+    },
+    {
+      "word": "Ang",
+      "start": 35.828,
+      "end": 35.897,
+      "beat": "B10"
+    },
+    {
+      "word": "gift",
+      "start": 35.939,
+      "end": 36.106,
+      "beat": "B10"
+    },
+    {
+      "word": "ni",
+      "start": 36.152,
+      "end": 36.245,
+      "beat": "B10"
+    },
+    {
+      "word": "Jun",
+      "start": 36.297,
+      "end": 36.454,
+      "beat": "B10"
+    },
+    {
+      "word": "kay",
+      "start": 36.489,
+      "end": 36.593,
+      "beat": "B10"
+    },
+    {
+      "word": "Bea?",
+      "start": 36.662,
+      "end": 37.01,
+      "beat": "B10"
+    },
+    {
+      "word": "Hindi",
+      "start": 37.122,
+      "end": 37.255,
+      "beat": "B10"
+    },
+    {
+      "word": "na",
+      "start": 37.279,
+      "end": 37.339,
+      "beat": "B10"
+    },
+    {
+      "word": "nag-wrap.",
+      "start": 37.377,
+      "end": 38.234,
+      "beat": "B10"
+    },
+    {
+      "word": "Naka-parcel",
+      "start": 38.298,
+      "end": 38.86,
+      "beat": "B10"
+    },
+    {
+      "word": "pa!",
+      "start": 38.953,
+      "end": 39.347,
+      "beat": "B10"
+    },
+    {
+      "word": "Bakit",
+      "start": 39.693,
+      "end": 39.789,
+      "beat": "B11"
+    },
+    {
+      "word": "COD?",
+      "start": 39.858,
+      "end": 40.643,
+      "beat": "B11"
+    },
+    {
+      "word": "Binuksan",
+      "start": 41.443,
+      "end": 41.86,
+      "beat": "B12"
+    },
+    {
+      "word": "ni",
+      "start": 41.884,
+      "end": 41.944,
+      "beat": "B12"
+    },
+    {
+      "word": "Bea.",
+      "start": 42.017,
+      "end": 42.556,
+      "beat": "B12"
+    },
+    {
+      "word": "Mug.",
+      "start": 43.329,
+      "end": 43.451,
+      "beat": "B12"
+    },
+    {
+      "word": "Forty",
+      "start": 44.122,
+      "end": 44.218,
+      "beat": "B13"
+    },
+    {
+      "word": "students.",
+      "start": 44.311,
+      "end": 45.123,
+      "beat": "B13"
+    },
+    {
+      "word": "Forty",
+      "start": 45.273,
+      "end": 45.733,
+      "beat": "B13"
+    },
+    {
+      "word": "mugs.",
+      "start": 45.802,
+      "end": 46.428,
+      "beat": "B13"
+    },
+    {
+      "word": "Iisa",
+      "start": 46.567,
+      "end": 46.867,
+      "beat": "B13"
+    },
+    {
+      "word": "ang",
+      "start": 46.92,
+      "end": 47.076,
+      "beat": "B13"
+    },
+    {
+      "word": "design.",
+      "start": 47.146,
+      "end": 47.633,
+      "beat": "B13"
+    },
+    {
+      "word": "Wait.",
+      "start": 48.134,
+      "end": 48.246,
+      "beat": "B14"
+    },
+    {
+      "word": "Sender...",
+      "start": 48.246,
+      "end": 49.191,
+      "beat": "B14"
+    },
+    {
+      "word": "Mikey?",
+      "start": 49.312,
+      "end": 49.855,
+      "beat": "B14"
+    },
+    {
+      "word": "Mug!",
+      "start": 50.72,
+      "end": 50.78,
+      "beat": "B15"
+    },
+    {
+      "word": "Ninety-nine",
+      "start": 50.912,
+      "end": 51.491,
+      "beat": "B15"
+    },
+    {
+      "word": "pesos!",
+      "start": 51.619,
+      "end": 52.326,
+      "beat": "B15"
+    },
+    {
+      "word": "May",
+      "start": 52.43,
+      "end": 52.598,
+      "beat": "B15"
+    },
+    {
+      "word": "free",
+      "start": 52.667,
+      "end": 52.946,
+      "beat": "B15"
+    },
+    {
+      "word": "ribbon!",
+      "start": 53.045,
+      "end": 53.938,
+      "beat": "B15"
+    },
+    {
+      "word": "Walang",
+      "start": 54.288,
+      "end": 54.502,
+      "beat": "B16"
+    },
+    {
+      "word": "may",
+      "start": 54.537,
+      "end": 54.641,
+      "beat": "B16"
+    },
+    {
+      "word": "gusto",
+      "start": 54.7,
+      "end": 54.989,
+      "beat": "B16"
+    },
+    {
+      "word": "ng",
+      "start": 55.035,
+      "end": 55.128,
+      "beat": "B16"
+    },
+    {
+      "word": "mug.",
+      "start": 55.233,
+      "end": 55.631,
+      "beat": "B16"
+    },
+    {
+      "word": "Kaya",
+      "start": 55.686,
+      "end": 56.042,
+      "beat": "B16"
+    },
+    {
+      "word": "ibinigay",
+      "start": 56.112,
+      "end": 56.599,
+      "beat": "B16"
+    },
+    {
+      "word": "nila",
+      "start": 56.634,
+      "end": 56.807,
+      "beat": "B16"
+    },
+    {
+      "word": "lahat",
+      "start": 56.831,
+      "end": 57.016,
+      "beat": "B16"
+    },
+    {
+      "word": "kay",
+      "start": 57.068,
+      "end": 57.222,
+      "beat": "B16"
+    },
+    {
+      "word": "Ma'am.",
+      "start": 57.292,
+      "end": 57.64,
+      "beat": "B16"
+    },
+    {
+      "word": "Aww.",
+      "start": 58.09,
+      "end": 58.675,
+      "beat": "B17"
+    },
+    {
+      "word": "Thank",
+      "start": 58.676,
+      "end": 58.812,
+      "beat": "B17"
+    },
+    {
+      "word": "you,",
+      "start": 58.847,
+      "end": 59.021,
+      "beat": "B17"
+    },
+    {
+      "word": "class!",
+      "start": 59.125,
+      "end": 59.925,
+      "beat": "B17"
+    },
+    {
+      "word": "Ma'am,",
+      "start": 61.33,
+      "end": 61.443,
+      "beat": "B18"
+    },
+    {
+      "word": "ubos",
+      "start": 61.59,
+      "end": 61.82,
+      "beat": "B18"
+    },
+    {
+      "word": "na",
+      "start": 61.866,
+      "end": 61.959,
+      "beat": "B18"
+    },
+    {
+      "word": "po",
+      "start": 62.006,
+      "end": 62.099,
+      "beat": "B18"
+    },
+    {
+      "word": "ang",
+      "start": 62.151,
+      "end": 62.307,
+      "beat": "B18"
+    },
+    {
+      "word": "stocks.",
+      "start": 62.406,
+      "end": 62.983,
+      "beat": "B18"
+    },
+    {
+      "word": "Don't",
+      "start": 63.415,
+      "end": 63.5,
+      "beat": "B19"
+    },
+    {
+      "word": "worry.",
+      "start": 63.604,
+      "end": 64.195,
+      "beat": "B19"
+    },
+    {
+      "word": "May",
+      "start": 64.3,
+      "end": 64.55,
+      "beat": "B19"
+    },
+    {
+      "word": "bago",
+      "start": 64.585,
+      "end": 64.828,
+      "beat": "B19"
+    },
+    {
+      "word": "na",
+      "start": 64.852,
+      "end": 64.912,
+      "beat": "B19"
+    },
+    {
+      "word": "tayo.",
+      "start": 64.968,
+      "end": 65.57,
+      "beat": "B19"
+    },
+    {
+      "word": "Same",
+      "start": 65.855,
+      "end": 65.915,
+      "beat": "B19"
+    },
+    {
+      "word": "time",
+      "start": 65.952,
+      "end": 66.23,
+      "beat": "B19"
+    },
+    {
+      "word": "next",
+      "start": 66.3,
+      "end": 66.578,
+      "beat": "B19"
+    },
+    {
+      "word": "year?",
+      "start": 66.648,
+      "end": 67.105,
+      "beat": "B19"
+    }
+  ],
+  "captions": [
+    {
+      "t0": 0.549,
+      "t1": 0.784,
+      "text": "Class"
+    },
+    {
+      "t0": 0.784,
+      "t1": 1.832,
+      "text": "exchange gift!"
+    },
+    {
+      "t0": 1.832,
+      "t1": 2.463,
+      "text": "Worth one"
+    },
+    {
+      "t0": 2.463,
+      "t1": 3.741,
+      "text": "hundred pesos!"
+    },
+    {
+      "t0": 4.124,
+      "t1": 4.341,
+      "text": "Lahat"
+    },
+    {
+      "t0": 4.341,
+      "t1": 4.759,
+      "text": "may isang"
+    },
+    {
+      "t0": 4.759,
+      "t1": 5.75,
+      "text": "dasal lang."
+    },
+    {
+      "t0": 6.535,
+      "t1": 7.42,
+      "text": "Please"
+    },
+    {
+      "t0": 7.42,
+      "t1": 8.657,
+      "text": "huwag mug."
+    },
+    {
+      "t0": 9.449,
+      "t1": 9.605,
+      "text": "Christmas"
+    },
+    {
+      "t0": 9.605,
+      "t1": 10.661,
+      "text": "party na!"
+    },
+    {
+      "t0": 10.661,
+      "t1": 11.395,
+      "text": "Si Bea"
+    },
+    {
+      "t0": 11.395,
+      "t1": 11.84,
+      "text": "nagdala ng"
+    },
+    {
+      "t0": 11.84,
+      "t1": 12.545,
+      "text": "spaghetti."
+    },
+    {
+      "t0": 12.545,
+      "t1": 13.106,
+      "text": "Si Pres"
+    },
+    {
+      "t0": 13.106,
+      "t1": 13.549,
+      "text": "nagdala ng"
+    },
+    {
+      "t0": 13.549,
+      "t1": 14.045,
+      "text": "program."
+    },
+    {
+      "t0": 14.285,
+      "t1": 15.245,
+      "text": "Four pages."
+    },
+    {
+      "t0": 15.496,
+      "t1": 16.052,
+      "text": "Si Mikey?"
+    },
+    {
+      "t0": 16.312,
+      "t1": 16.747,
+      "text": "Nagdala ng"
+    },
+    {
+      "t0": 16.747,
+      "t1": 17.242,
+      "text": "plastic."
+    },
+    {
+      "t0": 20.673,
+      "t1": 21.203,
+      "text": "Lahat sila"
+    },
+    {
+      "t0": 21.203,
+      "t1": 22.033,
+      "text": "nagpa-party."
+    },
+    {
+      "t0": 22.033,
+      "t1": 22.292,
+      "text": "Ako?"
+    },
+    {
+      "t0": 22.58,
+      "t1": 23.597,
+      "text": "Nagsha-Sharon."
+    },
+    {
+      "t0": 25.899,
+      "t1": 26.123,
+      "text": "Finally"
+    },
+    {
+      "t0": 26.123,
+      "t1": 27.23,
+      "text": "exchange gift."
+    },
+    {
+      "t0": 27.23,
+      "t1": 27.85,
+      "text": "Si Carlo"
+    },
+    {
+      "t0": 27.85,
+      "t1": 28.464,
+      "text": "nakuha ang"
+    },
+    {
+      "t0": 28.464,
+      "t1": 29.525,
+      "text": "pinakamalaking"
+    },
+    {
+      "t0": 29.525,
+      "t1": 30.045,
+      "text": "box!"
+    },
+    {
+      "t0": 30.416,
+      "t1": 30.666,
+      "text": "May box"
+    },
+    {
+      "t0": 30.666,
+      "t1": 31.287,
+      "text": "sa loob."
+    },
+    {
+      "t0": 31.287,
+      "t1": 31.654,
+      "text": "May box"
+    },
+    {
+      "t0": 31.654,
+      "t1": 32.095,
+      "text": "ulit."
+    },
+    {
+      "t0": 32.613,
+      "t1": 33.017,
+      "text": "May box"
+    },
+    {
+      "t0": 33.017,
+      "t1": 33.767,
+      "text": "pa rin."
+    },
+    {
+      "t0": 34.791,
+      "t1": 34.973,
+      "text": "Mug."
+    },
+    {
+      "t0": 35.828,
+      "t1": 36.152,
+      "text": "Ang gift"
+    },
+    {
+      "t0": 36.152,
+      "t1": 36.489,
+      "text": "ni Jun"
+    },
+    {
+      "t0": 36.489,
+      "t1": 37.122,
+      "text": "kay Bea?"
+    },
+    {
+      "t0": 37.122,
+      "t1": 37.377,
+      "text": "Hindi na"
+    },
+    {
+      "t0": 37.377,
+      "t1": 38.298,
+      "text": "nag-wrap."
+    },
+    {
+      "t0": 38.298,
+      "t1": 38.953,
+      "text": "Naka-parcel"
+    },
+    {
+      "t0": 38.953,
+      "t1": 39.347,
+      "text": "pa!"
+    },
+    {
+      "t0": 39.693,
+      "t1": 40.643,
+      "text": "Bakit COD?"
+    },
+    {
+      "t0": 41.443,
+      "t1": 42.017,
+      "text": "Binuksan ni"
+    },
+    {
+      "t0": 42.017,
+      "t1": 42.556,
+      "text": "Bea."
+    },
+    {
+      "t0": 43.329,
+      "t1": 43.451,
+      "text": "Mug."
+    },
+    {
+      "t0": 44.122,
+      "t1": 44.311,
+      "text": "Forty"
+    },
+    {
+      "t0": 44.311,
+      "t1": 45.273,
+      "text": "students."
+    },
+    {
+      "t0": 45.273,
+      "t1": 46.567,
+      "text": "Forty mugs."
+    },
+    {
+      "t0": 46.567,
+      "t1": 47.146,
+      "text": "Iisa ang"
+    },
+    {
+      "t0": 47.146,
+      "t1": 47.633,
+      "text": "design."
+    },
+    {
+      "t0": 48.134,
+      "t1": 48.246,
+      "text": "Wait."
+    },
+    {
+      "t0": 48.246,
+      "t1": 49.312,
+      "text": "Sender..."
+    },
+    {
+      "t0": 49.312,
+      "t1": 49.855,
+      "text": "Mikey?"
+    },
+    {
+      "t0": 50.72,
+      "t1": 50.912,
+      "text": "Mug!"
+    },
+    {
+      "t0": 50.912,
+      "t1": 51.619,
+      "text": "Ninety-nine"
+    },
+    {
+      "t0": 51.619,
+      "t1": 52.43,
+      "text": "pesos!"
+    },
+    {
+      "t0": 52.43,
+      "t1": 53.045,
+      "text": "May free"
+    },
+    {
+      "t0": 53.045,
+      "t1": 53.938,
+      "text": "ribbon!"
+    },
+    {
+      "t0": 54.288,
+      "t1": 54.7,
+      "text": "Walang may"
+    },
+    {
+      "t0": 54.7,
+      "t1": 55.233,
+      "text": "gusto ng"
+    },
+    {
+      "t0": 55.233,
+      "t1": 55.686,
+      "text": "mug."
+    },
+    {
+      "t0": 55.686,
+      "t1": 56.634,
+      "text": "Kaya ibinigay"
+    },
+    {
+      "t0": 56.634,
+      "t1": 57.068,
+      "text": "nila lahat"
+    },
+    {
+      "t0": 57.068,
+      "t1": 57.64,
+      "text": "kay Ma'am."
+    },
+    {
+      "t0": 58.09,
+      "t1": 58.676,
+      "text": "Aww."
+    },
+    {
+      "t0": 58.676,
+      "t1": 59.125,
+      "text": "Thank you"
+    },
+    {
+      "t0": 59.125,
+      "t1": 59.925,
+      "text": "class!"
+    },
+    {
+      "t0": 61.33,
+      "t1": 61.59,
+      "text": "Ma'am"
+    },
+    {
+      "t0": 61.59,
+      "t1": 62.006,
+      "text": "ubos na"
+    },
+    {
+      "t0": 62.006,
+      "t1": 62.406,
+      "text": "po ang"
+    },
+    {
+      "t0": 62.406,
+      "t1": 62.983,
+      "text": "stocks."
+    },
+    {
+      "t0": 63.415,
+      "t1": 64.3,
+      "text": "Don't worry."
+    },
+    {
+      "t0": 64.3,
+      "t1": 64.852,
+      "text": "May bago"
+    },
+    {
+      "t0": 64.852,
+      "t1": 65.57,
+      "text": "na tayo."
+    },
+    {
+      "t0": 65.855,
+      "t1": 66.3,
+      "text": "Same time"
+    },
+    {
+      "t0": 66.3,
+      "t1": 67.105,
+      "text": "next year?"
+    }
+  ]
+}

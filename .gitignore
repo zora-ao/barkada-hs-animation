@@ -1,0 +1,20 @@
+node_modules/
+.env
+*.env
+!.env.example
+
+# made by the engine, rebuild any time
+stories/pinoy/*/audio/*.wav
+stories/pinoy/*/clips/out/
+stories/pinoy/*/output/
+stories/pinoy/*/qa/
+stories/pinoy/*/captions.ass
+engine/style-lab/barkada/
+finished/
+
+# videos and pictures stay out (saved voice takes in audio/eleven are kept on purpose)
+*.mp4
+*.mov
+*.wav
+*.png
+*.jpg
